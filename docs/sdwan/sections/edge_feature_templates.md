@@ -1,0 +1,5114 @@
+# SDWAN: edge_feature_templates
+
+Edge Feature Templates (Object)
+
+Elements:
+- aaa_templates
+- banner_templates
+- bfd_templates
+- bgp_templates
+- cli_templates
+- dhcp_server_templates
+- ethernet_interface_templates
+- global_settings_templates
+- igmp_templates
+- ipsec_interface_templates
+- logging_templates
+- multicast_templates
+- ntp_templates
+- omp_templates
+- ospf_templates
+- pim_templates
+- secure_internet_gateway_templates
+- security_templates
+- sig_credentials_templates
+- snmp_templates
+- svi_interface_templates
+- switchport_templates
+- system_templates
+- thousandeyes_templates
+- vpn_templates
+- secure_app_hosting_templates
+- gre_interface_templates
+- cellular_interface_templates
+- cellular_controller_templates
+- cellular_profile_templates
+
+## Attributes
+
+- **aaa_templates** (`array`) - AAA Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- accounting_rules
+- ...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **accounting_rules** (`array`) - Accounting Rules (List - Object)
+
+Elements:
+- method (required)
+- privilege_level
+- start_stop
+- start_stop_variable
+- g...
+    - **method** (`string`) **(required)** - Method (String)
+- Allowed values: commands, exec, network, system
+      - Allowed: `commands`, `exec`, `network`, `system`
+    - **privilege_level** (`integer`) - Privilege Level (Integer)
+- Allowed values: 1, 15
+      - Allowed: `1`, `15`
+    - **start_stop** (`boolean`) - Start Stop (Boolean)
+    - **start_stop_variable** (`string`) - Start Stop Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **groups** (`array`) **(required)** - Groups (List - String)
+  - **authentication_and_authorization_order** (`array`) **(required)** - Authentication And Authorization Order (List - String)
+  - **authorization_config_commands** (`boolean`) - Authorization Config Commands (Boolean)
+  - **authorization_config_commands_variable** (`string`) - Authorization Config Commands Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **authorization_console** (`boolean`) - Authorization Console (Boolean)
+  - **authorization_console_variable** (`string`) - Authorization Console Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **authorization_rules** (`array`) - Authorization Rules (List - Object)
+
+Elements:
+- method (required)
+- privilege_level (required)
+- authenticated (require...
+    - **method** (`string`) **(required)** - Method (String)
+- Allowed values: commands
+      - Allowed: `commands`
+    - **privilege_level** (`integer`) **(required)** - Privilege Level (Integer)
+- Allowed values: 1, 15
+      - Allowed: `1`, `15`
+    - **authenticated** (`boolean`) **(required)** - Authenticated (Boolean)
+    - **groups** (`array`) **(required)** - Groups (List - String)
+  - **dot1x_authentication** (`boolean`) - Dot1X Authentication (Boolean)
+  - **dot1x_authentication_variable** (`string`) - Dot1X Authentication Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **dot1x_accounting** (`boolean`) - Dot1X Accounting (Boolean)
+  - **dot1x_accounting_variable** (`string`) - Dot1X Accounting Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **radius_dynamic_author** (`object`) - Radius Dynamic Author (Object)
+
+Elements:
+- domain_stripping
+- domain_stripping_variable
+- authentication_type
+- authent...
+    - **domain_stripping** (`string`) - Domain Stripping (String)
+- Allowed values: yes, no, right-to-left
+      - Allowed: `yes`, `no`, `right-to-left`
+    - **domain_stripping_variable** (`string`) - Domain Stripping Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **authentication_type** (`string`) - Authentication Type (String)
+- Allowed values: yes, all, session-key
+      - Allowed: `yes`, `all`, `session-key`
+    - **authentication_type_variable** (`string`) - Authentication Type Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **port** (`integer`) - Port (Integer)
+- Maximum value: 65535
+      - Range: .. - 65535
+    - **port_variable** (`string`) - Port Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **server_key** (`string`) - Server Key (String)
+    - **server_key_variable** (`string`) - Server Key Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **clients** (`array`) **(required)** - Clients (List - Object)
+
+Elements:
+- ip
+- ip_variable
+- vpn_id
+- vpn_id_variable
+- server_key
+      - **ip** (`string`) - IP (String)
+- IPv4 or IPv6 address
+      - **ip_variable** (`string`) - IP Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **vpn_id** (`integer`) - VPN ID (Integer)
+- Maximum value: 65530
+        - Range: .. - 65530
+      - **vpn_id_variable** (`string`) - VPN ID Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **server_key** (`string`) - Server Key (String)
+  - **radius_server_groups** (`array`) - Radius Server Groups (List - Object)
+
+Elements:
+- name (required)
+- servers (required)
+- source_interface
+- source_inter...
+    - **name** (`string`) **(required)** - Name (String)
+- Minimum length: 1
+- Maximum length: 32
+      - Length: 1 - 32
+    - **servers** (`array`) **(required)** - Servers (List - Object)
+
+Elements:
+- address (required)
+- authentication_port
+- authentication_port_variable
+- accountin...
+      - **address** (`string`) **(required)** - Address (String)
+- IPv4 or IPv6 address
+      - **authentication_port** (`integer`) - Authentication Port (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+        - Range: 1 - 65535
+      - **authentication_port_variable** (`string`) - Authentication Port Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **accounting_port** (`integer`) - Accounting Port (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+        - Range: 1 - 65535
+      - **accounting_port_variable** (`string`) - Accounting Port Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **timeout** (`integer`) - Timeout (Integer)
+- Minimum value: 1
+- Maximum value: 1000
+        - Range: 1 - 1000
+      - **timeout_variable** (`string`) - Timeout Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **retransmit_count** (`integer`) - Retransmit Count (Integer)
+- Minimum value: 1
+- Maximum value: 100
+        - Range: 1 - 100
+      - **retransmit_count_variable** (`string`) - Retransmit Count Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **key_type** (`string`) - Key Type (String)
+- Allowed values: key, pac
+        - Allowed: `key`, `pac`
+      - **key_type_variable** (`string`) - Key Type Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **key** (`string`) **(required)** - Key (String)
+- Minimum length: 1
+- Maximum length: 128
+        - Length: 1 - 128
+      - **secret_key** (`string`) **(required)** - Secret Key (String)
+        - Pattern: `^[0-9a-z]{1,150}$`
+    - **source_interface** (`string`) - Source Interface (String)
+    - **source_interface_variable** (`string`) - Source Interface Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **vpn_id** (`integer`) - VPN ID (Integer)
+- Maximum value: 65530
+      - Range: .. - 65530
+  - **radius_trustsec** (`object`) - Radius Trustsec (Object)
+
+Elements:
+- cts_authorization_list
+- cts_authorization_list_variable
+- server_group
+    - **cts_authorization_list** (`string`) - Cts Authorization List (String)
+    - **cts_authorization_list_variable** (`string`) - Cts Authorization List Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **server_group** (`string`) - Server Group (String)
+- Minimum length: 1
+- Maximum length: 32
+      - Length: 1 - 32
+  - **tacacs_server_groups** (`array`) - Tacacs Server Groups (List - Object)
+
+Elements:
+- name (required)
+- vpn_id
+- source_interface
+- source_interface_variabl...
+    - **name** (`string`) **(required)** - Name (String)
+- Minimum length: 1
+- Maximum length: 32
+      - Length: 1 - 32
+    - **vpn_id** (`integer`) - VPN ID (Integer)
+- Maximum value: 65530
+      - Range: .. - 65530
+    - **source_interface** (`string`) - Source Interface (String)
+    - **source_interface_variable** (`string`) - Source Interface Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **servers** (`array`) **(required)** - Servers (List - Object)
+
+Elements:
+- address (required)
+- port
+- port_variable
+- timeout
+- timeout_variable
+- key (requi...
+      - **address** (`string`) **(required)** - Address (String)
+- IPv4 or IPv6 address
+      - **port** (`integer`) - Port (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+        - Range: 1 - 65535
+      - **port_variable** (`string`) - Port Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **timeout** (`integer`) - Timeout (Integer)
+- Minimum value: 1
+- Maximum value: 1000
+        - Range: 1 - 1000
+      - **timeout_variable** (`string`) - Timeout Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **key** (`string`) **(required)** - Key (String)
+- Minimum length: 1
+- Maximum length: 128
+        - Length: 1 - 128
+      - **secret_key** (`string`) **(required)** - Secret Key (String)
+        - Pattern: `^[0-9a-z]{1,150}$`
+  - **users** (`array`) **(required)** - Users (List - Object)
+
+Elements:
+- name (required)
+- optional
+- password (required)
+- privilege_level
+- privilege_level_...
+    - **name** (`string`) **(required)** - Name (String)
+- Maximum length: 64
+      - Length: 0 - 64
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **password** (`string`) **(required)** - Password (String)
+    - **privilege_level** (`integer`) - Privilege Level (Integer)
+- Allowed values: 1, 15
+      - Allowed: `1`, `15`
+    - **privilege_level_variable** (`string`) - Privilege Level Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **secret** (`string`) **(required)** - Secret (String)
+    - **ssh_rsa_keys** (`array`) - SSH Rsa Keys (List - String)
+- **banner_templates** (`array`) - Banner Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- login
+- login_va...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **login** (`string`) - Login (String)
+- Minimum length: 1
+- Maximum length: 2048
+    - Length: 1 - 2048
+  - **login_variable** (`string`) - Login Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **motd** (`string`) - Motd (String)
+- Minimum length: 1
+- Maximum length: 2048
+    - Length: 1 - 2048
+  - **motd_variable** (`string`) - Motd Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **bfd_templates** (`array`) - BFD Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- colors
+- default_ds...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **colors** (`array`) - Colors (List - Object)
+
+Elements:
+- color
+- color_variable
+- default_dscp
+- default_dscp_variable
+- hello_interval
+- hel...
+    - **color** (`string`) - Color (String)
+- Allowed values: default, mpls, metro-ethernet, biz-internet, public-internet, lte, 3g, red, green, blue...
+      - Allowed: `default`, `mpls`, `metro-ethernet`, `biz-internet`, `public-internet`, `lte`, `3g`, `red`, `green`, `blue`, `gold`, `silver`, `bronze`, `custom1`, `custom2`, `... +7 more`
+    - **color_variable** (`string`) - Color Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **default_dscp** (`integer`) - Default DSCP (Integer)
+- Maximum value: 63
+      - Range: .. - 63
+    - **default_dscp_variable** (`string`) - Default DSCP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **hello_interval** (`integer`) - Hello Interval (Integer)
+- Minimum value: 100
+- Maximum value: 300000
+      - Range: 100 - 300000
+    - **hello_interval_variable** (`string`) - Hello Interval Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **multiplier** (`integer`) - Multiplier (Integer)
+- Minimum value: 1
+- Maximum value: 60
+      - Range: 1 - 60
+    - **multiplier_variable** (`string`) - Multiplier Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **path_mtu_discovery** (`boolean`) - Path MTU Discovery (Boolean)
+    - **path_mtu_discovery_variable** (`string`) - Path MTU Discovery Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **default_dscp** (`integer`) - Default DSCP (Integer)
+- Maximum value: 63
+    - Range: .. - 63
+  - **default_dscp_variable** (`string`) - Default DSCP Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **multiplier** (`integer`) - Multiplier (Integer)
+- Minimum value: 1
+- Maximum value: 6
+    - Range: 1 - 6
+  - **multiplier_variable** (`string`) - Multiplier Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **poll_interval** (`integer`) - Poll Interval (Integer)
+- Default value: 120000
+- Minimum value: 1
+- Maximum value: 4294967295
+    - Default: `120000` | Range: 1 - 4294967295
+  - **poll_interval_variable** (`string`) - Poll Interval Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **bgp_templates** (`array`) - BGP Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- always_compare_med
+...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **always_compare_med** (`boolean`) - Always Compare Med (Boolean)
+  - **always_compare_med_variable** (`string`) - Always Compare Med Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **as_number** (`integer`) - AS Number (Integer)
+- Minimum value: 1
+- Maximum value: 4294967295
+    - Range: 1 - 4294967295
+  - **as_number_variable** (`string`) - AS Number Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **compare_router_id** (`boolean`) - Compare Router ID (Boolean)
+  - **compare_router_id_variable** (`string`) - Compare Router ID Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **deterministic_med** (`boolean`) - Deterministic Med (Boolean)
+  - **deterministic_med_variable** (`string`) - Deterministic Med Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **distance_external** (`integer`) - Distance External (Integer)
+- Minimum value: 1
+- Maximum value: 255
+    - Range: 1 - 255
+  - **distance_external_variable** (`string`) - Distance External Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **distance_internal** (`integer`) - Distance Internal (Integer)
+- Minimum value: 1
+- Maximum value: 255
+    - Range: 1 - 255
+  - **distance_internal_variable** (`string`) - Distance Internal Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **distance_local** (`integer`) - Distance Local (Integer)
+- Minimum value: 1
+- Maximum value: 255
+    - Range: 1 - 255
+  - **distance_local_variable** (`string`) - Distance Local Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **holdtime** (`integer`) - Holdtime (Integer)
+- Maximum value: 65535
+    - Range: .. - 65535
+  - **holdtime_variable** (`string`) - Holdtime Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_address_family** (`object`) - Ipv4 Address Family (Object)
+
+Elements:
+- default_information_originate
+- default_information_originate_variable
+- maxim...
+    - **default_information_originate** (`boolean`) - Default Information Originate (Boolean)
+    - **default_information_originate_variable** (`string`) - Default Information Originate Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **maximum_paths** (`integer`) - Maximum Paths (Integer)
+- Minimum value: 1
+- Maximum value: 32
+      - Range: 1 - 32
+    - **maximum_paths_variable** (`string`) - Maximum Paths Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **aggregate_addresses** (`array`) - Aggregate Addresses (List - Object)
+
+Elements:
+- prefix
+- prefix_variable
+- as_set_path
+- as_set_path_variable
+- summary...
+      - **prefix** (`string`) - Prefix (String)
+- IPv4 or IPv6 address
+      - **prefix_variable** (`string`) - Prefix Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **as_set_path** (`boolean`) - AS Set Path (Boolean)
+      - **as_set_path_variable** (`string`) - AS Set Path Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **summary_only** (`boolean`) - Summary Only (Boolean)
+      - **summary_only_variable** (`string`) - Summary Only Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **optional** (`boolean`) - Optional (Boolean)
+    - **neighbors** (`array`) - Neighbors (List - Object)
+
+Elements:
+- address
+- address_variable
+- address_families
+- allow_as_in
+- allow_as_in_variabl...
+      - **address** (`string`) - Address (String)
+- IPv4 or IPv6 address
+      - **address_variable** (`string`) - Address Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **address_families** (`array`) - Address Families (List - Object)
+
+Elements:
+- family_type (required)
+- maximum_prefixes
+- maximum_prefixes_variable
+- ma...
+        - **family_type** (`string`) **(required)** - Family Type (String)
+- Allowed values: ipv4-unicast, vpnv4-unicast, vpnv6-unicast
+          - Allowed: `ipv4-unicast`, `vpnv4-unicast`, `vpnv6-unicast`
+        - **maximum_prefixes** (`integer`) - Maximum Prefixes (Integer)
+- Minimum value: 1
+- Maximum value: 4294967295
+          - Range: 1 - 4294967295
+        - **maximum_prefixes_variable** (`string`) - Maximum Prefixes Variable (String)
+          - Pattern: `^[^"~`$&+,]{1,255}$`
+        - **maximum_prefixes_restart** (`integer`) - Maximum Prefixes Restart (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+          - Range: 1 - 65535
+        - **maximum_prefixes_restart_variable** (`string`) - Maximum Prefixes Restart Variable (String)
+          - Pattern: `^[^"~`$&+,]{1,255}$`
+        - **maximum_prefixes_threshold** (`integer`) - Maximum Prefixes Threshold (Integer)
+- Maximum value: 100
+          - Range: .. - 100
+        - **maximum_prefixes_threshold_variable** (`string`) - Maximum Prefixes Threshold Variable (String)
+          - Pattern: `^[^"~`$&+,]{1,255}$`
+        - **maximum_prefixes_warning_only** (`boolean`) - Maximum Prefixes Warning Only (Boolean)
+        - **maximum_prefixes_warning_only_variable** (`string`) - Maximum Prefixes Warning Only Variable (String)
+          - Pattern: `^[^"~`$&+,]{1,255}$`
+        - **route_policy_in** (`string`) - Route Policy In (String)
+        - **route_policy_in_variable** (`string`) - Route Policy In Variable (String)
+          - Pattern: `^[^"~`$&+,]{1,255}$`
+        - **route_policy_out** (`string`) - Route Policy Out (String)
+        - **route_policy_out_variable** (`string`) - Route Policy Out Variable (String)
+          - Pattern: `^[^"~`$&+,]{1,255}$`
+        - **shutdown** (`boolean`) - Shutdown (Boolean)
+        - **shutdown_variable** (`string`) - Shutdown Variable (String)
+          - Pattern: `^[^"~`$&+,]{1,255}$`
+        - **optional** (`boolean`) - Optional (Boolean)
+      - **allow_as_in** (`integer`) - Allow AS In (Integer)
+- Minimum value: 1
+- Maximum value: 10
+        - Range: 1 - 10
+      - **allow_as_in_variable** (`string`) - Allow AS In Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **as_override** (`boolean`) - AS Override (Boolean)
+      - **as_override_variable** (`string`) - AS Override Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **description** (`string`) - Description (String)
+- Minimum length: 1
+- Maximum length: 32
+        - Length: 1 - 32
+      - **description_variable** (`string`) - Description Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **ebgp_multihop** (`integer`) - Ebgp Multihop (Integer)
+- Minimum value: 1
+- Maximum value: 255
+        - Range: 1 - 255
+      - **ebgp_multihop_variable** (`string`) - Ebgp Multihop Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **next_hop_self** (`boolean`) - Next Hop Self (Boolean)
+      - **next_hop_self_variable** (`string`) - Next Hop Self Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **password** (`string`) - Password (String)
+- Minimum length: 1
+- Maximum length: 128
+        - Length: 1 - 128
+      - **password_variable** (`string`) - Password Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **remote_as** (`integer`) - Remote AS (Integer)
+- Minimum value: 1
+- Maximum value: 4294967295
+        - Range: 1 - 4294967295
+      - **remote_as_variable** (`string`) - Remote AS Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **send_community** (`boolean`) - Send Community (Boolean)
+      - **send_community_variable** (`string`) - Send Community Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **send_extended_community** (`boolean`) - Send Extended Community (Boolean)
+      - **send_extended_community_variable** (`string`) - Send Extended Community Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **send_label** (`boolean`) - Send Label (Boolean)
+      - **send_label_variable** (`string`) - Send Label Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **send_label_explicit_null** (`boolean`) - Send Label Explicit Null (Boolean)
+      - **send_label_explicit_null_variable** (`string`) - Send Label Explicit Null Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **shutdown** (`boolean`) - Shutdown (Boolean)
+      - **shutdown_variable** (`string`) - Shutdown Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **source_interface** (`string`) - Source Interface (String)
+      - **source_interface_variable** (`string`) - Source Interface Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **keepalive** (`integer`) - Keepalive (Integer)
+- Maximum value: 65535
+        - Range: .. - 65535
+      - **keepalive_variable** (`string`) - Keepalive Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **holdtime** (`integer`) - Holdtime (Integer)
+- Maximum value: 65535
+        - Range: .. - 65535
+      - **holdtime_variable** (`string`) - Holdtime Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **optional** (`boolean`) - Optional (Boolean)
+    - **networks** (`array`) - Networks (List - Object)
+
+Elements:
+- prefix
+- prefix_variable
+- optional
+      - **prefix** (`string`) - Prefix (String)
+- IPv4 or IPv6 address
+      - **prefix_variable** (`string`) - Prefix Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **optional** (`boolean`) - Optional (Boolean)
+    - **redistributes** (`array`) - Redistributes (List - Object)
+
+Elements:
+- protocol (required)
+- protocol_variable
+- route_policy
+- route_policy_variabl...
+      - **protocol** (`string`) **(required)** - Protocol (String)
+- Allowed values: connected, eigrp, nat, omp, ospf, ospfv3, static
+        - Allowed: `connected`, `eigrp`, `nat`, `omp`, `ospf`, `ospfv3`, `static`
+      - **protocol_variable** (`string`) - Protocol Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **route_policy** (`string`) - Route Policy (String)
+      - **route_policy_variable** (`string`) - Route Policy Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **optional** (`boolean`) - Optional (Boolean)
+    - **route_targets** (`array`) - Route Targets (List - Object)
+
+Elements:
+- imports
+- exports
+- optional
+- vpn_id
+- vpn_id_variable
+      - **imports** (`array`) - Imports (List - Object)
+
+Elements:
+- asn_ip
+- asn_ip_variable
+        - **asn_ip** (`string`) - Asn IP (String)
+          - Pattern: `^([0-9]|[1-9][0-9]{1,4}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-7]):([0-9]|[1-9][0-9]{1,4}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-7])$`
+        - **asn_ip_variable** (`string`) - Asn IP Variable (String)
+          - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **exports** (`array`) - Exports (List - Object)
+
+Elements:
+- asn_ip
+- asn_ip_variable
+        - **asn_ip** (`string`) - Asn IP (String)
+          - Pattern: `^([0-9]|[1-9][0-9]{1,4}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-7]):([0-9]|[1-9][0-9]{1,4}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-7])$`
+        - **asn_ip_variable** (`string`) - Asn IP Variable (String)
+          - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **optional** (`boolean`) - Optional (Boolean)
+      - **vpn_id** (`integer`) - VPN ID (Integer)
+- Minimum value: 1
+- Maximum value: 65527
+        - Range: 1 - 65527
+      - **vpn_id_variable** (`string`) - VPN ID Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **table_map_policy** (`string`) - Table Map Policy (String)
+    - **table_map_policy_variable** (`string`) - Table Map Policy Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **table_map_filter** (`boolean`) - Table Map Filter (Boolean)
+    - **table_map_filter_variable** (`string`) - Table Map Filter Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_address_family** (`object`) - IPv6 Address Family (Object)
+
+Elements:
+- default_information_originate
+- default_information_originate_variable
+- maxim...
+    - **default_information_originate** (`boolean`) - Default Information Originate (Boolean)
+    - **default_information_originate_variable** (`string`) - Default Information Originate Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **maximum_paths** (`integer`) - Maximum Paths (Integer)
+- Minimum value: 1
+- Maximum value: 32
+      - Range: 1 - 32
+    - **maximum_paths_variable** (`string`) - Maximum Paths Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **aggregate_addresses** (`array`) - Aggregate Addresses (List - Object)
+
+Elements:
+- prefix
+- prefix_variable
+- as_set_path
+- as_set_path_variable
+- summary...
+      - **prefix** (`string`) - Prefix (String)
+- IPv4 or IPv6 address
+      - **prefix_variable** (`string`) - Prefix Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **as_set_path** (`boolean`) - AS Set Path (Boolean)
+      - **as_set_path_variable** (`string`) - AS Set Path Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **summary_only** (`boolean`) - Summary Only (Boolean)
+      - **summary_only_variable** (`string`) - Summary Only Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **optional** (`boolean`) - Optional (Boolean)
+    - **neighbors** (`array`) - Neighbors (List - Object)
+
+Elements:
+- address
+- address_variable
+- address_families
+- allow_as_in
+- allow_as_in_variabl...
+      - **address** (`string`) - Address (String)
+- IPv4 or IPv6 address
+      - **address_variable** (`string`) - Address Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **address_families** (`array`) - Address Families (List - Object)
+
+Elements:
+- family_type (required)
+- maximum_prefixes
+- maximum_prefixes_variable
+- ma...
+        - **family_type** (`string`) **(required)** - Family Type (String)
+- Allowed values: ipv6-unicast
+          - Allowed: `ipv6-unicast`
+        - **maximum_prefixes** (`integer`) - Maximum Prefixes (Integer)
+- Minimum value: 1
+- Maximum value: 4294967295
+          - Range: 1 - 4294967295
+        - **maximum_prefixes_variable** (`string`) - Maximum Prefixes Variable (String)
+          - Pattern: `^[^"~`$&+,]{1,255}$`
+        - **maximum_prefixes_restart** (`integer`) - Maximum Prefixes Restart (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+          - Range: 1 - 65535
+        - **maximum_prefixes_restart_variable** (`string`) - Maximum Prefixes Restart Variable (String)
+          - Pattern: `^[^"~`$&+,]{1,255}$`
+        - **maximum_prefixes_threshold** (`integer`) - Maximum Prefixes Threshold (Integer)
+- Maximum value: 100
+          - Range: .. - 100
+        - **maximum_prefixes_threshold_variable** (`string`) - Maximum Prefixes Threshold Variable (String)
+          - Pattern: `^[^"~`$&+,]{1,255}$`
+        - **maximum_prefixes_warning_only** (`boolean`) - Maximum Prefixes Warning Only (Boolean)
+        - **maximum_prefixes_warning_only_variable** (`string`) - Maximum Prefixes Warning Only Variable (String)
+          - Pattern: `^[^"~`$&+,]{1,255}$`
+        - **route_policy_in** (`string`) - Route Policy In (String)
+        - **route_policy_in_variable** (`string`) - Route Policy In Variable (String)
+          - Pattern: `^[^"~`$&+,]{1,255}$`
+        - **route_policy_out** (`string`) - Route Policy Out (String)
+        - **route_policy_out_variable** (`string`) - Route Policy Out Variable (String)
+          - Pattern: `^[^"~`$&+,]{1,255}$`
+        - **shutdown** (`boolean`) - Shutdown (Boolean)
+        - **shutdown_variable** (`string`) - Shutdown Variable (String)
+          - Pattern: `^[^"~`$&+,]{1,255}$`
+        - **optional** (`boolean`) - Optional (Boolean)
+      - **allow_as_in** (`integer`) - Allow AS In (Integer)
+- Minimum value: 1
+- Maximum value: 10
+        - Range: 1 - 10
+      - **allow_as_in_variable** (`string`) - Allow AS In Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **as_override** (`boolean`) - AS Override (Boolean)
+      - **as_override_variable** (`string`) - AS Override Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **description** (`string`) - Description (String)
+- Minimum length: 1
+- Maximum length: 32
+        - Length: 1 - 32
+      - **description_variable** (`string`) - Description Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **ebgp_multihop** (`integer`) - Ebgp Multihop (Integer)
+- Minimum value: 1
+- Maximum value: 255
+        - Range: 1 - 255
+      - **ebgp_multihop_variable** (`string`) - Ebgp Multihop Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **next_hop_self** (`boolean`) - Next Hop Self (Boolean)
+      - **next_hop_self_variable** (`string`) - Next Hop Self Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **password** (`string`) - Password (String)
+- Minimum length: 1
+- Maximum length: 128
+        - Length: 1 - 128
+      - **password_variable** (`string`) - Password Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **remote_as** (`integer`) - Remote AS (Integer)
+- Minimum value: 1
+- Maximum value: 4294967295
+        - Range: 1 - 4294967295
+      - **remote_as_variable** (`string`) - Remote AS Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **send_community** (`boolean`) - Send Community (Boolean)
+      - **send_community_variable** (`string`) - Send Community Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **send_extended_community** (`boolean`) - Send Extended Community (Boolean)
+      - **send_extended_community_variable** (`string`) - Send Extended Community Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **send_label** (`boolean`) - Send Label (Boolean)
+      - **send_label_variable** (`string`) - Send Label Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **send_label_explicit_null** (`boolean`) - Send Label Explicit Null (Boolean)
+      - **send_label_explicit_null_variable** (`string`) - Send Label Explicit Null Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **shutdown** (`boolean`) - Shutdown (Boolean)
+      - **shutdown_variable** (`string`) - Shutdown Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **source_interface** (`string`) - Source Interface (String)
+      - **source_interface_variable** (`string`) - Source Interface Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **keepalive** (`integer`) - Keepalive (Integer)
+- Maximum value: 65535
+        - Range: .. - 65535
+      - **keepalive_variable** (`string`) - Keepalive Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **holdtime** (`integer`) - Holdtime (Integer)
+- Maximum value: 65535
+        - Range: .. - 65535
+      - **holdtime_variable** (`string`) - Holdtime Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **optional** (`boolean`) - Optional (Boolean)
+    - **networks** (`array`) - Networks (List - Object)
+
+Elements:
+- prefix
+- prefix_variable
+- optional
+      - **prefix** (`string`) - Prefix (String)
+- IPv4 or IPv6 address
+      - **prefix_variable** (`string`) - Prefix Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **optional** (`boolean`) - Optional (Boolean)
+    - **redistributes** (`array`) - Redistributes (List - Object)
+
+Elements:
+- protocol (required)
+- protocol_variable
+- route_policy
+- route_policy_variabl...
+      - **protocol** (`string`) **(required)** - Protocol (String)
+- Allowed values: connected, eigrp, nat, omp, ospf, ospfv3, static
+        - Allowed: `connected`, `eigrp`, `nat`, `omp`, `ospf`, `ospfv3`, `static`
+      - **protocol_variable** (`string`) - Protocol Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **route_policy** (`string`) - Route Policy (String)
+      - **route_policy_variable** (`string`) - Route Policy Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **optional** (`boolean`) - Optional (Boolean)
+    - **route_targets** (`array`) - Route Targets (List - Object)
+
+Elements:
+- imports
+- exports
+- optional
+- vpn_id
+- vpn_id_variable
+      - **imports** (`array`) - Imports (List - Object)
+
+Elements:
+- asn_ip
+- asn_ip_variable
+        - **asn_ip** (`string`) - Asn IP (String)
+          - Pattern: `^([0-9]|[1-9][0-9]{1,4}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-7]):([0-9]|[1-9][0-9]{1,4}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-7])$`
+        - **asn_ip_variable** (`string`) - Asn IP Variable (String)
+          - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **exports** (`array`) - Exports (List - Object)
+
+Elements:
+- asn_ip
+- asn_ip_variable
+        - **asn_ip** (`string`) - Asn IP (String)
+          - Pattern: `^([0-9]|[1-9][0-9]{1,4}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-7]):([0-9]|[1-9][0-9]{1,4}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-7])$`
+        - **asn_ip_variable** (`string`) - Asn IP Variable (String)
+          - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **optional** (`boolean`) - Optional (Boolean)
+      - **vpn_id** (`integer`) - VPN ID (Integer)
+- Minimum value: 1
+- Maximum value: 65527
+        - Range: 1 - 65527
+      - **vpn_id_variable** (`string`) - VPN ID Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **table_map_policy** (`string`) - Table Map Policy (String)
+    - **table_map_policy_variable** (`string`) - Table Map Policy Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **table_map_filter** (`boolean`) - Table Map Filter (Boolean)
+    - **table_map_filter_variable** (`string`) - Table Map Filter Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **keepalive** (`integer`) - Keepalive (Integer)
+- Maximum value: 65535
+    - Range: .. - 65535
+  - **keepalive_variable** (`string`) - Keepalive Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **missing_med_as_worst** (`boolean`) - Missing Med AS Worst (Boolean)
+  - **missing_med_as_worst_variable** (`string`) - Missing Med AS Worst Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **mpls_interfaces** (`array`) - Mpls Interfaces (List - Object)
+
+Elements:
+- interface_name
+- interface_name_variable
+    - **interface_name** (`string`) - Interface Name (String)
+    - **interface_name_variable** (`string`) - Interface Name Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **multipath_relax** (`boolean`) - Multipath Relax (Boolean)
+  - **multipath_relax_variable** (`string`) - Multipath Relax Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **propagate_as_path** (`boolean`) - Propagate AS Path (Boolean)
+  - **propagate_as_path_variable** (`string`) - Propagate AS Path Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **propagate_community** (`boolean`) - Propagate Community (Boolean)
+  - **propagate_community_variable** (`string`) - Propagate Community Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **router_id** (`string`) - Router ID (String)
+- IPv4 or IPv6 address
+  - **router_id_variable** (`string`) - Router ID Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **shutdown** (`boolean`) - Shutdown (Boolean)
+  - **shutdown_variable** (`string`) - Shutdown Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **cli_templates** (`array`) - CLI Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- cli_config (require...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **cli_config** (`string`) **(required)** - CLI Config (String)
+- **dhcp_server_templates** (`array`) - DHCP Server Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- address_poo...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **address_pool** (`string`) - Address Pool (String)
+- IPv4 or IPv6 address
+  - **address_pool_variable** (`string`) - Address Pool Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **default_gateway** (`string`) - Default Gateway (String)
+- IPv4 or IPv6 address
+  - **default_gateway_variable** (`string`) - Default Gateway Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **dns_servers** (`array`) - DNS Servers (List - String)
+  - **dns_servers_variable** (`string`) - DNS Servers Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **domain_name** (`string`) - Domain Name (String)
+  - **domain_name_variable** (`string`) - Domain Name Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **exclude_addresses** (`array`) - Exclude Addresses (List - String)
+  - **exclude_addresses_variable** (`string`) - Exclude Addresses Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **exclude_addresses_ranges** (`array`) - Exclude Addresses Ranges (List - Object)
+
+Elements:
+- from (required)
+- to (required)
+    - **from** (`string`) **(required)** - From (String)
+- IPv4 or IPv6 address
+    - **to** (`string`) **(required)** - To (String)
+- IPv4 or IPv6 address
+  - **interface_mtu** (`integer`) - Interface MTU (Integer)
+- Minimum value: 68
+- Maximum value: 65535
+    - Range: 68 - 65535
+  - **interface_mtu_variable** (`string`) - Interface MTU Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **lease_time** (`integer`) - Lease Time (Integer)
+- Minimum value: 10
+- Maximum value: 31536000
+    - Range: 10 - 31536000
+  - **lease_time_variable** (`string`) - Lease Time Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **options** (`array`) - Options (List - Object)
+
+Elements:
+- option_code
+- option_code_variable
+- ascii
+- ascii_variable
+- hex
+- hex_variable
+- ...
+    - **option_code** (`integer`) - Option Code (Integer)
+- Minimum value: 1
+- Maximum value: 254
+      - Range: 1 - 254
+    - **option_code_variable** (`string`) - Option Code Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ascii** (`string`) - ASCII (String)
+    - **ascii_variable** (`string`) - ASCII Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **hex** (`string`) - Hex (String)
+    - **hex_variable** (`string`) - Hex Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ip_addresses** (`array`) - IP Addresses (List - String)
+    - **ip_addresses_variable** (`string`) - IP Addresses Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **static_leases** (`array`) - Static Leases (List - Object)
+
+Elements:
+- ip_address
+- ip_address_variable
+- mac_address
+- mac_address_variable
+- hostn...
+    - **ip_address** (`string`) - IP Address (String)
+- IPv4 or IPv6 address
+    - **ip_address_variable** (`string`) - IP Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **mac_address** (`string`) - MAC Address (String)
+      - Pattern: `^(([a-fA-F\d]{2}:){5}[a-fA-F\d]{2})$`
+    - **mac_address_variable** (`string`) - MAC Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **hostname** (`string`) - Hostname (String)
+- Minimum length: 1
+- Maximum length: 32
+      - Length: 1 - 32
+    - **hostname_variable** (`string`) - Hostname Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+  - **tftp_servers** (`array`) - Tftp Servers (List - String)
+  - **tftp_servers_variable** (`string`) - Tftp Servers Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **ethernet_interface_templates** (`array`) - Ethernet Interface Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- adap...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **adaptive_qos** (`boolean`) - Adaptive QoS (Boolean)
+  - **adaptive_qos_period** (`integer`) - Adaptive QoS Period (Integer)
+- Minimum value: 1
+- Maximum value: 720
+    - Range: 1 - 720
+  - **adaptive_qos_period_variable** (`string`) - Adaptive QoS Period Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **adaptive_qos_shaping_rate_downstream** (`object`) - Adaptive QoS Shaping Rate Downstream (Object)
+
+Elements:
+- default
+- default_variable
+- maximum
+- maximum_variable
+- min...
+    - **default** (`integer`) - Default (Integer)
+- Minimum value: 8
+- Maximum value: 100000000
+      - Range: 8 - 100000000
+    - **default_variable** (`string`) - Default Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **maximum** (`integer`) - Maximum (Integer)
+- Minimum value: 8
+- Maximum value: 100000000
+      - Range: 8 - 100000000
+    - **maximum_variable** (`string`) - Maximum Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **minimum** (`integer`) - Minimum (Integer)
+- Minimum value: 8
+- Maximum value: 100000000
+      - Range: 8 - 100000000
+    - **minimum_variable** (`string`) - Minimum Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **adaptive_qos_shaping_rate_upstream** (`object`) - Adaptive QoS Shaping Rate Upstream (Object)
+
+Elements:
+- default
+- default_variable
+- maximum
+- maximum_variable
+- minim...
+    - **default** (`integer`) - Default (Integer)
+- Minimum value: 8
+- Maximum value: 100000000
+      - Range: 8 - 100000000
+    - **default_variable** (`string`) - Default Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **maximum** (`integer`) - Maximum (Integer)
+- Minimum value: 8
+- Maximum value: 100000000
+      - Range: 8 - 100000000
+    - **maximum_variable** (`string`) - Maximum Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **minimum** (`integer`) - Minimum (Integer)
+- Minimum value: 8
+- Maximum value: 100000000
+      - Range: 8 - 100000000
+    - **minimum_variable** (`string`) - Minimum Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **arp_timeout** (`integer`) - ARP Timeout (Integer)
+- Maximum value: 2147483
+    - Range: .. - 2147483
+  - **arp_timeout_variable** (`string`) - ARP Timeout Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **autonegotiate** (`boolean`) - Autonegotiate (Boolean)
+  - **autonegotiate_variable** (`string`) - Autonegotiate Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **bandwidth_auto_detect** (`boolean`) - Bandwidth Auto Detect (Boolean)
+  - **bandwidth_auto_detect_variable** (`string`) - Bandwidth Auto Detect Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **bandwidth_downstream** (`integer`) - Bandwidth Downstream (Integer)
+- Minimum value: 1
+- Maximum value: 2147483647
+    - Range: 1 - 2147483647
+  - **bandwidth_downstream_variable** (`string`) - Bandwidth Downstream Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **bandwidth_upstream** (`integer`) - Bandwidth Upstream (Integer)
+- Minimum value: 1
+- Maximum value: 2147483647
+    - Range: 1 - 2147483647
+  - **bandwidth_upstream_variable** (`string`) - Bandwidth Upstream Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **block_non_source_ip** (`boolean`) - Block Non Source IP (Boolean)
+  - **block_non_source_ip_variable** (`string`) - Block Non Source IP Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **dhcp_distance** (`integer`) - DHCP Distance (Integer)
+- Minimum value: 1
+- Maximum value: 255
+    - Range: 1 - 255
+  - **dhcp_distance_variable** (`string`) - DHCP Distance Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **duplex** (`string`) - Duplex (String)
+- Allowed values: half, full, auto
+    - Allowed: `half`, `full`, `auto`
+  - **duplex_variable** (`string`) - Duplex Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **enable_sgt** (`boolean`) - Enable SGT (Boolean)
+  - **gre_tunnel_source_ip** (`string`) - Gre Tunnel Source IP (String)
+- IPv4 or IPv6 address
+  - **gre_tunnel_source_ip_variable** (`string`) - Gre Tunnel Source IP Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **gre_tunnel_xconnect** (`string`) - Gre Tunnel Xconnect (String)
+  - **gre_tunnel_xconnect_variable** (`string`) - Gre Tunnel Xconnect Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **icmp_redirect_disable** (`boolean`) - Icmp Redirect Disable (Boolean)
+  - **icmp_redirect_disable_variable** (`string`) - Icmp Redirect Disable Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **interface_description** (`string`) - Interface Description (String)
+  - **interface_description_variable** (`string`) - Interface Description Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **interface_name** (`string`) - Interface Name (String)
+  - **interface_name_variable** (`string`) - Interface Name Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ip_directed_broadcast** (`boolean`) - IP Directed Broadcast (Boolean)
+  - **ip_directed_broadcast_variable** (`string`) - IP Directed Broadcast Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ip_mtu** (`integer`) - IP MTU (Integer)
+- Minimum value: 576
+- Maximum value: 9216
+    - Range: 576 - 9216
+  - **ip_mtu_variable** (`string`) - IP MTU Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **iperf_server** (`string`) - Iperf Server (String)
+- IPv4 or IPv6 address
+  - **iperf_server_variable** (`string`) - Iperf Server Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_egress_access_list** (`string`) - Ipv4 Egress Access List (String)
+  - **ipv4_egress_access_list_variable** (`string`) - Ipv4 Egress Access List Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_ingress_access_list** (`string`) - Ipv4 Ingress Access List (String)
+  - **ipv4_ingress_access_list_variable** (`string`) - Ipv4 Ingress Access List Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_address** (`string`) - Ipv4 Address (String)
+- IPv4 or IPv6 address
+  - **ipv4_address_variable** (`string`) - Ipv4 Address Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_address_dhcp** (`boolean`) - Ipv4 Address DHCP (Boolean)
+  - **ipv4_dhcp_helpers** (`array`) - Ipv4 DHCP Helpers (List - String)
+  - **ipv4_dhcp_helpers_variable** (`string`) - Ipv4 DHCP Helpers Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_nat** (`boolean`) - Ipv4 Nat (Boolean)
+  - **ipv4_nat_inside_source_loopback_interface** (`string`) - Ipv4 Nat Inside Source Loopback Interface (String)
+  - **ipv4_nat_inside_source_loopback_interface_variable** (`string`) - Ipv4 Nat Inside Source Loopback Interface Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_nat_overload** (`boolean`) - Ipv4 Nat Overload (Boolean)
+  - **ipv4_nat_overload_variable** (`string`) - Ipv4 Nat Overload Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_nat_pool_prefix_length** (`integer`) - Ipv4 Nat Pool Prefix Length (Integer)
+- Minimum value: 1
+- Maximum value: 31
+    - Range: 1 - 31
+  - **ipv4_nat_pool_prefix_length_variable** (`string`) - Ipv4 Nat Pool Prefix Length Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_nat_pool_range_end** (`string`) - Ipv4 Nat Pool Range End (String)
+- IPv4 or IPv6 address
+  - **ipv4_nat_pool_range_end_variable** (`string`) - Ipv4 Nat Pool Range End Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_nat_pool_range_start** (`string`) - Ipv4 Nat Pool Range Start (String)
+- IPv4 or IPv6 address
+  - **ipv4_nat_pool_range_start_variable** (`string`) - Ipv4 Nat Pool Range Start Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_nat_tcp_timeout** (`integer`) - Ipv4 Nat Tcp Timeout (Integer)
+- Minimum value: 1
+- Maximum value: 8947
+    - Range: 1 - 8947
+  - **ipv4_nat_tcp_timeout_variable** (`string`) - Ipv4 Nat Tcp Timeout Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_nat_type** (`string`) - Ipv4 Nat Type (String)
+- Allowed values: interface, pool, loopback
+    - Allowed: `interface`, `pool`, `loopback`
+  - **ipv4_nat_type_variable** (`string`) - Ipv4 Nat Type Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_nat_udp_timeout** (`integer`) - Ipv4 Nat Udp Timeout (Integer)
+- Minimum value: 1
+- Maximum value: 8947
+    - Range: 1 - 8947
+  - **ipv4_nat_udp_timeout_variable** (`string`) - Ipv4 Nat Udp Timeout Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_port_forwarding_rules** (`array`) - Ipv4 Port Forwarding Rules (List - Object)
+
+Elements:
+- optional
+- protocol
+- protocol_variable
+- source_ip
+- source_ip_...
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **protocol** (`string`) - Protocol (String)
+- Allowed values: tcp, udp
+      - Allowed: `tcp`, `udp`
+    - **protocol_variable** (`string`) - Protocol Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **source_ip** (`string`) - Source IP (String)
+- IPv4 or IPv6 address
+    - **source_ip_variable** (`string`) - Source IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **source_port** (`integer`) - Source Port (Integer)
+- Maximum value: 65535
+      - Range: .. - 65535
+    - **source_port_variable** (`string`) - Source Port Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **source_vpn_id** (`integer`) - Source VPN ID (Integer)
+- Maximum value: 65530
+      - Range: .. - 65530
+    - **source_vpn_id_variable** (`string`) - Source VPN ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **translate_ip** (`string`) - Translate IP (String)
+- IPv4 or IPv6 address
+    - **translate_ip_variable** (`string`) - Translate IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **translate_port** (`integer`) - Translate Port (Integer)
+- Maximum value: 65535
+      - Range: .. - 65535
+    - **translate_port_variable** (`string`) - Translate Port Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_secondary_addresses** (`array`) - Ipv4 Secondary Addresses (List - Object)
+
+Elements:
+- address
+- address_variable
+    - **address** (`string`) - Address (String)
+- IPv4 or IPv6 address
+    - **address_variable** (`string`) - Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_static_nat_rules** (`array`) - Ipv4 Static Nat Rules (List - Object)
+
+Elements:
+- optional
+- source_ip
+- source_ip_variable
+- source_vpn_id
+- source_vp...
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **source_ip** (`string`) - Source IP (String)
+- IPv4 or IPv6 address
+    - **source_ip_variable** (`string`) - Source IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **source_vpn_id** (`integer`) - Source VPN ID (Integer)
+- Maximum value: 65530
+      - Range: .. - 65530
+    - **source_vpn_id_variable** (`string`) - Source VPN ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **translate_ip** (`string`) - Translate IP (String)
+- IPv4 or IPv6 address
+    - **translate_ip_variable** (`string`) - Translate IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_vrrp_groups** (`array`) - Ipv4 Vrrp Groups (List - Object)
+
+Elements:
+- address
+- address_variable
+- id
+- id_variable
+- optional
+- priority
+- prio...
+    - **address** (`string`) - Address (String)
+- IPv4 or IPv6 address
+    - **address_variable** (`string`) - Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **id** (`integer`) - ID (Integer)
+- Minimum value: 1
+- Maximum value: 255
+      - Range: 1 - 255
+    - **id_variable** (`string`) - ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **priority** (`integer`) - Priority (Integer)
+- Minimum value: 1
+- Maximum value: 254
+      - Range: 1 - 254
+    - **priority_variable** (`string`) - Priority Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **secondary_addresses** (`array`) - Secondary Addresses (List - Object)
+
+Elements:
+- address
+- address_variable
+      - **address** (`string`) - Address (String)
+- IPv4 or IPv6 address
+      - **address_variable** (`string`) - Address Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **timer** (`integer`) - Timer (Integer)
+- Minimum value: 100
+- Maximum value: 40950
+      - Range: 100 - 40950
+    - **timer_variable** (`string`) - Timer Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **tloc_preference_change** (`boolean`) - Tloc Preference Change (Boolean)
+    - **tloc_preference_change_value** (`integer`) - Tloc Preference Change Value (Integer)
+- Minimum value: 1
+- Maximum value: 4294967295
+      - Range: 1 - 4294967295
+    - **tloc_preference_change_value_variable** (`string`) - Tloc Preference Change Value Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **track_prefix_list** (`string`) - Track Prefix List (String)
+    - **track_prefix_list_variable** (`string`) - Track Prefix List Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **track_omp** (`boolean`) - Track Omp (Boolean)
+    - **tracking_objects** (`array`) - Tracking Objects (List - Object)
+
+Elements:
+- action
+- action_variable
+- decrement_value
+- decrement_value_variable
+- id...
+      - **action** (`string`) - Action (String)
+- Allowed values: decrement, shutdown
+        - Allowed: `decrement`, `shutdown`
+      - **action_variable** (`string`) - Action Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **decrement_value** (`integer`) - Decrement Value (Integer)
+- Minimum value: 1
+- Maximum value: 255
+        - Range: 1 - 255
+      - **decrement_value_variable** (`string`) - Decrement Value Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **id** (`integer`) - ID (Integer)
+- Minimum value: 1
+- Maximum value: 1000
+        - Range: 1 - 1000
+      - **id_variable** (`string`) - ID Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_egress_access_list** (`string`) - IPv6 Egress Access List (String)
+  - **ipv6_egress_access_list_variable** (`string`) - IPv6 Egress Access List Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_ingress_access_list** (`string`) - IPv6 Ingress Access List (String)
+  - **ipv6_ingress_access_list_variable** (`string`) - IPv6 Ingress Access List Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_address** (`string`) - IPv6 Address (String)
+- IPv4 or IPv6 address
+  - **ipv6_address_variable** (`string`) - IPv6 Address Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_dhcp_helpers** (`array`) - IPv6 DHCP Helpers (List - Object)
+
+Elements:
+- address
+- address_variable
+- vpn_id
+- vpn_id_variable
+    - **address** (`string`) - Address (String)
+- IPv4 or IPv6 address
+    - **address_variable** (`string`) - Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **vpn_id** (`integer`) - VPN ID (Integer)
+- Minimum value: 1
+- Maximum value: 65536
+      - Range: 1 - 65536
+    - **vpn_id_variable** (`string`) - VPN ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_nat** (`boolean`) - IPv6 Nat (Boolean)
+  - **ipv6_nat_type** (`string`) - IPv6 Nat Type (String)
+- Allowed values: nat64, nat66
+    - Allowed: `nat64`, `nat66`
+  - **ipv6_port_forwarding_rules** (`array`) - IPv6 Port Forwarding Rules (List - Object)
+
+Elements:
+- optional
+- protocol
+- protocol_variable
+- source_ip
+- source_ip_...
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **protocol** (`string`) - Protocol (String)
+- Allowed values: tcp, udp
+      - Allowed: `tcp`, `udp`
+    - **protocol_variable** (`string`) - Protocol Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **source_ip** (`string`) - Source IP (String)
+- IPv4 or IPv6 address
+    - **source_ip_variable** (`string`) - Source IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **source_port** (`integer`) - Source Port (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+      - Range: 1 - 65535
+    - **source_port_variable** (`string`) - Source Port Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **source_vpn_id** (`integer`) - Source VPN ID (Integer)
+- Maximum value: 65530
+      - Range: .. - 65530
+    - **source_vpn_id_variable** (`string`) - Source VPN ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **translate_ip** (`string`) - Translate IP (String)
+- IPv4 or IPv6 address
+    - **translate_ip_variable** (`string`) - Translate IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **translate_port** (`integer`) - Translate Port (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+      - Range: 1 - 65535
+    - **translate_port_variable** (`string`) - Translate Port Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_secondary_addresses** (`array`) - IPv6 Secondary Addresses (List - Object)
+
+Elements:
+- address
+- address_variable
+    - **address** (`string`) - Address (String)
+- IPv4 or IPv6 address
+    - **address_variable** (`string`) - Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_static_nat_rules** (`array`) - IPv6 Static Nat Rules (List - Object)
+
+Elements:
+- optional
+- source_prefix
+- source_prefix_variable
+- source_vpn_id
+- s...
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **source_prefix** (`string`) - Source Prefix (String)
+- IPv4 or IPv6 address
+    - **source_prefix_variable** (`string`) - Source Prefix Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **source_vpn_id** (`integer`) - Source VPN ID (Integer)
+- Maximum value: 65530
+      - Range: .. - 65530
+    - **source_vpn_id_variable** (`string`) - Source VPN ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **translated_source_prefix** (`string`) - Translated Source Prefix (String)
+- IPv4 or IPv6 address
+    - **translated_source_prefix_variable** (`string`) - Translated Source Prefix Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_vrrp_groups** (`array`) - IPv6 Vrrp Groups (List - Object)
+
+Elements:
+- id
+- id_variable
+- global_prefix
+- global_prefix_variable
+- link_local_add...
+    - **id** (`integer`) - ID (Integer)
+- Minimum value: 1
+- Maximum value: 255
+      - Range: 1 - 255
+    - **id_variable** (`string`) - ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **global_prefix** (`string`) - Global Prefix (String)
+- IPv4 or IPv6 address
+    - **global_prefix_variable** (`string`) - Global Prefix Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **link_local_address** (`string`) - Link Local Address (String)
+- IPv4 or IPv6 address
+    - **link_local_address_variable** (`string`) - Link Local Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **priority** (`integer`) - Priority (Integer)
+- Minimum value: 1
+- Maximum value: 254
+      - Range: 1 - 254
+    - **priority_variable** (`string`) - Priority Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **timer** (`integer`) - Timer (Integer)
+- Minimum value: 100
+- Maximum value: 40950
+      - Range: 100 - 40950
+    - **timer_variable** (`string`) - Timer Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **track_prefix_list** (`string`) - Track Prefix List (String)
+    - **track_prefix_list_variable** (`string`) - Track Prefix List Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **track_omp** (`boolean`) - Track Omp (Boolean)
+    - **track_omp_variable** (`string`) - Track Omp Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **load_interval** (`integer`) - Load Interval (Integer)
+- Minimum value: 30
+- Maximum value: 600
+    - Range: 30 - 600
+  - **load_interval_variable** (`string`) - Load Interval Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **mac_address** (`string`) - MAC Address (String)
+    - Pattern: `^(([a-fA-F\d]{2}:){5}[a-fA-F\d]{2})$`
+  - **mac_address_variable** (`string`) - MAC Address Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **media_type** (`string`) - Media Type (String)
+- Allowed values: auto-select, rj45, sfp
+    - Allowed: `auto-select`, `rj45`, `sfp`
+  - **media_type_variable** (`string`) - Media Type Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **mtu** (`integer`) - MTU (Integer)
+- Minimum value: 1500
+- Maximum value: 9216
+    - Range: 1500 - 9216
+  - **mtu_variable** (`string`) - MTU Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **rewrite_rule** (`string`) - Rewrite Rule (String)
+- Maximum length: 128
+    - Length: 0 - 128
+  - **rewrite_rule_variable** (`string`) - Rewrite Rule Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **shaping_rate** (`integer`) - Shaping Rate (Integer)
+- Minimum value: 8
+- Maximum value: 100000000
+    - Range: 8 - 100000000
+  - **shaping_rate_variable** (`string`) - Shaping Rate Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **shutdown** (`boolean`) - Shutdown (Boolean)
+  - **shutdown_variable** (`string`) - Shutdown Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **static_arps** (`array`) - Static Arps (List - Object)
+
+Elements:
+- ip_address
+- ip_address_variable
+- mac_address
+- mac_address_variable
+- optiona...
+    - **ip_address** (`string`) - IP Address (String)
+- IPv4 or IPv6 address
+    - **ip_address_variable** (`string`) - IP Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **mac_address** (`string`) - MAC Address (String)
+      - Pattern: `^(([a-fA-F\d]{2}:){5}[a-fA-F\d]{2})$`
+    - **mac_address_variable** (`string`) - MAC Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+  - **static_sgt** (`integer`) - Static SGT (Integer)
+- Minimum value: 2
+- Maximum value: 65519
+    - Range: 2 - 65519
+  - **static_sgt_variable** (`string`) - Static SGT Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **sgt_enforcement** (`boolean`) - SGT Enforcement (Boolean)
+  - **sgt_enforcement_tag** (`integer`) - SGT Enforcement Tag (Integer)
+- Minimum value: 2
+- Maximum value: 65519
+    - Range: 2 - 65519
+  - **sgt_enforcement_tag_variable** (`string`) - SGT Enforcement Tag Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **sgt_propagation** (`boolean`) - SGT Propagation (Boolean)
+  - **sgt_trusted** (`boolean`) - SGT Trusted (Boolean)
+  - **speed** (`integer`) - Speed (Integer)
+- Allowed values: 10, 100, 1000, 2500, 10000
+    - Allowed: `10`, `100`, `1000`, `2500`, `10000`
+  - **speed_variable** (`string`) - Speed Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tcp_mss** (`integer`) - Tcp Mss (Integer)
+- Minimum value: 500
+- Maximum value: 1460
+    - Range: 500 - 1460
+  - **tcp_mss_variable** (`string`) - Tcp Mss Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tloc_extension** (`string`) - Tloc Extension (String)
+  - **tloc_extension_variable** (`string`) - Tloc Extension Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tracker** (`string`) - Tracker (String)
+  - **tracker_variable** (`string`) - Tracker Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tunnel_interface** (`object`) - Tunnel Interface (Object)
+
+Elements:
+- allow_service_all
+- allow_service_all_variable
+- allow_service_bgp
+- allow_servic...
+    - **allow_service_all** (`boolean`) - Allow Service All (Boolean)
+    - **allow_service_all_variable** (`string`) - Allow Service All Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_bgp** (`boolean`) - Allow Service BGP (Boolean)
+    - **allow_service_bgp_variable** (`string`) - Allow Service BGP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_dhcp** (`boolean`) - Allow Service DHCP (Boolean)
+    - **allow_service_dhcp_variable** (`string`) - Allow Service DHCP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_dns** (`boolean`) - Allow Service DNS (Boolean)
+    - **allow_service_dns_variable** (`string`) - Allow Service DNS Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_https** (`boolean`) - Allow Service Https (Boolean)
+    - **allow_service_https_variable** (`string`) - Allow Service Https Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_icmp** (`boolean`) - Allow Service Icmp (Boolean)
+    - **allow_service_icmp_variable** (`string`) - Allow Service Icmp Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_netconf** (`boolean`) - Allow Service Netconf (Boolean)
+    - **allow_service_netconf_variable** (`string`) - Allow Service Netconf Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_ntp** (`boolean`) - Allow Service NTP (Boolean)
+    - **allow_service_ntp_variable** (`string`) - Allow Service NTP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_ospf** (`boolean`) - Allow Service OSPF (Boolean)
+    - **allow_service_ospf_variable** (`string`) - Allow Service OSPF Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_snmp** (`boolean`) - Allow Service SNMP (Boolean)
+    - **allow_service_snmp_variable** (`string`) - Allow Service SNMP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_ssh** (`boolean`) - Allow Service SSH (Boolean)
+    - **allow_service_ssh_variable** (`string`) - Allow Service SSH Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_stun** (`boolean`) - Allow Service Stun (Boolean)
+    - **allow_service_stun_variable** (`string`) - Allow Service Stun Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **bind_loopback_tunnel** (`string`) - Bind Loopback Tunnel (String)
+    - **bind_loopback_tunnel_variable** (`string`) - Bind Loopback Tunnel Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **border** (`boolean`) - Border (Boolean)
+    - **border_variable** (`string`) - Border Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **carrier** (`string`) - Carrier (String)
+- Allowed values: default, carrier1, carrier2, carrier3, carrier4, carrier5, carrier6, carrier7, carrie...
+      - Allowed: `default`, `carrier1`, `carrier2`, `carrier3`, `carrier4`, `carrier5`, `carrier6`, `carrier7`, `carrier8`
+    - **carrier_variable** (`string`) - Carrier Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **clear_dont_fragment** (`boolean`) - Clear Dont Fragment (Boolean)
+    - **clear_dont_fragment_variable** (`string`) - Clear Dont Fragment Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **color** (`string`) - Color (String)
+- Allowed values: 3g, biz-internet, blue, bronze, custom1, custom2, custom3, default, gold, green, lte, m...
+      - Allowed: `3g`, `biz-internet`, `blue`, `bronze`, `custom1`, `custom2`, `custom3`, `default`, `gold`, `green`, `lte`, `metro-ethernet`, `mpls`, `public-internet`, `private1`, `... +7 more`
+    - **color_variable** (`string`) - Color Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **core_region** (`string`) - Core Region (String)
+- Allowed values: core, core-shared
+      - Allowed: `core`, `core-shared`
+    - **core_region_variable** (`string`) - Core Region Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **enable_core_region** (`boolean`) - Enable Core Region (Boolean)
+    - **exclude_controller_groups** (`array`) - Exclude Controller Groups (List - Integer)
+    - **exclude_controller_groups_variable** (`string`) - Exclude Controller Groups Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **gre_encapsulation** (`boolean`) - Gre Encapsulation (Boolean)
+    - **gre_preference** (`integer`) - Gre Preference (Integer)
+- Maximum value: 4294967295
+      - Range: .. - 4294967295
+    - **gre_preference_variable** (`string`) - Gre Preference Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **gre_tunnel_destination_ip** (`string`) - Gre Tunnel Destination IP (String)
+- IPv4 or IPv6 address
+    - **gre_tunnel_destination_ip_variable** (`string`) - Gre Tunnel Destination IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **gre_weight** (`integer`) - Gre Weight (Integer)
+- Minimum value: 1
+- Maximum value: 255
+      - Range: 1 - 255
+    - **gre_weight_variable** (`string`) - Gre Weight Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **group** (`integer`) - Group (Integer)
+- Minimum value: 1
+- Maximum value: 4294967295
+      - Range: 1 - 4294967295
+    - **group_variable** (`string`) - Group Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **hello_interval** (`integer`) - Hello Interval (Integer)
+- Minimum value: 100
+- Maximum value: 600000
+      - Range: 100 - 600000
+    - **hello_interval_variable** (`string`) - Hello Interval Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **hello_tolerance** (`integer`) - Hello Tolerance (Integer)
+- Minimum value: 12
+- Maximum value: 6000
+      - Range: 12 - 6000
+    - **hello_tolerance_variable** (`string`) - Hello Tolerance Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ipsec_encapsulation** (`boolean`) - Ipsec Encapsulation (Boolean)
+    - **ipsec_preference** (`integer`) - Ipsec Preference (Integer)
+- Maximum value: 4294967295
+      - Range: .. - 4294967295
+    - **ipsec_preference_variable** (`string`) - Ipsec Preference Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ipsec_weight** (`integer`) - Ipsec Weight (Integer)
+- Minimum value: 1
+- Maximum value: 255
+      - Range: 1 - 255
+    - **ipsec_weight_variable** (`string`) - Ipsec Weight Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **last_resort_circuit** (`boolean`) - Last Resort Circuit (Boolean)
+    - **last_resort_circuit_variable** (`string`) - Last Resort Circuit Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **low_bandwidth_link** (`boolean`) - Low Bandwidth Link (Boolean)
+    - **low_bandwidth_link_variable** (`string`) - Low Bandwidth Link Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **max_control_connections** (`integer`) - Max Control Connections (Integer)
+- Maximum value: 100
+      - Range: .. - 100
+    - **max_control_connections_variable** (`string`) - Max Control Connections Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **nat_refresh_interval** (`integer`) - Nat Refresh Interval (Integer)
+- Minimum value: 1
+- Maximum value: 60
+      - Range: 1 - 60
+    - **nat_refresh_interval_variable** (`string`) - Nat Refresh Interval Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **network_broadcast** (`boolean`) - Network Broadcast (Boolean)
+    - **network_broadcast_variable** (`string`) - Network Broadcast Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **port_hop** (`boolean`) - Port Hop (Boolean)
+    - **port_hop_variable** (`string`) - Port Hop Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **tcp_mss** (`integer`) - Tcp Mss (Integer)
+- Minimum value: 500
+- Maximum value: 1460
+      - Range: 500 - 1460
+    - **per_tunnel_qos_bandwidth_percent** (`integer`) - Per Tunnel QoS Bandwidth Percent (Integer)
+- Minimum value: 1
+- Maximum value: 99
+      - Range: 1 - 99
+    - **per_tunnel_qos_bandwidth_percent_variable** (`string`) - Per Tunnel QoS Bandwidth Percent Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **per_tunnel_qos_mode** (`string`) - Per Tunnel QoS Mode (String)
+- Allowed values: hub, spoke
+      - Allowed: `hub`, `spoke`
+    - **per_tunnel_qos_mode_variable** (`string`) - Per Tunnel QoS Mode Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **propagate_sgt** (`boolean`) - Propagate SGT (Boolean)
+    - **propagate_sgt_variable** (`string`) - Propagate SGT Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **restrict** (`boolean`) - Restrict (Boolean)
+    - **restrict_variable** (`string`) - Restrict Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **secondary_region** (`string`) - Secondary Region (String)
+- Allowed values: off, secondary-only, secondary-shared
+      - Allowed: `off`, `secondary-only`, `secondary-shared`
+    - **secondary_region_variable** (`string`) - Secondary Region Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **vbond_as_stun_server** (`boolean`) - Vbond AS Stun Server (Boolean)
+    - **vbond_as_stun_server_variable** (`string`) - Vbond AS Stun Server Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **vmanage_connection_preference** (`integer`) - Vmanage Connection Preference (Integer)
+- Maximum value: 8
+      - Range: .. - 8
+    - **vmanage_connection_preference_variable** (`string`) - Vmanage Connection Preference Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **qos_map** (`string`) - QoS Map (String)
+- Maximum length: 128
+    - Length: 0 - 128
+  - **qos_map_variable** (`string`) - QoS Map Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **vpn_qos_map** (`string`) - VPN QoS Map (String)
+- Maximum length: 128
+    - Length: 0 - 128
+  - **vpn_qos_map_variable** (`string`) - VPN QoS Map Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **global_settings_templates** (`array`) - Global Settings Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- arp_pro...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **arp_proxy** (`boolean`) - ARP Proxy (Boolean)
+  - **arp_proxy_variable** (`string`) - ARP Proxy Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **cdp** (`boolean`) - CDP (Boolean)
+  - **cdp_variable** (`string`) - CDP Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **console_logging** (`boolean`) - Console Logging (Boolean)
+  - **console_logging_variable** (`string`) - Console Logging Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **domain_lookup** (`boolean`) - Domain Lookup (Boolean)
+  - **domain_lookup_variable** (`string`) - Domain Lookup Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ftp_passive** (`boolean`) - Ftp Passive (Boolean)
+  - **ftp_passive_variable** (`string`) - Ftp Passive Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **http_authentication** (`string`) - Http Authentication (String)
+- Allowed values: local, aaa
+    - Allowed: `local`, `aaa`
+  - **http_authentication_variable** (`string`) - Http Authentication Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **http_server** (`boolean`) - Http Server (Boolean)
+  - **http_server_variable** (`string`) - Http Server Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **https_server** (`boolean`) - Https Server (Boolean)
+  - **https_server_variable** (`string`) - Https Server Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ignore_bootp** (`boolean`) - Ignore Bootp (Boolean)
+  - **ignore_bootp_variable** (`string`) - Ignore Bootp Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ip_source_routing** (`boolean`) - IP Source Routing (Boolean)
+  - **ip_source_routing_variable** (`string`) - IP Source Routing Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **lldp** (`boolean`) - LLDP (Boolean)
+  - **lldp_variable** (`string`) - LLDP Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **nat64_udp_timeout** (`integer`) - Nat64 Udp Timeout (Integer)
+- Minimum value: 1
+- Maximum value: 536870
+    - Range: 1 - 536870
+  - **nat64_udp_timeout_variable** (`string`) - Nat64 Udp Timeout Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **nat64_tcp_timeout** (`integer`) - Nat64 Tcp Timeout (Integer)
+- Minimum value: 1
+- Maximum value: 536870
+    - Range: 1 - 536870
+  - **nat64_tcp_timeout_variable** (`string`) - Nat64 Tcp Timeout Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **rsh_rcp** (`boolean`) - Rsh Rcp (Boolean)
+  - **rsh_rcp_variable** (`string`) - Rsh Rcp Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **snmp_ifindex_persist** (`boolean`) - SNMP Ifindex Persist (Boolean)
+  - **snmp_ifindex_persist_variable** (`string`) - SNMP Ifindex Persist Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **source_interface** (`string`) - Source Interface (String)
+  - **source_interface_variable** (`string`) - Source Interface Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ssh_version** (`integer`) - SSH Version (Integer)
+- Default value: 2
+- Minimum value: 1
+- Maximum value: 2
+    - Default: `2` | Range: 1 - 2
+  - **ssh_version_variable** (`string`) - SSH Version Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tcp_keepalives_in** (`boolean`) - Tcp Keepalives In (Boolean)
+  - **tcp_keepalives_in_variable** (`string`) - Tcp Keepalives In Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tcp_keepalives_out** (`boolean`) - Tcp Keepalives Out (Boolean)
+  - **tcp_keepalives_out_variable** (`string`) - Tcp Keepalives Out Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tcp_small_servers** (`boolean`) - Tcp Small Servers (Boolean)
+  - **tcp_small_servers_variable** (`string`) - Tcp Small Servers Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **telnet_outbound** (`boolean`) - Telnet Outbound (Boolean)
+  - **telnet_outbound_variable** (`string`) - Telnet Outbound Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **udp_small_servers** (`boolean`) - Udp Small Servers (Boolean)
+  - **udp_small_servers_variable** (`string`) - Udp Small Servers Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **vty_logging** (`boolean`) - Vty Logging (Boolean)
+  - **vty_logging_variable** (`string`) - Vty Logging Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **igmp_templates** (`array`) - IGMP Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- interfaces
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **interfaces** (`array`) - Interfaces (List - Object)
+
+Elements:
+- name
+- name_variable
+- join_groups
+- optional
+    - **name** (`string`) - Name (String)
+    - **name_variable** (`string`) - Name Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **join_groups** (`array`) - Join Groups (List - Object)
+
+Elements:
+- group_address
+- group_address_variable
+- source
+- source_variable
+      - **group_address** (`string`) - Group Address (String)
+- IPv4 or IPv6 address
+      - **group_address_variable** (`string`) - Group Address Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **source** (`string`) - Source (String)
+- IPv4 or IPv6 address
+      - **source_variable** (`string`) - Source Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+- **ipsec_interface_templates** (`array`) - Ipsec Interface Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- applica...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **application** (`string`) - Application (String)
+- Allowed values: none, sig
+    - Allowed: `none`, `sig`
+  - **application_variable** (`string`) - Application Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **clear_dont_fragment** (`boolean`) - Clear Dont Fragment (Boolean)
+  - **clear_dont_fragment_variable** (`string`) - Clear Dont Fragment Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **dead_peer_detection_interval** (`integer`) - Dead Peer Detection Interval (Integer)
+- Minimum value: 10
+- Maximum value: 3600
+    - Range: 10 - 3600
+  - **dead_peer_detection_interval_variable** (`string`) - Dead Peer Detection Interval Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **dead_peer_detection_retries** (`integer`) - Dead Peer Detection Retries (Integer)
+- Minimum value: 2
+- Maximum value: 60
+    - Range: 2 - 60
+  - **dead_peer_detection_retries_variable** (`string`) - Dead Peer Detection Retries Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ike** (`object`) - Ike (Object)
+
+Elements:
+- ciphersuite
+- ciphersuite_variable
+- group
+- group_variable
+- mode
+- mode_variable
+- pre_share...
+    - **ciphersuite** (`string`) - Ciphersuite (String)
+- Allowed values: aes256-cbc-sha1, aes256-cbc-sha2, aes128-cbc-sha1, aes128-cbc-sha2
+      - Allowed: `aes256-cbc-sha1`, `aes256-cbc-sha2`, `aes128-cbc-sha1`, `aes128-cbc-sha2`
+    - **ciphersuite_variable** (`string`) - Ciphersuite Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **group** (`integer`) - Group (Integer)
+- Allowed values: 2, 14, 15, 16, 19, 20, 21, 24
+      - Allowed: `2`, `14`, `15`, `16`, `19`, `20`, `21`, `24`
+    - **group_variable** (`string`) - Group Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **mode** (`string`) - Mode (String)
+- Allowed values: main, aggressive
+      - Allowed: `main`, `aggressive`
+    - **mode_variable** (`string`) - Mode Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **pre_shared_key** (`string`) - Pre Shared Key (String)
+- Maximum length: 127
+      - Length: 0 - 127
+    - **pre_shared_key_variable** (`string`) - Pre Shared Key Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **pre_shared_key_local_id** (`string`) - Pre Shared Key Local ID (String)
+- Maximum length: 63
+      - Length: 0 - 63
+    - **pre_shared_key_local_id_variable** (`string`) - Pre Shared Key Local ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **pre_shared_key_remote_id** (`string`) - Pre Shared Key Remote ID (String)
+- Maximum length: 63
+      - Length: 0 - 63
+    - **pre_shared_key_remote_id_variable** (`string`) - Pre Shared Key Remote ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **rekey_interval** (`integer`) - Rekey Interval (Integer)
+- Minimum value: 60
+- Maximum value: 86400
+      - Range: 60 - 86400
+    - **rekey_interval_variable** (`string`) - Rekey Interval Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **version** (`integer`) - Version (Integer)
+- Minimum value: 1
+- Maximum value: 2
+      - Range: 1 - 2
+  - **interface_description** (`string`) - Interface Description (String)
+  - **interface_description_variable** (`string`) - Interface Description Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **interface_name** (`string`) - Interface Name (String)
+    - Pattern: `^(ipsec[0-9]{0,3}|gre[0-9]{0,3})$`
+  - **interface_name_variable** (`string`) - Interface Name Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ip_address** (`string`) - IP Address (String)
+- IPv4 or IPv6 address
+  - **ip_address_variable** (`string`) - IP Address Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipsec** (`object`) - Ipsec (Object)
+
+Elements:
+- ciphersuite
+- ciphersuite_variable
+- perfect_forward_secrecy
+- perfect_forward_secrecy_varia...
+    - **ciphersuite** (`string`) - Ciphersuite (String)
+- Allowed values: aes256-cbc-sha1, aes256-cbc-sha384, aes256-cbc-sha256, aes256-cbc-sha512, aes256-...
+      - Allowed: `aes256-cbc-sha1`, `aes256-cbc-sha384`, `aes256-cbc-sha256`, `aes256-cbc-sha512`, `aes256-gcm`, `null-sha1`, `null-sha384`, `null-sha256`, `null-sha512`
+    - **ciphersuite_variable** (`string`) - Ciphersuite Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **perfect_forward_secrecy** (`string`) - Perfect Forward Secrecy (String)
+- Allowed values: group-1, group-2, group-5, group-14, group-15, group-16, group-19, gr...
+      - Allowed: `group-1`, `group-2`, `group-5`, `group-14`, `group-15`, `group-16`, `group-19`, `group-20`, `group-21`, `group-24`, `none`
+    - **perfect_forward_secrecy_variable** (`string`) - Perfect Forward Secrecy Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **rekey_interval** (`integer`) - Rekey Interval (Integer)
+- Minimum value: 120
+- Maximum value: 2592000
+      - Range: 120 - 2592000
+    - **rekey_interval_variable** (`string`) - Rekey Interval Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **replay_window** (`integer`) - Replay Window (Integer)
+- Minimum value: 64
+- Maximum value: 4096
+      - Range: 64 - 4096
+    - **replay_window_variable** (`string`) - Replay Window Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **mtu** (`integer`) - MTU (Integer)
+- Minimum value: 576
+- Maximum value: 9216
+    - Range: 576 - 9216
+  - **mtu_variable** (`string`) - MTU Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **shutdown** (`boolean`) - Shutdown (Boolean)
+  - **shutdown_variable** (`string`) - Shutdown Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tcp_mss** (`integer`) - Tcp Mss (Integer)
+- Minimum value: 500
+- Maximum value: 1460
+    - Range: 500 - 1460
+  - **tcp_mss_variable** (`string`) - Tcp Mss Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tracker** (`string`) - Tracker (String)
+  - **tracker_variable** (`string`) - Tracker Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tunnel_destination** (`object`) - Tunnel Destination (String, String)
+  - **tunnel_destination_variable** (`string`) - Tunnel Destination Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tunnel_source_interface** (`string`) - Tunnel Source Interface (String)
+  - **tunnel_source_interface_variable** (`string`) - Tunnel Source Interface Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tunnel_source_ip** (`string`) - Tunnel Source IP (String)
+- IPv4 or IPv6 address
+  - **tunnel_source_ip_variable** (`string`) - Tunnel Source IP Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **logging_templates** (`array`) - Logging Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- disk_logging
+- ...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **disk_logging** (`boolean`) - Disk Logging (Boolean)
+  - **disk_logging_variable** (`string`) - Disk Logging Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_servers** (`array`) - Ipv4 Servers (List - Object)
+
+Elements:
+- hostname_ip
+- hostname_ip_variable
+- enable_tls
+- enable_tls_variable
+- loggin...
+    - **hostname_ip** (`object`) - Hostname IP (String, String)
+    - **hostname_ip_variable** (`string`) - Hostname IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **enable_tls** (`boolean`) - Enable TLS (Boolean)
+    - **enable_tls_variable** (`string`) - Enable TLS Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **logging_level** (`string`) - Logging Level (String)
+- Allowed values: alert, critical, debugging, emergency, errors, information, notice, warn
+      - Allowed: `alert`, `critical`, `debugging`, `emergency`, `errors`, `information`, `notice`, `warn`
+    - **logging_level_variable** (`string`) - Logging Level Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **source_interface** (`string`) - Source Interface (String)
+    - **source_interface_variable** (`string`) - Source Interface Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **tls_profile** (`string`) - TLS Profile (String)
+- Minimum length: 1
+- Maximum length: 20
+      - Length: 1 - 20
+    - **tls_profile_variable** (`string`) - TLS Profile Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **vpn_id** (`integer`) - VPN ID (Integer)
+- Maximum value: 65530
+      - Range: .. - 65530
+    - **vpn_id_variable** (`string`) - VPN ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_servers** (`array`) - IPv6 Servers (List - Object)
+
+Elements:
+- hostname_ip
+- hostname_ip_variable
+- enable_tls
+- enable_tls_variable
+- loggin...
+    - **hostname_ip** (`object`) - Hostname IP (String, String)
+    - **hostname_ip_variable** (`string`) - Hostname IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **enable_tls** (`boolean`) - Enable TLS (Boolean)
+    - **enable_tls_variable** (`string`) - Enable TLS Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **logging_level** (`string`) - Logging Level (String)
+- Allowed values: alert, critical, debugging, emergency, errors, information, notice, warn
+      - Allowed: `alert`, `critical`, `debugging`, `emergency`, `errors`, `information`, `notice`, `warn`
+    - **logging_level_variable** (`string`) - Logging Level Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **source_interface** (`string`) - Source Interface (String)
+    - **source_interface_variable** (`string`) - Source Interface Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **tls_profile** (`string`) - TLS Profile (String)
+- Minimum length: 1
+- Maximum length: 20
+      - Length: 1 - 20
+    - **tls_profile_variable** (`string`) - TLS Profile Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **vpn_id** (`integer`) - VPN ID (Integer)
+- Maximum value: 65530
+      - Range: .. - 65530
+    - **vpn_id_variable** (`string`) - VPN ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **log_rotations** (`integer`) - Log Rotations (Integer)
+- Minimum value: 1
+- Maximum value: 10
+    - Range: 1 - 10
+  - **log_rotations_variable** (`string`) - Log Rotations Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **max_size** (`integer`) - Max Size (Integer)
+- Minimum value: 1
+- Maximum value: 20
+    - Range: 1 - 20
+  - **max_size_variable** (`string`) - Max Size Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tls_profiles** (`array`) - TLS Profiles (List - Object)
+
+Elements:
+- authentication_type
+- authentication_type_variable
+- ciphersuites
+- ciphersuit...
+    - **authentication_type** (`string`) - Authentication Type (String)
+- Allowed values: server, mutual
+      - Allowed: `server`, `mutual`
+    - **authentication_type_variable** (`string`) - Authentication Type Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ciphersuites** (`array`) - Ciphersuites (List - String)
+    - **ciphersuites_variable** (`string`) - Ciphersuites Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **name** (`string`) - Name (String)
+- Minimum length: 1
+- Maximum length: 20
+      - Length: 1 - 20
+    - **name_variable** (`string`) - Name Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **version** (`string`) - Version (String)
+- Allowed values: TLSv1.1, TLSv1.2
+      - Allowed: `TLSv1.1`, `TLSv1.2`
+    - **version_variable** (`string`) - Version Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+- **multicast_templates** (`array`) - Multicast Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types (required)
+- sp...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) **(required)** - Device Types (List - String)
+  - **spt_only** (`boolean`) - Spt Only (Boolean)
+  - **spt_only_variable** (`string`) - Spt Only Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **local_replicator** (`boolean`) - Local Replicator (Boolean)
+  - **local_replicator_variable** (`string`) - Local Replicator Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **threshold** (`integer`) - Threshold (Integer)
+- Maximum value: 1000
+    - Range: .. - 1000
+  - **threshold_variable** (`string`) - Threshold Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **ntp_templates** (`array`) - NTP Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- authentication_keys...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **authentication_keys** (`array`) - Authentication Keys (List - Object)
+
+Elements:
+- id
+- id_variable
+- value
+- value_variable
+- optional
+    - **id** (`integer`) - ID (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+      - Range: 1 - 65535
+    - **id_variable** (`string`) - ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **value** (`string`) - Value (String)
+- Minimum length: 1
+- Maximum length: 32
+      - Length: 1 - 32
+    - **value_variable** (`string`) - Value Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+  - **master** (`boolean`) - Master (Boolean)
+  - **master_variable** (`string`) - Master Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **master_stratum** (`integer`) - Master Stratum (Integer)
+- Minimum value: 1
+- Maximum value: 15
+    - Range: 1 - 15
+  - **master_stratum_variable** (`string`) - Master Stratum Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **master_source_interface** (`string`) - Master Source Interface (String)
+  - **master_source_interface_variable** (`string`) - Master Source Interface Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **servers** (`array`) - Servers (List - Object)
+
+Elements:
+- authentication_key_id
+- authentication_key_id_variable
+- hostname_ip
+- hostname_ip_...
+    - **authentication_key_id** (`integer`) - Authentication Key ID (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+      - Range: 1 - 65535
+    - **authentication_key_id_variable** (`string`) - Authentication Key ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **hostname_ip** (`object`) - Hostname IP (String, String)
+    - **hostname_ip_variable** (`string`) - Hostname IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **prefer** (`boolean`) - Prefer (Boolean)
+    - **prefer_variable** (`string`) - Prefer Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **source_interface** (`string`) - Source Interface (String)
+    - **source_interface_variable** (`string`) - Source Interface Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **version** (`integer`) - Version (Integer)
+- Minimum value: 1
+- Maximum value: 4
+      - Range: 1 - 4
+    - **version_variable** (`string`) - Version Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **vpn_id** (`integer`) - VPN ID (Integer)
+- Maximum value: 65530
+      - Range: .. - 65530
+    - **vpn_id_variable** (`string`) - VPN ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **trusted_keys** (`array`) - Trusted Keys (List - Integer)
+  - **trusted_keys_variable** (`string`) - Trusted Keys Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **omp_templates** (`array`) - Omp Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- advertisement_inter...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **advertisement_interval** (`integer`) - Advertisement Interval (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+    - Range: 1 - 65535
+  - **advertisement_interval_variable** (`string`) - Advertisement Interval Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ecmp_limit** (`integer`) - Ecmp Limit (Integer)
+- Default value: 16
+- Minimum value: 1
+- Maximum value: 16
+    - Default: `16` | Range: 1 - 16
+  - **ecmp_limit_variable** (`string`) - Ecmp Limit Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **eor_timer** (`integer`) - Eor Timer (Integer)
+- Minimum value: 1
+- Maximum value: 604800
+    - Range: 1 - 604800
+  - **eor_timer_variable** (`string`) - Eor Timer Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **graceful_restart** (`boolean`) - Graceful Restart (Boolean)
+  - **graceful_restart_variable** (`string`) - Graceful Restart Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **graceful_restart_timer** (`integer`) - Graceful Restart Timer (Integer)
+- Minimum value: 1
+- Maximum value: 604800
+    - Range: 1 - 604800
+  - **graceful_restart_timer_variable** (`string`) - Graceful Restart Timer Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **holdtime** (`integer`) - Holdtime (Integer)
+- Minimum value: 3
+- Maximum value: 65535
+    - Range: 3 - 65535
+  - **holdtime_variable** (`string`) - Holdtime Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ignore_region_path_length** (`boolean`) - Ignore Region Path Length (Boolean)
+  - **ignore_region_path_length_variable** (`string`) - Ignore Region Path Length Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_advertise_protocols** (`array`) - Ipv4 Advertise Protocols (List - String)
+  - **ipv6_advertise_protocols** (`array`) - IPv6 Advertise Protocols (List - String)
+  - **omp_admin_distance_ipv4** (`integer`) - Omp Admin Distance Ipv4 (Integer)
+- Minimum value: 1
+- Maximum value: 255
+    - Range: 1 - 255
+  - **omp_admin_distance_ipv4_variable** (`string`) - Omp Admin Distance Ipv4 Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **omp_admin_distance_ipv6** (`integer`) - Omp Admin Distance IPv6 (Integer)
+- Minimum value: 1
+- Maximum value: 255
+    - Range: 1 - 255
+  - **omp_admin_distance_ipv6_variable** (`string`) - Omp Admin Distance IPv6 Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **overlay_as** (`integer`) - Overlay AS (Integer)
+- Minimum value: 1
+- Maximum value: 4294967295
+    - Range: 1 - 4294967295
+  - **overlay_as_variable** (`string`) - Overlay AS Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **send_path_limit** (`integer`) - Send Path Limit (Integer)
+- Default value: 16
+- Minimum value: 1
+- Maximum value: 16
+    - Default: `16` | Range: 1 - 16
+  - **send_path_limit_variable** (`string`) - Send Path Limit Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **shutdown** (`boolean`) - Shutdown (Boolean)
+  - **shutdown_variable** (`string`) - Shutdown Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **transport_gateway** (`string`) - Transport Gateway (String)
+- Allowed values: prefer, ecmp-with-direct-path
+    - Allowed: `prefer`, `ecmp-with-direct-path`
+  - **transport_gateway_variable** (`string`) - Transport Gateway Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **ospf_templates** (`array`) - OSPF Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- areas
+- auto_cost_...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **areas** (`array`) - Areas (List - Object)
+
+Elements:
+- area_number
+- area_number_variable
+- area_type
+- interfaces
+- no_summary
+- no_summary...
+    - **area_number** (`integer`) - Area Number (Integer)
+- Maximum value: 4294967295
+      - Range: .. - 4294967295
+    - **area_number_variable** (`string`) - Area Number Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **area_type** (`string`) - Area Type (String)
+- Allowed values: stub, nssa
+      - Allowed: `stub`, `nssa`
+    - **interfaces** (`array`) - Interfaces (List - Object)
+
+Elements:
+- authentication_message_digest_key
+- authentication_message_digest_key_variable
+-...
+      - **authentication_message_digest_key** (`string`) - Authentication Message Digest Key (String)
+- Minimum length: 1
+- Maximum length: 31
+        - Length: 1 - 31
+      - **authentication_message_digest_key_variable** (`string`) - Authentication Message Digest Key Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **authentication_message_digest_key_id** (`integer`) - Authentication Message Digest Key ID (Integer)
+- Minimum value: 1
+- Maximum value: 255
+        - Range: 1 - 255
+      - **authentication_message_digest_key_id_variable** (`string`) - Authentication Message Digest Key ID Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **authentication_type** (`string`) - Authentication Type (String)
+- Allowed values: simple, message-digest, null
+        - Allowed: `simple`, `message-digest`, `null`
+      - **authentication_type_variable** (`string`) - Authentication Type Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **cost** (`integer`) - Cost (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+        - Range: 1 - 65535
+      - **cost_variable** (`string`) - Cost Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **dead_interval** (`integer`) - Dead Interval (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+        - Range: 1 - 65535
+      - **dead_interval_variable** (`string`) - Dead Interval Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **hello_interval** (`integer`) - Hello Interval (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+        - Range: 1 - 65535
+      - **hello_interval_variable** (`string`) - Hello Interval Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **name** (`string`) - Name (String)
+      - **name_variable** (`string`) - Name Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **network_type** (`string`) - Network Type (String)
+- Allowed values: broadcast, point-to-point, non-broadcast, point-to-multipoint
+        - Allowed: `broadcast`, `point-to-point`, `non-broadcast`, `point-to-multipoint`
+      - **network_type_variable** (`string`) - Network Type Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **passive_interface** (`boolean`) - Passive Interface (Boolean)
+      - **passive_interface_variable** (`string`) - Passive Interface Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **priority** (`integer`) - Priority (Integer)
+- Maximum value: 255
+        - Range: .. - 255
+      - **priority_variable** (`string`) - Priority Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **retransmit_interval** (`integer`) - Retransmit Interval (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+        - Range: 1 - 65535
+      - **retransmit_interval_variable** (`string`) - Retransmit Interval Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **no_summary** (`boolean`) - No Summary (Boolean)
+    - **no_summary_variable** (`string`) - No Summary Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **ranges** (`array`) - Ranges (List - Object)
+
+Elements:
+- address
+- address_variable
+- cost
+- cost_variable
+- no_advertise
+- no_advertise_vari...
+      - **address** (`string`) - Address (String)
+- IPv4 or IPv6 address
+      - **address_variable** (`string`) - Address Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **cost** (`integer`) - Cost (Integer)
+- Minimum value: 1
+- Maximum value: 16777214
+        - Range: 1 - 16777214
+      - **cost_variable** (`string`) - Cost Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **no_advertise** (`boolean`) - No Advertise (Boolean)
+      - **no_advertise_variable** (`string`) - No Advertise Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **auto_cost_reference_bandwidth** (`integer`) - Auto Cost Reference Bandwidth (Integer)
+- Minimum value: 1
+- Maximum value: 4294967
+    - Range: 1 - 4294967
+  - **auto_cost_reference_bandwidth_variable** (`string`) - Auto Cost Reference Bandwidth Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **compatible_rfc1583** (`boolean`) - Compatible Rfc1583 (Boolean)
+  - **compatible_rfc1583_variable** (`string`) - Compatible Rfc1583 Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **default_information_originate** (`boolean`) - Default Information Originate (Boolean)
+  - **default_information_originate_always** (`boolean`) - Default Information Originate Always (Boolean)
+  - **default_information_originate_always_variable** (`string`) - Default Information Originate Always Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **default_information_originate_metric** (`integer`) - Default Information Originate Metric (Integer)
+- Maximum value: 16777214
+    - Range: .. - 16777214
+  - **default_information_originate_metric_variable** (`string`) - Default Information Originate Metric Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **default_information_originate_metric_type** (`string`) - Default Information Originate Metric Type (String)
+- Allowed values: type1, type2
+    - Allowed: `type1`, `type2`
+  - **default_information_originate_metric_type_variable** (`string`) - Default Information Originate Metric Type Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **distance_inter_area** (`integer`) - Distance Inter Area (Integer)
+- Minimum value: 1
+- Maximum value: 255
+    - Range: 1 - 255
+  - **distance_inter_area_variable** (`string`) - Distance Inter Area Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **distance_intra_area** (`integer`) - Distance Intra Area (Integer)
+- Minimum value: 1
+- Maximum value: 255
+    - Range: 1 - 255
+  - **distance_intra_area_variable** (`string`) - Distance Intra Area Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **distance_external** (`integer`) - Distance External (Integer)
+- Minimum value: 1
+- Maximum value: 255
+    - Range: 1 - 255
+  - **distance_external_variable** (`string`) - Distance External Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **max_metric_router_lsas** (`array`) - Max Metric Router Lsas (List - Object)
+
+Elements:
+- time
+- time_variable
+- type (required)
+    - **time** (`integer`) - Time (Integer)
+- Minimum value: 5
+- Maximum value: 86400
+      - Range: 5 - 86400
+    - **time_variable** (`string`) - Time Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **type** (`string`) **(required)** - Type (String)
+- Allowed values: administrative, on-startup
+      - Allowed: `administrative`, `on-startup`
+  - **redistributes** (`array`) - Redistributes (List - Object)
+
+Elements:
+- nat_dia
+- nat_dia_variable
+- optional
+- protocol
+- protocol_variable
+- route_...
+    - **nat_dia** (`boolean`) - Nat Dia (Boolean)
+    - **nat_dia_variable** (`string`) - Nat Dia Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **protocol** (`string`) - Protocol (String)
+- Allowed values: bgp, connected, eigrp, nat, omp, static
+      - Allowed: `bgp`, `connected`, `eigrp`, `nat`, `omp`, `static`
+    - **protocol_variable** (`string`) - Protocol Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **route_policy** (`string`) - Route Policy (String)
+    - **route_policy_variable** (`string`) - Route Policy Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **route_policy** (`string`) - Route Policy (String)
+  - **route_policy_variable** (`string`) - Route Policy Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **router_id** (`string`) - Router ID (String)
+- IPv4 or IPv6 address
+  - **router_id_variable** (`string`) - Router ID Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **timers_spf_delay** (`integer`) - Timers Spf Delay (Integer)
+- Minimum value: 1
+- Maximum value: 600000
+    - Range: 1 - 600000
+  - **timers_spf_delay_variable** (`string`) - Timers Spf Delay Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **timers_spf_initial_hold** (`integer`) - Timers Spf Initial Hold (Integer)
+- Minimum value: 1
+- Maximum value: 600000
+    - Range: 1 - 600000
+  - **timers_spf_initial_hold_variable** (`string`) - Timers Spf Initial Hold Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **timers_spf_max_hold** (`integer`) - Timers Spf Max Hold (Integer)
+- Minimum value: 1
+- Maximum value: 600000
+    - Range: 1 - 600000
+  - **timers_spf_max_hold_variable** (`string`) - Timers Spf Max Hold Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **pim_templates** (`array`) - Pim Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- auto_rp
+- auto_rp_v...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **auto_rp** (`boolean`) - Auto Rp (Boolean)
+  - **auto_rp_variable** (`string`) - Auto Rp Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **bsr_candidate_interface** (`string`) - Bsr Candidate Interface (String)
+  - **bsr_candidate_interface_variable** (`string`) - Bsr Candidate Interface Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **bsr_candidate_hash_mask_length** (`integer`) - Bsr Candidate Hash Mask Length (Integer)
+- Maximum value: 32
+    - Range: .. - 32
+  - **bsr_candidate_hash_mask_length_variable** (`string`) - Bsr Candidate Hash Mask Length Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **bsr_candidate_priority** (`integer`) - Bsr Candidate Priority (Integer)
+- Minimum value: 1
+- Maximum value: 255
+    - Range: 1 - 255
+  - **bsr_candidate_priority_variable** (`string`) - Bsr Candidate Priority Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **bsr_candidate_rp_access_list** (`string`) - Bsr Candidate Rp Access List (String)
+  - **bsr_candidate_rp_access_list_variable** (`string`) - Bsr Candidate Rp Access List Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **interfaces** (`array`) - Interfaces (List - Object)
+
+Elements:
+- interface_name
+- interface_name_variable
+- join_prune_interval
+- join_prune_inte...
+    - **interface_name** (`string`) - Interface Name (String)
+    - **interface_name_variable** (`string`) - Interface Name Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **join_prune_interval** (`integer`) - Join Prune Interval (Integer)
+- Minimum value: 10
+- Maximum value: 600
+      - Range: 10 - 600
+    - **join_prune_interval_variable** (`string`) - Join Prune Interval Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **query_interval** (`integer`) - Query Interval (Integer)
+- Minimum value: 1
+- Maximum value: 18725
+      - Range: 1 - 18725
+    - **query_interval_variable** (`string`) - Query Interval Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **rp_addresses** (`array`) - Rp Addresses (List - Object)
+
+Elements:
+- access_list
+- access_list_variable
+- ip_address
+- ip_address_variable
+- option...
+    - **access_list** (`string`) - Access List (String)
+    - **access_list_variable** (`string`) - Access List Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ip_address** (`string`) - IP Address (String)
+- IPv4 or IPv6 address
+    - **ip_address_variable** (`string`) - IP Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **override** (`boolean`) - Override (Boolean)
+    - **override_variable** (`string`) - Override Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **rp_announces** (`array`) - Rp Announces (List - Object)
+
+Elements:
+- interface_name
+- interface_name_variable
+- optional
+- scope
+- scope_variable
+    - **interface_name** (`string`) - Interface Name (String)
+    - **interface_name_variable** (`string`) - Interface Name Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **scope** (`integer`) - Scope (Integer)
+- Maximum value: 255
+      - Range: .. - 255
+    - **scope_variable** (`string`) - Scope Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **rp_candidates** (`array`) - Rp Candidates (List - Object)
+
+Elements:
+- access_list
+- access_list_variable
+- interface_name
+- interface_name_variable...
+    - **access_list** (`string`) - Access List (String)
+    - **access_list_variable** (`string`) - Access List Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **interface_name** (`string`) - Interface Name (String)
+    - **interface_name_variable** (`string`) - Interface Name Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **interval** (`integer`) - Interval (Integer)
+- Minimum value: 1
+- Maximum value: 16383
+      - Range: 1 - 16383
+    - **interval_variable** (`string`) - Interval Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **priority** (`integer`) - Priority (Integer)
+- Minimum value: 1
+- Maximum value: 255
+      - Range: 1 - 255
+    - **priority_variable** (`string`) - Priority Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **rp_discovery_interface** (`string`) - Rp Discovery Interface (String)
+  - **rp_discovery_interface_variable** (`string`) - Rp Discovery Interface Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **rp_discovery_scope** (`integer`) - Rp Discovery Scope (Integer)
+- Maximum value: 255
+    - Range: .. - 255
+  - **rp_discovery_scope_variable** (`string`) - Rp Discovery Scope Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **spt_threshold** (`string`) - Spt Threshold (String)
+- Allowed values: 0, infinity
+    - Allowed: `0`, `infinity`
+  - **spt_threshold_variable** (`string`) - Spt Threshold Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ssm_access_list_range** (`string`) - Ssm Access List Range (String)
+  - **ssm_access_list_range_variable** (`string`) - Ssm Access List Range Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ssm_default** (`boolean`) - Ssm Default (Boolean)
+  - **ssm_default_variable** (`string`) - Ssm Default Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **secure_internet_gateway_templates** (`array`) - Secure Internet Gateway Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+-...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **high_availability_interface_pairs** (`array`) **(required)** - High Availability Interface Pairs (List - Object)
+
+Elements:
+- active_interface (required)
+- active_interface_weight (re...
+    - **active_interface** (`string`) **(required)** - Active Interface (String)
+      - Pattern: `^(ipsec[0-9]{0,3}|gre[0-9]{0,3})$`
+    - **active_interface_weight** (`integer`) **(required)** - Active Interface Weight (Integer)
+- Minimum value: 1
+- Maximum value: 255
+      - Range: 1 - 255
+    - **backup_interface** (`string`) **(required)** - Backup Interface (String)
+      - Pattern: `^(ipsec[0-9]{0,3}|gre[0-9]{0,3}|none)$`
+    - **backup_interface_weight** (`integer`) **(required)** - Backup Interface Weight (Integer)
+- Minimum value: 1
+- Maximum value: 255
+      - Range: 1 - 255
+  - **interfaces** (`array`) **(required)** - Interfaces (List - Object)
+
+Elements:
+- description
+- description_variable
+- dpd_interval
+- dpd_interval_variable
+- dpd_...
+    - **description** (`string`) - Description (String)
+    - **description_variable** (`string`) - Description Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **dpd_interval** (`integer`) - Dpd Interval (Integer)
+- Minimum value: 10
+- Maximum value: 65535
+      - Range: 10 - 65535
+    - **dpd_interval_variable** (`string`) - Dpd Interval Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **dpd_retries** (`integer`) - Dpd Retries (Integer)
+- Maximum value: 255
+      - Range: .. - 255
+    - **dpd_retries_variable** (`string`) - Dpd Retries Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ike_ciphersuite** (`string`) - Ike Ciphersuite (String)
+- Default value: aes256-cbc-sha1
+- Allowed values: aes256-cbc-sha1, aes256-cbc-sha2, aes128-cbc...
+      - Allowed: `aes256-cbc-sha1`, `aes256-cbc-sha2`, `aes128-cbc-sha1`, `aes128-cbc-sha2` | Default: `aes256-cbc-sha1`
+    - **ike_ciphersuite_variable** (`string`) - Ike Ciphersuite Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ike_group** (`integer`) - Ike Group (Integer)
+- Default value: 14
+- Allowed values: 2, 14, 15, 16
+      - Allowed: `2`, `14`, `15`, `16` | Default: `14`
+    - **ike_group_variable** (`string`) - Ike Group Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ike_pre_shared_key** (`string`) - Ike Pre Shared Key (String)
+    - **ike_pre_shared_key_variable** (`string`) - Ike Pre Shared Key Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ike_pre_shared_key_local_id** (`object`) - Ike Pre Shared Key Local ID (String, String)
+    - **ike_pre_shared_key_local_id_variable** (`string`) - Ike Pre Shared Key Local ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ike_pre_shared_key_remote_id** (`object`) - Ike Pre Shared Key Remote ID (String, String)
+    - **ike_pre_shared_key_remote_id_variable** (`string`) - Ike Pre Shared Key Remote ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ike_rekey_interval** (`integer`) - Ike Rekey Interval (Integer)
+- Default value: 14400
+- Minimum value: 300
+- Maximum value: 1209600
+      - Default: `14400` | Range: 300 - 1209600
+    - **ike_rekey_interval_variable** (`string`) - Ike Rekey Interval Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ipsec_ciphersuite** (`string`) - Ipsec Ciphersuite (String)
+- Default value: aes256-gcm
+- Allowed values: aes256-cbc-sha1, aes256-cbc-sha384, aes256-cbc-...
+      - Allowed: `aes256-cbc-sha1`, `aes256-cbc-sha384`, `aes256-cbc-sha256`, `aes256-cbc-sha512`, `aes256-gcm`, `null-sha1`, `null-sha384`, `null-sha256`, `null-sha512` | Default: `aes256-gcm`
+    - **ipsec_ciphersuite_variable** (`string`) - Ipsec Ciphersuite Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ipsec_perfect_forward_secrecy** (`string`) - Ipsec Perfect Forward Secrecy (String)
+- Default value: none
+- Allowed values: group-2, group-14, group-15, group-16, no...
+      - Allowed: `group-2`, `group-14`, `group-15`, `group-16`, `none` | Default: `none`
+    - **ipsec_perfect_forward_secrecy_variable** (`string`) - Ipsec Perfect Forward Secrecy Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ipsec_rekey_interval** (`integer`) - Ipsec Rekey Interval (Integer)
+- Default value: 3600
+- Minimum value: 300
+- Maximum value: 1209600
+      - Default: `3600` | Range: 300 - 1209600
+    - **ipsec_rekey_interval_variable** (`string`) - Ipsec Rekey Interval Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ipsec_replay_window** (`integer`) - Ipsec Replay Window (Integer)
+- Default value: 512
+- Minimum value: 64
+- Maximum value: 4096
+      - Default: `512` | Range: 64 - 4096
+    - **ipsec_replay_window_variable** (`string`) - Ipsec Replay Window Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **mtu** (`integer`) - MTU (Integer)
+- Minimum value: 576
+- Maximum value: 2000
+      - Range: 576 - 2000
+    - **mtu_variable** (`string`) - MTU Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **name** (`string`) - Name (String)
+      - Pattern: `^(ipsec[0-9]{0,3}|gre[0-9]{0,3})$`
+    - **name_variable** (`string`) - Name Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **shutdown** (`boolean`) - Shutdown (Boolean)
+    - **tcp_mss** (`integer`) - Tcp Mss (Integer)
+- Minimum value: 500
+- Maximum value: 1460
+      - Range: 500 - 1460
+    - **tcp_mss_variable** (`string`) - Tcp Mss Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **track** (`boolean`) - Track (Boolean)
+    - **tracker** (`string`) - Tracker (String)
+    - **tracker_variable** (`string`) - Tracker Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **tunnel_dc_preference** (`string`) - Tunnel Dc Preference (String)
+- Allowed values: primary-dc, secondary-dc
+      - Allowed: `primary-dc`, `secondary-dc`
+    - **tunnel_destination** (`string`) - Tunnel Destination (String)
+- IPv4 or IPv6 address
+    - **tunnel_destination_variable** (`string`) - Tunnel Destination Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **tunnel_public_source_ip** (`string`) - Tunnel Public Source IP (String)
+- IPv4 or IPv6 address
+    - **tunnel_public_source_ip_variable** (`string`) - Tunnel Public Source IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **tunnel_source_interface** (`string`) - Tunnel Source Interface (String)
+    - **tunnel_source_interface_variable** (`string`) - Tunnel Source Interface Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **tunnel_type** (`string`) **(required)** - Tunnel Type (String)
+- Allowed values: gre, ipsec
+      - Allowed: `gre`, `ipsec`
+  - **sig_provider** (`string`) **(required)** - Sig Provider (String)
+- Allowed values: umbrella, zscaler, other
+    - Allowed: `umbrella`, `zscaler`, `other`
+  - **tracker_source_ip** (`string`) - Tracker Source IP (String)
+- IPv4 or IPv6 address
+  - **tracker_source_ip_variable** (`string`) - Tracker Source IP Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **trackers** (`array`) - Trackers (List - Object)
+
+Elements:
+- endpoint_api_url
+- endpoint_api_url_variable
+- interval
+- interval_variable
+- mult...
+    - **endpoint_api_url** (`string`) - Endpoint Api Url (String)
+    - **endpoint_api_url_variable** (`string`) - Endpoint Api Url Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **interval** (`integer`) - Interval (Integer)
+- Minimum value: 20
+- Maximum value: 600
+      - Range: 20 - 600
+    - **interval_variable** (`string`) - Interval Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **multiplier** (`integer`) - Multiplier (Integer)
+- Minimum value: 1
+- Maximum value: 10
+      - Range: 1 - 10
+    - **multiplier_variable** (`string`) - Multiplier Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **name** (`string`) - Name (String)
+    - **name_variable** (`string`) - Name Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **threshold** (`integer`) - Threshold (Integer)
+- Minimum value: 100
+- Maximum value: 1000
+      - Range: 100 - 1000
+    - **threshold_variable** (`string`) - Threshold Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **umbrella_primary_data_center** (`string`) - Umbrella Primary Data Center (String)
+  - **umbrella_primary_data_center_variable** (`string`) - Umbrella Primary Data Center Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **umbrella_secondary_data_center** (`string`) - Umbrella Secondary Data Center (String)
+  - **umbrella_secondary_data_center_variable** (`string`) - Umbrella Secondary Data Center Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **zscaler_aup_block_internet_until_accepted** (`boolean`) - Zscaler Aup Block Internet Until Accepted (Boolean)
+  - **zscaler_aup_enabled** (`boolean`) - Zscaler Aup Enabled (Boolean)
+  - **zscaler_aup_force_ssl_inspection** (`boolean`) - Zscaler Aup Force Ssl Inspection (Boolean)
+  - **zscaler_aup_timeout** (`integer`) - Zscaler Aup Timeout (Integer)
+  - **zscaler_authentication_required** (`boolean`) - Zscaler Authentication Required (Boolean)
+  - **zscaler_caution_enabled** (`boolean`) - Zscaler Caution Enabled (Boolean)
+  - **zscaler_ips_control_enabled** (`boolean`) - Zscaler IPs Control Enabled (Boolean)
+  - **zscaler_firewall_enabled** (`boolean`) - Zscaler Firewall Enabled (Boolean)
+  - **zscaler_location_name_variable** (`string`) - Zscaler Location Name Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **zscaler_primary_data_center** (`string`) - Zscaler Primary Data Center (String)
+  - **zscaler_primary_data_center_variable** (`string`) - Zscaler Primary Data Center Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **zscaler_secondary_data_center** (`string`) - Zscaler Secondary Data Center (String)
+  - **zscaler_secondary_data_center_variable** (`string`) - Zscaler Secondary Data Center Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **zscaler_surrogate_display_time_unit** (`string`) - Zscaler Surrogate Display Time Unit (String)
+- Allowed values: minute, hour, day
+    - Allowed: `minute`, `hour`, `day`
+  - **zscaler_surrogate_idle_time** (`integer`) - Zscaler Surrogate Idle Time (Integer)
+  - **zscaler_surrogate_ip** (`boolean`) - Zscaler Surrogate IP (Boolean)
+  - **zscaler_surrogate_ip_enforce_for_known_browsers** (`boolean`) - Zscaler Surrogate IP Enforce For Known Browsers (Boolean)
+  - **zscaler_surrogate_refresh_time** (`integer`) - Zscaler Surrogate Refresh Time (Integer)
+  - **zscaler_surrogate_refresh_time_unit** (`string`) - Zscaler Surrogate Refresh Time Unit (String)
+- Allowed values: minute, hour, day
+    - Allowed: `minute`, `hour`, `day`
+  - **zscaler_xff_forward** (`boolean`) - Zscaler Xff Forward (Boolean)
+- **security_templates** (`array`) - Security Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- authentication...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **authentication_types** (`array`) - Authentication Types (List - String)
+  - **authentication_types_variable** (`string`) - Authentication Types Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **extended_anti_replay_window** (`integer`) - Extended Anti Replay Window (Integer)
+- Minimum value: 10
+- Maximum value: 2048
+    - Range: 10 - 2048
+  - **extended_anti_replay_window_variable** (`string`) - Extended Anti Replay Window Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **key_chains** (`array`) - Key Chains (List - Object)
+
+Elements:
+- name (required)
+- key_id (required)
+    - **name** (`string`) **(required)** - Name (String)
+    - **key_id** (`integer`) **(required)** - Key ID (Integer)
+- Maximum value: 2147483647
+      - Range: .. - 2147483647
+  - **keys** (`array`) - Keys (List - Object)
+
+Elements:
+- accept_ao_mismatch
+- accept_lifetime
+- accept_lifetime_variable
+- accept_lifetime_dura...
+    - **accept_ao_mismatch** (`boolean`) - Accept Ao Mismatch (Boolean)
+    - **accept_lifetime** (`boolean`) - Accept Lifetime (Boolean)
+    - **accept_lifetime_variable** (`string`) - Accept Lifetime Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **accept_lifetime_duration_seconds** (`integer`) - Accept Lifetime Duration Seconds (Integer)
+    - **accept_lifetime_duration_variable** (`string`) - Accept Lifetime Duration Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **accept_lifetime_end_time_epoch** (`integer`) - Accept Lifetime End Time Epoch (Integer)
+    - **accept_lifetime_end_time_format** (`string`) - Accept Lifetime End Time Format (String)
+- Allowed values: infinite, duration, end-epoch
+      - Allowed: `infinite`, `duration`, `end-epoch`
+    - **accept_lifetime_start_time_epoch** (`integer`) - Accept Lifetime Start Time Epoch (Integer)
+    - **crypto_algorithm** (`string`) **(required)** - Crypto Algorithm (String)
+- Allowed values: aes-128-cmac, hmac-sha-1, hmac-sha-256
+      - Allowed: `aes-128-cmac`, `hmac-sha-1`, `hmac-sha-256`
+    - **id** (`integer`) **(required)** - ID (Integer)
+- Maximum value: 2147483647
+      - Range: .. - 2147483647
+    - **include_tcp_options** (`boolean`) - Include Tcp Options (Boolean)
+    - **include_tcp_options_variable** (`string`) - Include Tcp Options Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **key_chain_name** (`string`) **(required)** - Key Chain Name (String)
+    - **key_string** (`string`) - Key String (String)
+- Minimum length: 1
+- Maximum length: 128
+      - Length: 1 - 128
+    - **key_string_variable** (`string`) - Key String Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **send_id** (`integer`) - Send ID (Integer)
+- Maximum value: 255
+      - Range: .. - 255
+    - **send_id_variable** (`string`) - Send ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **send_lifetime** (`boolean`) - Send Lifetime (Boolean)
+    - **send_lifetime_variable** (`string`) - Send Lifetime Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **send_lifetime_duration_seconds** (`integer`) - Send Lifetime Duration Seconds (Integer)
+    - **send_lifetime_duration_variable** (`string`) - Send Lifetime Duration Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **send_lifetime_end_time_epoch** (`integer`) - Send Lifetime End Time Epoch (Integer)
+    - **send_lifetime_end_time_format** (`string`) - Send Lifetime End Time Format (String)
+- Allowed values: infinite, duration, end-epoch
+      - Allowed: `infinite`, `duration`, `end-epoch`
+    - **send_lifetime_start_time_epoch** (`integer`) - Send Lifetime Start Time Epoch (Integer)
+    - **receive_id** (`integer`) - Receive ID (Integer)
+- Maximum value: 255
+      - Range: .. - 255
+    - **receive_id_variable** (`string`) - Receive ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **pairwise_keying** (`boolean`) - Pairwise Keying (Boolean)
+  - **pairwise_keying_variable** (`string`) - Pairwise Keying Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **rekey_interval** (`integer`) - Rekey Interval (Integer)
+- Minimum value: 1
+- Maximum value: 1209600
+    - Range: 1 - 1209600
+  - **rekey_interval_variable** (`string`) - Rekey Interval Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **replay_window** (`integer`) - Replay Window (Integer)
+- Allowed values: 64, 128, 256, 512, 1024, 2048, 4096, 8192
+    - Allowed: `64`, `128`, `256`, `512`, `1024`, `2048`, `4096`, `8192`
+  - **replay_window_variable** (`string`) - Replay Window Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **sig_credentials_templates** (`array`) - Sig Credentials Templates (List - Object)
+
+Elements:
+- name (required)
+- umbrella_api_key
+- umbrella_api_key_variable
+- ...
+  - **name** (`string`) **(required)** - Name (String)
+- Allowed values: Cisco-Umbrella-Global-Credentials, Cisco-Zscaler-Global-Credentials
+    - Allowed: `Cisco-Umbrella-Global-Credentials`, `Cisco-Zscaler-Global-Credentials`
+  - **umbrella_api_key** (`string`) - Umbrella Api Key (String)
+    - Pattern: `^[0-9a-z]{1,32}$`
+  - **umbrella_api_key_variable** (`string`) - Umbrella Api Key Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **umbrella_api_secret** (`string`) - Umbrella Api Secret (String)
+- Minimum length: 1
+- Maximum length: 128
+    - Length: 1 - 128
+  - **umbrella_api_secret_variable** (`string`) - Umbrella Api Secret Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **umbrella_organization_id** (`integer`) - Umbrella Organization ID (Integer)
+- Minimum value: 1000000
+- Maximum value: 9999999
+    - Range: 1000000 - 9999999
+  - **umbrella_organization_id_variable** (`string`) - Umbrella Organization ID Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **zscaler_organization** (`string`) - Zscaler Organization (String)
+  - **zscaler_organization_variable** (`string`) - Zscaler Organization Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **zscaler_partner_base_uri** (`string`) - Zscaler Partner Base Uri (String)
+  - **zscaler_partner_base_uri_variable** (`string`) - Zscaler Partner Base Uri Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **zscaler_username** (`string`) - Zscaler Username (String)
+  - **zscaler_username_variable** (`string`) - Zscaler Username Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **zscaler_password** (`string`) - Zscaler Password (String)
+- Minimum length: 1
+- Maximum length: 128
+    - Length: 1 - 128
+  - **zscaler_password_variable** (`string`) - Zscaler Password Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **zscaler_partner_api_key** (`string`) - Zscaler Partner Api Key (String)
+- Minimum length: 1
+- Maximum length: 12
+    - Length: 1 - 12
+  - **zscaler_partner_api_key_variable** (`string`) - Zscaler Partner Api Key Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **snmp_templates** (`array`) - SNMP Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- communities
+- cont...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **communities** (`array`) - Communities (List - Object)
+
+Elements:
+- authorization_read_only
+- authorization_read_only_variable
+- name (required)
+- ...
+    - **authorization_read_only** (`boolean`) - Authorization Read Only (Boolean)
+- Default value: true
+      - Default: `true`
+    - **authorization_read_only_variable** (`string`) - Authorization Read Only Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **name** (`string`) **(required)** - Name (String)
+- Minimum length: 1
+- Maximum length: 128
+      - Length: 1 - 128
+    - **view** (`string`) - View (String)
+- Minimum length: 1
+- Maximum length: 32
+      - Length: 1 - 32
+    - **view_variable** (`string`) - View Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **contact** (`string`) - Contact (String)
+  - **contact_variable** (`string`) - Contact Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **groups** (`array`) - Groups (List - Object)
+
+Elements:
+- name (required)
+- security_level (required)
+- view
+- view_variable
+    - **name** (`string`) **(required)** - Name (String)
+- Minimum length: 1
+- Maximum length: 32
+      - Length: 1 - 32
+    - **security_level** (`string`) **(required)** - Security Level (String)
+- Allowed values: no-auth-no-priv, auth-no-priv, auth-priv
+      - Allowed: `no-auth-no-priv`, `auth-no-priv`, `auth-priv`
+    - **view** (`string`) - View (String)
+- Minimum length: 1
+- Maximum length: 32
+      - Length: 1 - 32
+    - **view_variable** (`string`) - View Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **location** (`string`) - Location (String)
+  - **location_variable** (`string`) - Location Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **shutdown** (`boolean`) - Shutdown (Boolean)
+  - **shutdown_variable** (`string`) - Shutdown Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **trap_target_servers** (`array`) - Trap Target Servers (List - Object)
+
+Elements:
+- community_name
+- community_name_variable
+- ip
+- ip_variable
+- source_in...
+    - **community_name** (`string`) - Community Name (String)
+    - **community_name_variable** (`string`) - Community Name Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ip** (`string`) - IP (String)
+- IPv4 or IPv6 address
+    - **ip_variable** (`string`) - IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **source_interface** (`string`) - Source Interface (String)
+    - **source_interface_variable** (`string`) - Source Interface Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **udp_port** (`integer`) - Udp Port (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+      - Range: 1 - 65535
+    - **udp_port_variable** (`string`) - Udp Port Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **user** (`string`) - User (String)
+- Minimum length: 1
+- Maximum length: 32
+      - Length: 1 - 32
+    - **user_variable** (`string`) - User Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **vpn_id** (`integer`) - VPN ID (Integer)
+- Maximum value: 65530
+      - Range: .. - 65530
+    - **vpn_id_variable** (`string`) - VPN ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **users** (`array`) - Users (List - Object)
+
+Elements:
+- authentication_password
+- authentication_password_variable
+- authentication_protocol
+...
+    - **authentication_password** (`string`) - Authentication Password (String)
+- Minimum length: 1
+- Maximum length: 128
+      - Length: 1 - 128
+    - **authentication_password_variable** (`string`) - Authentication Password Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **authentication_protocol** (`string`) - Authentication Protocol (String)
+- Allowed values: md5, sha
+      - Allowed: `md5`, `sha`
+    - **authentication_protocol_variable** (`string`) - Authentication Protocol Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **name** (`string`) **(required)** - Name (String)
+- Minimum length: 1
+- Maximum length: 32
+      - Length: 1 - 32
+    - **group** (`string`) - Group (String)
+- Minimum length: 1
+- Maximum length: 32
+      - Length: 1 - 32
+    - **group_variable** (`string`) - Group Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **privacy_password** (`string`) - Privacy Password (String)
+- Minimum length: 1
+- Maximum length: 128
+      - Length: 1 - 128
+    - **privacy_password_variable** (`string`) - Privacy Password Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **privacy_protocol** (`string`) - Privacy Protocol (String)
+- Allowed values: aes-cfb-128, aes-256-cfb-128
+      - Allowed: `aes-cfb-128`, `aes-256-cfb-128`
+    - **privacy_protocol_variable** (`string`) - Privacy Protocol Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **views** (`array`) - Views (List - Object)
+
+Elements:
+- name (required)
+- oids (required)
+    - **name** (`string`) **(required)** - Name (String)
+- Minimum length: 1
+- Maximum length: 32
+      - Length: 1 - 32
+    - **oids** (`array`) **(required)** - Oids (List - Object)
+
+Elements:
+- id
+- id_variable
+- exclude
+- exclude_variable
+      - **id** (`string`) - ID (String)
+        - Pattern: `^(([0-1](\.[1-3]?[0-9]))|(2\.(0|([1-9]\d*))))(\.(0|\*|([1-9]\d*))){0,126}$`
+      - **id_variable** (`string`) - ID Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **exclude** (`boolean`) - Exclude (Boolean)
+      - **exclude_variable** (`string`) - Exclude Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+- **svi_interface_templates** (`array`) - SVI Interface Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- arp_timeo...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **arp_timeout** (`integer`) - ARP Timeout (Integer)
+- Maximum value: 2147483
+    - Range: .. - 2147483
+  - **arp_timeout_variable** (`string`) - ARP Timeout Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **interface_description** (`string`) - Interface Description (String)
+  - **interface_description_variable** (`string`) - Interface Description Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **interface_name** (`string`) - Interface Name (String)
+  - **interface_name_variable** (`string`) - Interface Name Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ip_directed_broadcast** (`boolean`) - IP Directed Broadcast (Boolean)
+  - **ip_directed_broadcast_variable** (`string`) - IP Directed Broadcast Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ip_mtu** (`integer`) - IP MTU (Integer)
+- Minimum value: 576
+- Maximum value: 9216
+    - Range: 576 - 9216
+  - **ip_mtu_variable** (`string`) - IP MTU Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_address** (`string`) - Ipv4 Address (String)
+- IPv4 or IPv6 address
+  - **ipv4_address_variable** (`string`) - Ipv4 Address Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_dhcp_helpers** (`array`) - Ipv4 DHCP Helpers (List - String)
+  - **ipv4_dhcp_helpers_variable** (`string`) - Ipv4 DHCP Helpers Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_egress_access_list** (`string`) - Ipv4 Egress Access List (String)
+  - **ipv4_egress_access_list_variable** (`string`) - Ipv4 Egress Access List Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_ingress_access_list** (`string`) - Ipv4 Ingress Access List (String)
+  - **ipv4_ingress_access_list_variable** (`string`) - Ipv4 Ingress Access List Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_secondary_addresses** (`array`) - Ipv4 Secondary Addresses (List - Object)
+
+Elements:
+- address
+- address_variable
+    - **address** (`string`) - Address (String)
+- IPv4 or IPv6 address
+    - **address_variable** (`string`) - Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_vrrp_groups** (`array`) - Ipv4 Vrrp Groups (List - Object)
+
+Elements:
+- address
+- address_variable
+- id
+- id_variable
+- optional
+- priority
+- prio...
+    - **address** (`string`) - Address (String)
+- IPv4 or IPv6 address
+    - **address_variable** (`string`) - Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **id** (`integer`) - ID (Integer)
+- Minimum value: 1
+- Maximum value: 255
+      - Range: 1 - 255
+    - **id_variable** (`string`) - ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **priority** (`integer`) - Priority (Integer)
+- Minimum value: 1
+- Maximum value: 254
+      - Range: 1 - 254
+    - **priority_variable** (`string`) - Priority Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **secondary_addresses** (`array`) - Secondary Addresses (List - Object)
+
+Elements:
+- address
+- address_variable
+      - **address** (`string`) - Address (String)
+- IPv4 or IPv6 address
+      - **address_variable** (`string`) - Address Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **timer** (`integer`) - Timer (Integer)
+- Minimum value: 100
+- Maximum value: 40950
+      - Range: 100 - 40950
+    - **timer_variable** (`string`) - Timer Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **tloc_preference_change** (`boolean`) - Tloc Preference Change (Boolean)
+    - **tloc_preference_change_value** (`integer`) - Tloc Preference Change Value (Integer)
+- Minimum value: 1
+- Maximum value: 4294967295
+      - Range: 1 - 4294967295
+    - **tloc_preference_change_value_variable** (`string`) - Tloc Preference Change Value Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **track_prefix_list** (`string`) - Track Prefix List (String)
+    - **track_prefix_list_variable** (`string`) - Track Prefix List Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **track_omp** (`boolean`) - Track Omp (Boolean)
+    - **track_omp_variable** (`string`) - Track Omp Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **tracking_objects** (`array`) - Tracking Objects (List - Object)
+
+Elements:
+- action
+- action_variable
+- decrement_value
+- decrement_value_variable
+- id...
+      - **action** (`string`) - Action (String)
+- Allowed values: decrement, shutdown
+        - Allowed: `decrement`, `shutdown`
+      - **action_variable** (`string`) - Action Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **decrement_value** (`integer`) - Decrement Value (Integer)
+- Minimum value: 1
+- Maximum value: 255
+        - Range: 1 - 255
+      - **decrement_value_variable** (`string`) - Decrement Value Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **id** (`integer`) - ID (Integer)
+- Minimum value: 1
+- Maximum value: 1000
+        - Range: 1 - 1000
+      - **id_variable** (`string`) - ID Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_address** (`string`) - IPv6 Address (String)
+- IPv4 or IPv6 address
+  - **ipv6_address_variable** (`string`) - IPv6 Address Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_dhcp_helpers** (`array`) - IPv6 DHCP Helpers (List - Object)
+
+Elements:
+- address
+- address_variable
+- vpn_id
+- vpn_id_variable
+    - **address** (`string`) - Address (String)
+- IPv4 or IPv6 address
+    - **address_variable** (`string`) - Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **vpn_id** (`integer`) - VPN ID (Integer)
+- Minimum value: 1
+- Maximum value: 65536
+      - Range: 1 - 65536
+    - **vpn_id_variable** (`string`) - VPN ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_egress_access_list** (`string`) - IPv6 Egress Access List (String)
+  - **ipv6_egress_access_list_variable** (`string`) - IPv6 Egress Access List Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_ingress_access_list** (`string`) - IPv6 Ingress Access List (String)
+  - **ipv6_ingress_access_list_variable** (`string`) - IPv6 Ingress Access List Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_secondary_addresses** (`array`) - IPv6 Secondary Addresses (List - Object)
+
+Elements:
+- address
+- address_variable
+    - **address** (`string`) - Address (String)
+- IPv4 or IPv6 address
+    - **address_variable** (`string`) - Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_vrrp_groups** (`array`) - IPv6 Vrrp Groups (List - Object)
+
+Elements:
+- id
+- id_variable
+- global_prefix
+- global_prefix_variable
+- link_local_add...
+    - **id** (`integer`) - ID (Integer)
+- Minimum value: 1
+- Maximum value: 255
+      - Range: 1 - 255
+    - **id_variable** (`string`) - ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **global_prefix** (`string`) - Global Prefix (String)
+- IPv4 or IPv6 address
+    - **global_prefix_variable** (`string`) - Global Prefix Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **link_local_address** (`string`) - Link Local Address (String)
+- IPv4 or IPv6 address
+    - **link_local_address_variable** (`string`) - Link Local Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **priority** (`integer`) - Priority (Integer)
+- Minimum value: 1
+- Maximum value: 254
+      - Range: 1 - 254
+    - **priority_variable** (`string`) - Priority Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **secondary_addresses** (`array`) - Secondary Addresses (List - Object)
+
+Elements:
+- address
+- address_variable
+      - **address** (`string`) - Address (String)
+- IPv4 or IPv6 address
+      - **address_variable** (`string`) - Address Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **timer** (`integer`) - Timer (Integer)
+- Minimum value: 100
+- Maximum value: 40950
+      - Range: 100 - 40950
+    - **timer_variable** (`string`) - Timer Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **track_prefix_list** (`string`) - Track Prefix List (String)
+    - **track_prefix_list_variable** (`string`) - Track Prefix List Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **track_omp** (`boolean`) - Track Omp (Boolean)
+    - **track_omp_variable** (`string`) - Track Omp Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **mtu** (`integer`) - MTU (Integer)
+- Minimum value: 1500
+- Maximum value: 9216
+    - Range: 1500 - 9216
+  - **mtu_variable** (`string`) - MTU Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **shutdown** (`boolean`) - Shutdown (Boolean)
+  - **shutdown_variable** (`string`) - Shutdown Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **static_arps** (`array`) - Static Arps (List - Object)
+
+Elements:
+- ip_address
+- ip_address_variable
+- mac_address
+- mac_address_variable
+- optiona...
+    - **ip_address** (`string`) - IP Address (String)
+- IPv4 or IPv6 address
+    - **ip_address_variable** (`string`) - IP Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **mac_address** (`string`) - MAC Address (String)
+      - Pattern: `^(([a-fA-F\d]{2}:){5}[a-fA-F\d]{2})$`
+    - **mac_address_variable** (`string`) - MAC Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+  - **tcp_mss** (`integer`) - Tcp Mss (Integer)
+- Minimum value: 500
+- Maximum value: 1460
+    - Range: 500 - 1460
+  - **tcp_mss_variable** (`string`) - Tcp Mss Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **switchport_templates** (`array`) - Switchport Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- age_out_time...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **age_out_time** (`integer`) - Age Out Time (Integer)
+- Maximum value: 1000000
+    - Range: .. - 1000000
+  - **age_out_time_variable** (`string`) - Age Out Time Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **interfaces** (`array`) - Interfaces (List - Object)
+
+Elements:
+- access_vlan
+- access_vlan_variable
+- dot1x
+- duplex
+- duplex_variable
+- mode (re...
+    - **access_vlan** (`integer`) - Access Vlan (Integer)
+- Minimum value: 1
+- Maximum value: 4094
+      - Range: 1 - 4094
+    - **access_vlan_variable** (`string`) - Access Vlan Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **dot1x** (`object`) - Dot1X (Object)
+
+Elements:
+- control_direction
+- control_direction_variable
+- critical_vlan
+- critical_vlan_variable
+- en...
+      - **control_direction** (`string`) - Control Direction (String)
+- Allowed values: both, in
+        - Allowed: `both`, `in`
+      - **control_direction_variable** (`string`) - Control Direction Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **critical_vlan** (`integer`) - Critical Vlan (Integer)
+- Minimum value: 1
+- Maximum value: 4094
+        - Range: 1 - 4094
+      - **critical_vlan_variable** (`string`) - Critical Vlan Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **enable** (`boolean`) **(required)** - Enable (Boolean)
+      - **enable_criticial_voice_vlan** (`boolean`) - Enable Criticial Voice Vlan (Boolean)
+      - **enable_criticial_voice_vlan_variable** (`string`) - Enable Criticial Voice Vlan Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **enable_pae** (`boolean`) - Enable Pae (Boolean)
+      - **enable_pae_variable** (`string`) - Enable Pae Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **enable_periodic_reauth** (`boolean`) - Enable Periodic Reauth (Boolean)
+      - **enable_periodic_reauth_variable** (`string`) - Enable Periodic Reauth Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **guest_vlan** (`integer`) - Guest Vlan (Integer)
+- Minimum value: 1
+- Maximum value: 4094
+        - Range: 1 - 4094
+      - **guest_vlan_variable** (`string`) - Guest Vlan Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **host_mode** (`string`) - Host Mode (String)
+- Allowed values: single-host, multi-auth, multi-host, multi-domain
+        - Allowed: `single-host`, `multi-auth`, `multi-host`, `multi-domain`
+      - **host_mode_variable** (`string`) - Host Mode Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **mac_authentication_bypass** (`boolean`) - MAC Authentication Bypass (Boolean)
+      - **mac_authentication_bypass_variable** (`string`) - MAC Authentication Bypass Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **periodic_reauth_inactivity_timeout** (`integer`) - Periodic Reauth Inactivity Timeout (Integer)
+- Minimum value: 1
+- Maximum value: 1440
+        - Range: 1 - 1440
+      - **periodic_reauth_inactivity_timeout_variable** (`string`) - Periodic Reauth Inactivity Timeout Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **periodic_reauth_interval** (`integer`) - Periodic Reauth Interval (Integer)
+- Maximum value: 1440
+        - Range: .. - 1440
+      - **periodic_reauth_interval_variable** (`string`) - Periodic Reauth Interval Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **port_control_mode** (`string`) - Port Control Mode (String)
+- Allowed values: auto, force-unauthorized, force-authorized
+        - Allowed: `auto`, `force-unauthorized`, `force-authorized`
+      - **port_control_mode_variable** (`string`) - Port Control Mode Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **restricted_vlan** (`integer`) - Restricted Vlan (Integer)
+- Minimum value: 1
+- Maximum value: 4094
+        - Range: 1 - 4094
+      - **restricted_vlan_variable** (`string`) - Restricted Vlan Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **duplex** (`string`) - Duplex (String)
+- Allowed values: half, full
+      - Allowed: `half`, `full`
+    - **duplex_variable** (`string`) - Duplex Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **mode** (`string`) **(required)** - Mode (String)
+- Allowed values: access, trunk
+      - Allowed: `access`, `trunk`
+    - **name** (`string`) - Name (String)
+    - **name_variable** (`string`) - Name Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **shutdown** (`boolean`) - Shutdown (Boolean)
+    - **shutdown_variable** (`string`) - Shutdown Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **speed** (`integer`) - Speed (Integer)
+- Allowed values: 10, 100, 1000, 2500, 10000
+      - Allowed: `10`, `100`, `1000`, `2500`, `10000`
+    - **speed_variable** (`string`) - Speed Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **trunk_allowed_vlans** (`array`) - Trunk Allowed Vlans (List - Integer)
+    - **trunk_allowed_vlans_variable** (`string`) - Trunk Allowed Vlans Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **trunk_allowed_vlans_ranges** (`array`) - Trunk Allowed Vlans Ranges (List - Object)
+
+Elements:
+- from (required)
+- to (required)
+      - **from** (`integer`) **(required)** - From (Integer)
+- Minimum value: 1
+- Maximum value: 4094
+        - Range: 1 - 4094
+      - **to** (`integer`) **(required)** - To (Integer)
+- Minimum value: 1
+- Maximum value: 4094
+        - Range: 1 - 4094
+    - **trunk_native_vlan** (`integer`) - Trunk Native Vlan (Integer)
+- Minimum value: 1
+- Maximum value: 4094
+      - Range: 1 - 4094
+    - **trunk_native_vlan_variable** (`string`) - Trunk Native Vlan Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **voice_vlan** (`integer`) - Voice Vlan (Integer)
+- Minimum value: 1
+- Maximum value: 4094
+      - Range: 1 - 4094
+    - **voice_vlan_variable** (`string`) - Voice Vlan Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **slot** (`integer`) **(required)** - Slot (Integer)
+- Maximum value: 31
+    - Range: .. - 31
+  - **static_mac_addresses** (`array`) - Static MAC Addresses (List - Object)
+
+Elements:
+- interface_name
+- interface_name_variable
+- mac_address
+- mac_address_v...
+    - **interface_name** (`string`) - Interface Name (String)
+    - **interface_name_variable** (`string`) - Interface Name Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **mac_address** (`string`) - MAC Address (String)
+      - Pattern: `^(([a-fA-F\d]{2}:){5}[a-fA-F\d]{2})$`
+    - **mac_address_variable** (`string`) - MAC Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **vlan** (`integer`) - Vlan (Integer)
+- Minimum value: 1
+- Maximum value: 4094
+      - Range: 1 - 4094
+    - **vlan_variable** (`string`) - Vlan Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **sub_slot** (`integer`) **(required)** - Sub Slot (Integer)
+- Maximum value: 31
+    - Range: .. - 31
+  - **module_type** (`integer`) **(required)** - Module Type (Integer)
+- Allowed values: 4, 8, 22, 50
+    - Allowed: `4`, `8`, `22`, `50`
+- **system_templates** (`array`) - System Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- admin_tech_on_fa...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **admin_tech_on_failure** (`boolean`) - Admin Tech On Failure (Boolean)
+  - **admin_tech_on_failure_variable** (`string`) - Admin Tech On Failure Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **affinity_group_number** (`integer`) - Affinity Group Number (Integer)
+- Minimum value: 1
+- Maximum value: 255
+    - Range: 1 - 255
+  - **affinity_group_number_variable** (`string`) - Affinity Group Number Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **affinity_group_preferences** (`array`) - Affinity Group Preferences (List - Integer)
+  - **affinity_group_preferences_variable** (`string`) - Affinity Group Preferences Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **console_baud_rate** (`integer`) - Console Baud Rate (Integer)
+- Default value: 9600
+- Allowed values: 1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200
+    - Allowed: `1200`, `2400`, `4800`, `9600`, `19200`, `38400`, `57600`, `115200` | Default: `9600`
+  - **console_baud_rate_variable** (`string`) - Console Baud Rate Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **control_session_pps** (`integer`) - Control Session PPS (Integer)
+- Minimum value: 1
+- Maximum value: 4294967295
+    - Range: 1 - 4294967295
+  - **control_session_pps_variable** (`string`) - Control Session PPS Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **controller_groups** (`array`) - Controller Groups (List - Integer)
+  - **controller_groups_variable** (`string`) - Controller Groups Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **device_groups** (`array`) - Device Groups (List - String)
+  - **device_groups_variable** (`string`) - Device Groups Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **enable_mrf_migration** (`string`) - Enable Mrf Migration (String)
+- Allowed values: enabled, enabled-from-bgp-core
+    - Allowed: `enabled`, `enabled-from-bgp-core`
+  - **endpoint_trackers** (`array`) - Endpoint Trackers (List - Object)
+
+Elements:
+- name
+- name_variable
+- group_criteria
+- group_criteria_variable
+- group_t...
+    - **name** (`string`) - Name (String)
+- Minimum length: 1
+- Maximum length: 128
+      - Length: 1 - 128
+    - **name_variable** (`string`) - Name Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **group_criteria** (`string`) - Group Criteria (String)
+- Allowed values: and, or
+      - Allowed: `and`, `or`
+    - **group_criteria_variable** (`string`) - Group Criteria Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **group_trackers** (`array`) - Group Trackers (List - String)
+    - **endpoint_api_url** (`string`) - Endpoint Api Url (String)
+- Minimum length: 1
+- Maximum length: 512
+      - Length: 1 - 512
+    - **endpoint_api_url_variable** (`string`) - Endpoint Api Url Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **endpoint_dns_name** (`string`) - Endpoint DNS Name (String)
+      - Pattern: `^[a-z0-9.]+$`
+    - **endpoint_dns_name_variable** (`string`) - Endpoint DNS Name Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **endpoint_ip** (`string`) - Endpoint IP (String)
+- IPv4 or IPv6 address
+    - **endpoint_ip_variable** (`string`) - Endpoint IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **interval** (`integer`) - Interval (Integer)
+- Default value: 60
+- Minimum value: 20
+- Maximum value: 600
+      - Default: `60` | Range: 20 - 600
+    - **interval_variable** (`string`) - Interval Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **multiplier** (`integer`) - Multiplier (Integer)
+- Default value: 3
+- Minimum value: 1
+- Maximum value: 10
+      - Default: `3` | Range: 1 - 10
+    - **multiplier_variable** (`string`) - Multiplier Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **threshold** (`integer`) - Threshold (Integer)
+- Default value: 300
+- Minimum value: 100
+- Maximum value: 1000
+      - Default: `300` | Range: 100 - 1000
+    - **threshold_variable** (`string`) - Threshold Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **transport_endpoint_ip** (`string`) - Transport Endpoint IP (String)
+- IPv4 or IPv6 address
+    - **transport_endpoint_port** (`integer`) - Transport Endpoint Port (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+      - Range: 1 - 65535
+    - **transport_endpoint_port_variable** (`string`) - Transport Endpoint Port Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **transport_endpoint_protocol** (`string`) - Transport Endpoint Protocol (String)
+- Allowed values: tcp, udp
+      - Allowed: `tcp`, `udp`
+    - **transport_endpoint_protocol_variable** (`string`) - Transport Endpoint Protocol Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **transport_endpoint_ip_variable** (`string`) - Transport Endpoint IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **type** (`string`) - Type (String)
+- Default value: interface
+- Allowed values: interface, static-route
+      - Allowed: `interface`, `static-route` | Default: `interface`
+    - **type_variable** (`string`) - Type Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **geo_fencing** (`boolean`) - Geo Fencing (Boolean)
+  - **geo_fencing_sms** (`boolean`) - Geo Fencing Sms (Boolean)
+  - **geo_fencing_sms_phone_numbers** (`array`) - Geo Fencing Sms Phone Numbers (List - Object)
+
+Elements:
+- number
+- number_variable
+    - **number** (`string`) - Number (String)
+      - Pattern: `[+][0-9]+`
+    - **number_variable** (`string`) - Number Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **geo_fencing_range** (`integer`) - Geo Fencing Range (Integer)
+- Minimum value: 100
+- Maximum value: 10000
+    - Range: 100 - 10000
+  - **geo_fencing_range_variable** (`string`) - Geo Fencing Range Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **hostname_variable** (`string`) **(required)** - Hostname Variable (String)
+- Minimum length: 1
+- Maximum length: 255
+    - Length: 1 - 255
+  - **idle_timeout** (`integer`) - Idle Timeout (Integer)
+- Maximum value: 300
+    - Range: .. - 300
+  - **idle_timeout_variable** (`string`) - Idle Timeout Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **max_omp_sessions** (`integer`) - Max Omp Sessions (Integer)
+- Minimum value: 1
+- Maximum value: 100
+    - Range: 1 - 100
+  - **max_omp_sessions_variable** (`string`) - Max Omp Sessions Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **migration_bgp_community** (`integer`) - Migration BGP Community (Integer)
+- Minimum value: 1
+- Maximum value: 4294967295
+    - Range: 1 - 4294967295
+  - **multi_tenant** (`boolean`) - Multi Tenant (Boolean)
+  - **multi_tenant_variable** (`string`) - Multi Tenant Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **latitude** (`string`) - Latitude (String)
+    - Pattern: `^[-]?([1-8]?\d(\.\d{1,6})?|90(\.0{1,6})?)$`
+  - **latitude_variable** (`string`) - Latitude Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **longitude** (`string`) - Longitude (String)
+    - Pattern: `^[-]?([1-8]?\d(\.\d{1,6})?|90(\.0{1,6})?)$`
+  - **longitude_variable** (`string`) - Longitude Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **location** (`string`) - Location (String)
+- Minimum length: 1
+- Maximum length: 128
+    - Length: 1 - 128
+  - **location_variable** (`string`) - Location Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **object_trackers** (`array`) - Object Trackers (List - Object)
+
+Elements:
+- group_criteria
+- group_criteria_variable
+- group_trackers
+- group_trackers_...
+    - **group_criteria** (`string`) - Group Criteria (String)
+- Allowed values: and, or
+      - Allowed: `and`, `or`
+    - **group_criteria_variable** (`string`) - Group Criteria Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **group_trackers** (`array`) - Group Trackers (List - Integer)
+    - **group_trackers_variable** (`string`) - Group Trackers Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **id** (`integer`) - ID (Integer)
+- Minimum value: 1
+- Maximum value: 1000
+      - Range: 1 - 1000
+    - **id_variable** (`string`) - ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **interface** (`string`) - Interface (String)
+    - **interface_variable** (`string`) - Interface Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ip** (`string`) - IP (String)
+- IPv4 or IPv6 address
+    - **ip_variable** (`string`) - IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **mask** (`string`) - Mask (String)
+      - Pattern: `^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$`
+    - **mask_variable** (`string`) - Mask Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **vpn_id** (`integer`) - VPN ID (Integer)
+- Maximum value: 65527
+      - Range: .. - 65527
+  - **on_demand_tunnel** (`boolean`) - On Demand Tunnel (Boolean)
+  - **on_demand_tunnel_variable** (`string`) - On Demand Tunnel Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **on_demand_tunnel_idle_timeout** (`integer`) - On Demand Tunnel Idle Timeout (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+    - Range: 1 - 65535
+  - **on_demand_tunnel_idle_timeout_variable** (`string`) - On Demand Tunnel Idle Timeout Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **overlay_id** (`integer`) - Overlay ID (Integer)
+- Minimum value: 1
+- Maximum value: 4294967295
+    - Range: 1 - 4294967295
+  - **overlay_id_variable** (`string`) - Overlay ID Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **port_hopping** (`boolean`) - Port Hopping (Boolean)
+  - **port_hopping_variable** (`string`) - Port Hopping Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **port_offset** (`integer`) - Port Offset (Integer)
+- Maximum value: 19
+    - Range: .. - 19
+  - **port_offset_variable** (`string`) - Port Offset Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **region_id** (`integer`) - Region ID (Integer)
+- Maximum value: 63
+    - Range: .. - 63
+  - **region_id_variable** (`string`) - Region ID Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **role** (`string`) - Role (String)
+- Allowed values: border-router, edge-router
+    - Allowed: `border-router`, `edge-router`
+  - **role_variable** (`string`) - Role Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **secondary_region_id** (`integer`) - Secondary Region ID (Integer)
+- Maximum value: 63
+    - Range: .. - 63
+  - **secondary_region_id_variable** (`string`) - Secondary Region ID Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **site_id** (`integer`) - Site ID (Integer)
+- Minimum value: 1
+- Maximum value: 4294967295
+    - Range: 1 - 4294967295
+  - **site_id_variable** (`string`) - Site ID Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **system_description** (`string`) - System Description (String)
+- Minimum length: 1
+- Maximum length: 32
+    - Length: 1 - 32
+  - **system_description_variable** (`string`) - System Description Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **system_ip_variable** (`string`) **(required)** - System IP Variable (String)
+- Minimum length: 1
+- Maximum length: 255
+    - Length: 1 - 255
+  - **timezone** (`string`) - Timezone (String)
+- Allowed values: Eursope/Andorra, Asia/Dubai, Asia/Kabul, America/Antigua, America/Anguilla, Europe/T...
+    - Allowed: `Eursope/Andorra`, `Asia/Dubai`, `Asia/Kabul`, `America/Antigua`, `America/Anguilla`, `Europe/Tirane`, `Asia/Yerevan`, `Africa/Luanda`, `Antarctica/McMurdo`, `Antarctica/Rothera`, `Antarctica/Palmer`, `Antarctica/Mawson`, `Antarctica/Davis`, `Antarctica/Casey`, `Antarctica/Vostok`, `... +401 more`
+  - **timezone_variable** (`string`) - Timezone Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **track_default_gateway** (`boolean`) - Track Default Gateway (Boolean)
+  - **track_default_gateway_variable** (`string`) - Track Default Gateway Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **track_interface_omp_tag** (`integer`) - Track Interface Omp Tag (Integer)
+- Minimum value: 1
+- Maximum value: 4294967295
+    - Range: 1 - 4294967295
+  - **track_interface_omp_tag_variable** (`string`) - Track Interface Omp Tag Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **track_transport** (`boolean`) - Track Transport (Boolean)
+  - **track_transport_variable** (`string`) - Track Transport Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **transport_gateway** (`boolean`) - Transport Gateway (Boolean)
+  - **transport_gateway_variable** (`string`) - Transport Gateway Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **enhanced_app_aware_routing** (`string`) - Enhanced App Aware Routing (String)
+- Allowed values: disabled, aggressive, moderate, conservative
+    - Allowed: `disabled`, `aggressive`, `moderate`, `conservative`
+  - **enhanced_app_aware_routing_variable** (`string`) - Enhanced App Aware Routing Variable (String)
+    - Pattern: `^[./\[\]a-zA-Z0-9_-]{1,64}$`
+- **thousandeyes_templates** (`array`) - Thousandeyes Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- account_gr...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **account_group_token** (`string`) - Account Group Token (String)
+    - Pattern: `^[0-9a-z]{1,32}$`
+  - **account_group_token_variable** (`string`) - Account Group Token Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **default_gateway** (`string`) - Default Gateway (String)
+- IPv4 or IPv6 address
+  - **default_gateway_variable** (`string`) - Default Gateway Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **hostname** (`string`) - Hostname (String)
+    - Pattern: `^[0-9A-z-_.]{1,235}$`
+  - **hostname_variable** (`string`) - Hostname Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ip** (`string`) - IP (String)
+- IPv4 or IPv6 address
+  - **ip_variable** (`string`) - IP Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **name_server** (`string`) - Name Server (String)
+- IPv4 or IPv6 address
+  - **name_server_variable** (`string`) - Name Server Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **proxy_pac_url** (`string`) - Proxy PAC Url (String)
+- Minimum length: 1
+- Maximum length: 183
+    - Length: 1 - 183
+  - **proxy_pac_url_variable** (`string`) - Proxy PAC Url Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **proxy_host** (`string`) - Proxy Host (String)
+- Minimum length: 1
+- Maximum length: 174
+    - Length: 1 - 174
+  - **proxy_host_variable** (`string`) - Proxy Host Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **proxy_port** (`integer`) - Proxy Port (Integer)
+- Maximum value: 65535
+    - Range: .. - 65535
+  - **proxy_port_variable** (`string`) - Proxy Port Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **proxy_type** (`string`) - Proxy Type (String)
+- Allowed values: pac, static
+    - Allowed: `pac`, `static`
+  - **proxy_type_variable** (`string`) - Proxy Type Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **vpn_id** (`integer`) - VPN ID (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+    - Range: 1 - 65535
+  - **vpn_id_variable** (`string`) - VPN ID Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **vpn_templates** (`array`) - VPN Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- enhance_ecmp_keying...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **enhance_ecmp_keying** (`boolean`) - Enhance Ecmp Keying (Boolean)
+  - **enhance_ecmp_keying_variable** (`string`) - Enhance Ecmp Keying Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_dns_hosts** (`array`) - Ipv4 DNS Hosts (List - Object)
+
+Elements:
+- hostname (required)
+- hostname_variable
+- ips
+- ips_variable
+- optional
+    - **hostname** (`string`) **(required)** - Hostname (String)
+- Minimum length: 1
+- Maximum length: 128
+      - Length: 1 - 128
+    - **hostname_variable** (`string`) - Hostname Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ips** (`array`) - IPs (List - String)
+    - **ips_variable** (`string`) - IPs Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+  - **ipv4_primary_dns_server** (`string`) - Ipv4 Primary DNS Server (String)
+- IPv4 or IPv6 address
+  - **ipv4_primary_dns_server_variable** (`string`) - Ipv4 Primary DNS Server Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_secondary_dns_server** (`string`) - Ipv4 Secondary DNS Server (String)
+- IPv4 or IPv6 address
+  - **ipv4_secondary_dns_server_variable** (`string`) - Ipv4 Secondary DNS Server Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_static_gre_routes** (`array`) - Ipv4 Static Gre Routes (List - Object)
+
+Elements:
+- interfaces
+- interfaces_variable
+- prefix
+- prefix_variable
+- option...
+    - **interfaces** (`array`) - Interfaces (List - String)
+    - **interfaces_variable** (`string`) - Interfaces Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **prefix** (`string`) - Prefix (String)
+- IPv4 or IPv6 address
+    - **prefix_variable** (`string`) - Prefix Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+  - **ipv4_static_ipsec_routes** (`array`) - Ipv4 Static Ipsec Routes (List - Object)
+
+Elements:
+- interfaces
+- interfaces_variable
+- prefix
+- prefix_variable
+- opti...
+    - **interfaces** (`array`) - Interfaces (List - String)
+    - **interfaces_variable** (`string`) - Interfaces Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **prefix** (`string`) - Prefix (String)
+- IPv4 or IPv6 address
+    - **prefix_variable** (`string`) - Prefix Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+  - **ipv4_static_routes** (`array`) - Ipv4 Static Routes (List - Object)
+
+Elements:
+- next_hop_dhcp
+- next_hop_null0
+- next_hop_null0_distance
+- next_hop_null...
+    - **next_hop_dhcp** (`boolean`) - Next Hop DHCP (Boolean)
+    - **next_hop_null0** (`boolean`) - Next Hop Null0 (Boolean)
+    - **next_hop_null0_distance** (`integer`) - Next Hop Null0 Distance (Integer)
+- Minimum value: 1
+- Maximum value: 255
+      - Range: 1 - 255
+    - **next_hop_null0_distance_variable** (`string`) - Next Hop Null0 Distance Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **next_hop_dia** (`boolean`) - Next Hop Dia (Boolean)
+    - **next_hops** (`array`) - Next Hops (List - Object)
+
+Elements:
+- address
+- address_variable
+- distance
+- distance_variable
+      - **address** (`string`) - Address (String)
+- IPv4 or IPv6 address
+      - **address_variable** (`string`) - Address Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **distance** (`integer`) - Distance (Integer)
+- Minimum value: 1
+- Maximum value: 255
+        - Range: 1 - 255
+      - **distance_variable** (`string`) - Distance Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **prefix** (`string`) - Prefix (String)
+- IPv4 or IPv6 address
+    - **prefix_variable** (`string`) - Prefix Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **track_next_hops** (`array`) - Track Next Hops (List - Object)
+
+Elements:
+- address
+- address_variable
+- distance
+- distance_variable
+- tracker
+- track...
+      - **address** (`string`) - Address (String)
+- IPv4 or IPv6 address
+      - **address_variable** (`string`) - Address Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **distance** (`integer`) - Distance (Integer)
+- Minimum value: 1
+- Maximum value: 255
+        - Range: 1 - 255
+      - **distance_variable** (`string`) - Distance Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **tracker** (`string`) - Tracker (String)
+- Minimum length: 1
+- Maximum length: 128
+        - Length: 1 - 128
+      - **tracker_variable** (`string`) - Tracker Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_static_service_routes** (`array`) - Ipv4 Static Service Routes (List - Object)
+
+Elements:
+- prefix
+- prefix_variable
+- service
+    - **prefix** (`string`) - Prefix (String)
+- IPv4 or IPv6 address
+    - **prefix_variable** (`string`) - Prefix Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **service** (`string`) - Service (String)
+- Allowed values: sig
+      - Allowed: `sig`
+  - **ipv6_dns_hosts** (`array`) - IPv6 DNS Hosts (List - Object)
+
+Elements:
+- hostname (required)
+- hostname_variable
+- ips
+- ips_variable
+- optional
+    - **hostname** (`string`) **(required)** - Hostname (String)
+- Minimum length: 1
+- Maximum length: 128
+      - Length: 1 - 128
+    - **hostname_variable** (`string`) - Hostname Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ips** (`array`) - IPs (List - String)
+    - **ips_variable** (`string`) - IPs Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+  - **ipv6_primary_dns_server** (`string`) - IPv6 Primary DNS Server (String)
+- IPv4 or IPv6 address
+  - **ipv6_primary_dns_server_variable** (`string`) - IPv6 Primary DNS Server Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_secondary_dns_server** (`string`) - IPv6 Secondary DNS Server (String)
+- IPv4 or IPv6 address
+  - **ipv6_secondary_dns_server_variable** (`string`) - IPv6 Secondary DNS Server Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_static_routes** (`array`) - IPv6 Static Routes (List - Object)
+
+Elements:
+- nat
+- nat_variable
+- next_hop_null0
+- next_hop_dia
+- next_hops
+- optiona...
+    - **nat** (`string`) - Nat (String)
+- Allowed values: NAT64, NAT66
+      - Allowed: `NAT64`, `NAT66`
+    - **nat_variable** (`string`) - Nat Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **next_hop_null0** (`boolean`) - Next Hop Null0 (Boolean)
+    - **next_hop_dia** (`boolean`) - Next Hop Dia (Boolean)
+    - **next_hops** (`array`) - Next Hops (List - Object)
+
+Elements:
+- address
+- address_variable
+- distance
+- distance_variable
+      - **address** (`string`) - Address (String)
+- IPv4 or IPv6 address
+      - **address_variable** (`string`) - Address Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **distance** (`integer`) - Distance (Integer)
+- Minimum value: 1
+- Maximum value: 255
+        - Range: 1 - 255
+      - **distance_variable** (`string`) - Distance Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **prefix** (`string`) - Prefix (String)
+- IPv4 or IPv6 address
+    - **prefix_variable** (`string`) - Prefix Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **nat_pools** (`array`) - Nat Pools (List - Object)
+
+Elements:
+- direction
+- direction_variable
+- id
+- id_variable
+- overload
+- overload_variable
+...
+    - **direction** (`string`) - Direction (String)
+- Allowed values: inside, outside
+      - Allowed: `inside`, `outside`
+    - **direction_variable** (`string`) - Direction Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **id** (`integer`) - ID (Integer)
+- Minimum value: 1
+- Maximum value: 31
+      - Range: 1 - 31
+    - **id_variable** (`string`) - ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **overload** (`boolean`) - Overload (Boolean)
+    - **overload_variable** (`string`) - Overload Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **prefix_length** (`integer`) - Prefix Length (Integer)
+- Minimum value: 1
+- Maximum value: 31
+      - Range: 1 - 31
+    - **prefix_length_variable** (`string`) - Prefix Length Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **range_start** (`string`) - Range Start (String)
+- IPv4 or IPv6 address
+    - **range_start_variable** (`string`) - Range Start Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **range_end** (`string`) - Range End (String)
+- IPv4 or IPv6 address
+    - **range_end_variable** (`string`) - Range End Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **tracker_id** (`integer`) - Tracker ID (Integer)
+- Minimum value: 1
+- Maximum value: 1000
+      - Range: 1 - 1000
+    - **tracker_id_variable** (`string`) - Tracker ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **nat64_pools** (`array`) - Nat64 Pools (List - Object)
+
+Elements:
+- name (required)
+- overload
+- overload_variable
+- range_start
+- range_start_vari...
+    - **name** (`string`) **(required)** - Name (String)
+- Minimum length: 1
+- Maximum length: 32
+      - Length: 1 - 32
+    - **overload** (`boolean`) - Overload (Boolean)
+    - **overload_variable** (`string`) - Overload Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **range_start** (`string`) - Range Start (String)
+- IPv4 or IPv6 address
+    - **range_start_variable** (`string`) - Range Start Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **range_end** (`string`) - Range End (String)
+- IPv4 or IPv6 address
+    - **range_end_variable** (`string`) - Range End Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **omp_admin_distance_ipv4** (`integer`) - Omp Admin Distance Ipv4 (Integer)
+- Minimum value: 1
+- Maximum value: 255
+    - Range: 1 - 255
+  - **omp_admin_distance_ipv4_variable** (`string`) - Omp Admin Distance Ipv4 Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **omp_admin_distance_ipv6** (`integer`) - Omp Admin Distance IPv6 (Integer)
+- Minimum value: 1
+- Maximum value: 255
+    - Range: 1 - 255
+  - **omp_admin_distance_ipv6_variable** (`string`) - Omp Admin Distance IPv6 Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **omp_advertise_ipv4_routes** (`array`) - Omp Advertise Ipv4 Routes (List - Object)
+
+Elements:
+- networks
+- protocol
+- protocol_variable
+- route_policy
+- route_po...
+    - **networks** (`array`) - Networks (List - Object)
+
+Elements:
+- aggregate_only
+- aggregate_only_variable
+- prefix
+- prefix_variable
+- optional
+      - **aggregate_only** (`boolean`) - Aggregate Only (Boolean)
+      - **aggregate_only_variable** (`string`) - Aggregate Only Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **prefix** (`string`) - Prefix (String)
+- IPv4 or IPv6 address
+      - **prefix_variable** (`string`) - Prefix Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **optional** (`boolean`) - Optional (Boolean)
+    - **protocol** (`string`) - Protocol (String)
+- Allowed values: bgp, ospf, ospfv3, connected, static, network, aggregate, eigrp, lisp, isis
+      - Allowed: `bgp`, `ospf`, `ospfv3`, `connected`, `static`, `network`, `aggregate`, `eigrp`, `lisp`, `isis`
+    - **protocol_variable** (`string`) - Protocol Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **route_policy** (`string`) - Route Policy (String)
+- Minimum length: 1
+- Maximum length: 127
+      - Length: 1 - 127
+    - **route_policy_variable** (`string`) - Route Policy Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **omp_advertise_ipv6_routes** (`array`) - Omp Advertise IPv6 Routes (List - Object)
+
+Elements:
+- networks
+- protocol
+- protocol_variable
+- route_policy
+- route_po...
+    - **networks** (`array`) - Networks (List - Object)
+
+Elements:
+- aggregate_only
+- aggregate_only_variable
+- prefix
+- prefix_variable
+- optional
+      - **aggregate_only** (`boolean`) - Aggregate Only (Boolean)
+      - **aggregate_only_variable** (`string`) - Aggregate Only Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **prefix** (`string`) - Prefix (String)
+- IPv4 or IPv6 address
+      - **prefix_variable** (`string`) - Prefix Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **optional** (`boolean`) - Optional (Boolean)
+    - **protocol** (`string`) - Protocol (String)
+- Allowed values: bgp, ospf, connected, static, network, aggregate
+      - Allowed: `bgp`, `ospf`, `connected`, `static`, `network`, `aggregate`
+    - **protocol_variable** (`string`) - Protocol Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **route_policy** (`string`) - Route Policy (String)
+- Minimum length: 1
+- Maximum length: 127
+      - Length: 1 - 127
+    - **route_policy_variable** (`string`) - Route Policy Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **port_forwarding_rules** (`array`) - Port Forwarding Rules (List - Object)
+
+Elements:
+- nat_pool_id
+- nat_pool_id_variable
+- protocol
+- protocol_variable
+- s...
+    - **nat_pool_id** (`integer`) - Nat Pool ID (Integer)
+- Minimum value: 1
+- Maximum value: 31
+      - Range: 1 - 31
+    - **nat_pool_id_variable** (`string`) - Nat Pool ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **protocol** (`string`) - Protocol (String)
+- Allowed values: tcp, udp
+      - Allowed: `tcp`, `udp`
+    - **protocol_variable** (`string`) - Protocol Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **source_ip** (`string`) - Source IP (String)
+- IPv4 or IPv6 address
+    - **source_ip_variable** (`string`) - Source IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **source_port** (`integer`) - Source Port (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+      - Range: 1 - 65535
+    - **source_port_variable** (`string`) - Source Port Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **translate_ip** (`string`) - Translate IP (String)
+- IPv4 or IPv6 address
+    - **translate_ip_variable** (`string`) - Translate IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **translate_port** (`integer`) - Translate Port (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+      - Range: 1 - 65535
+    - **translate_port_variable** (`string`) - Translate Port Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **route_global_exports** (`array`) - Route Global Exports (List - Object)
+
+Elements:
+- protocol
+- protocol_variable
+- route_policy
+- redistributes
+    - **protocol** (`string`) - Protocol (String)
+- Allowed values: static, connected, bgp, ospf, eigrp
+      - Allowed: `static`, `connected`, `bgp`, `ospf`, `eigrp`
+    - **protocol_variable** (`string`) - Protocol Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **route_policy** (`string`) - Route Policy (String)
+    - **redistributes** (`array`) - Redistributes (List - Object)
+
+Elements:
+- protocol
+- protocol_variable
+- route_policy
+      - **protocol** (`string`) - Protocol (String)
+- Allowed values: bgp, eigrp, ospf
+        - Allowed: `bgp`, `eigrp`, `ospf`
+      - **protocol_variable** (`string`) - Protocol Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **route_policy** (`string`) - Route Policy (String)
+  - **route_global_imports** (`array`) - Route Global Imports (List - Object)
+
+Elements:
+- protocol
+- protocol_variable
+- route_policy
+- redistributes
+    - **protocol** (`string`) - Protocol (String)
+- Allowed values: static, connected, bgp, eigrp, ospf
+      - Allowed: `static`, `connected`, `bgp`, `eigrp`, `ospf`
+    - **protocol_variable** (`string`) - Protocol Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **route_policy** (`string`) - Route Policy (String)
+    - **redistributes** (`array`) - Redistributes (List - Object)
+
+Elements:
+- protocol
+- protocol_variable
+- route_policy
+      - **protocol** (`string`) - Protocol (String)
+- Allowed values: bgp, ospf
+        - Allowed: `bgp`, `ospf`
+      - **protocol_variable** (`string`) - Protocol Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **route_policy** (`string`) - Route Policy (String)
+  - **route_vpn_imports** (`array`) - Route VPN Imports (List - Object)
+
+Elements:
+- protocol
+- protocol_variable
+- route_policy
+- route_policy_variable
+- sou...
+    - **protocol** (`string`) - Protocol (String)
+- Allowed values: static, connected, bgp, eigrp, ospf
+      - Allowed: `static`, `connected`, `bgp`, `eigrp`, `ospf`
+    - **protocol_variable** (`string`) - Protocol Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **route_policy** (`string`) - Route Policy (String)
+    - **route_policy_variable** (`string`) - Route Policy Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **source_vpn_id** (`integer`) - Source VPN ID (Integer)
+- Minimum value: 1
+- Maximum value: 65530
+      - Range: 1 - 65530
+    - **source_vpn_id_variable** (`string`) - Source VPN ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **redistributes** (`array`) - Redistributes (List - Object)
+
+Elements:
+- protocol
+- protocol_variable
+- route_policy
+- route_policy_variable
+      - **protocol** (`string`) - Protocol (String)
+- Allowed values: bgp, eigrp, ospf
+        - Allowed: `bgp`, `eigrp`, `ospf`
+      - **protocol_variable** (`string`) - Protocol Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+      - **route_policy** (`string`) - Route Policy (String)
+      - **route_policy_variable** (`string`) - Route Policy Variable (String)
+        - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **services** (`array`) - Services (List - Object)
+
+Elements:
+- addresses
+- addresses_variable
+- service_type
+- track_enable
+- track_enable_variab...
+    - **addresses** (`array`) - Addresses (List - String)
+    - **addresses_variable** (`string`) - Addresses Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **service_type** (`string`) - Service Type (String)
+- Allowed values: FW, IDS, IDP, netsvc1, netsvc2, netsvc3, netsvc4, TE, appqoe
+      - Allowed: `FW`, `IDS`, `IDP`, `netsvc1`, `netsvc2`, `netsvc3`, `netsvc4`, `TE`, `appqoe`
+    - **track_enable** (`boolean`) - Track Enable (Boolean)
+    - **track_enable_variable** (`string`) - Track Enable Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **static_nat_rules** (`array`) - Static Nat Rules (List - Object)
+
+Elements:
+- direction
+- direction_variable
+- nat_pool_id
+- nat_pool_id_variable
+- opti...
+    - **direction** (`string`) - Direction (String)
+- Allowed values: inside, outside
+      - Allowed: `inside`, `outside`
+    - **direction_variable** (`string`) - Direction Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **nat_pool_id** (`integer`) - Nat Pool ID (Integer)
+- Minimum value: 1
+- Maximum value: 31
+      - Range: 1 - 31
+    - **nat_pool_id_variable** (`string`) - Nat Pool ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **source_ip** (`string`) - Source IP (String)
+- IPv4 or IPv6 address
+    - **source_ip_variable** (`string`) - Source IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **tracker_id** (`integer`) - Tracker ID (Integer)
+- Minimum value: 1
+- Maximum value: 1000
+      - Range: 1 - 1000
+    - **tracker_id_variable** (`string`) - Tracker ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **translate_ip** (`string`) - Translate IP (String)
+- IPv4 or IPv6 address
+    - **translate_ip_variable** (`string`) - Translate IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **static_nat_subnet_rules** (`array`) - Static Nat Subnet Rules (List - Object)
+
+Elements:
+- direction
+- direction_variable
+- optional
+- prefix_length
+- prefix_...
+    - **direction** (`string`) - Direction (String)
+- Allowed values: inside, outside
+      - Allowed: `inside`, `outside`
+    - **direction_variable** (`string`) - Direction Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+    - **prefix_length** (`integer`) - Prefix Length (Integer)
+- Minimum value: 1
+- Maximum value: 32
+      - Range: 1 - 32
+    - **prefix_length_variable** (`string`) - Prefix Length Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **source_ip_subnet** (`string`) - Source IP Subnet (String)
+- IPv4 or IPv6 address
+    - **source_ip_subnet_variable** (`string`) - Source IP Subnet Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **tracker_id** (`integer`) - Tracker ID (Integer)
+- Minimum value: 1
+- Maximum value: 1000
+      - Range: 1 - 1000
+    - **tracker_id_variable** (`string`) - Tracker ID Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **translate_ip_subnet** (`string`) - Translate IP Subnet (String)
+- IPv4 or IPv6 address
+    - **translate_ip_subnet_variable** (`string`) - Translate IP Subnet Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **vpn_id** (`integer`) **(required)** - VPN ID (Integer)
+- Maximum value: 65527
+    - Range: .. - 65527
+  - **vpn_name** (`string`) - VPN Name (String)
+- Minimum length: 1
+- Maximum length: 32
+    - Length: 1 - 32
+  - **vpn_name_variable** (`string`) - VPN Name Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **secure_app_hosting_templates** (`array`) - Secure App Hosting Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- nat
+...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **nat** (`boolean`) - Nat (Boolean)
+  - **nat_variable** (`string`) - Nat Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **download_url_database_on_device** (`boolean`) - Download Url Database On Device (Boolean)
+  - **download_url_database_on_device_variable** (`string`) - Download Url Database On Device Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **resource_profile** (`string`) - Resource Profile (String)
+- Allowed values: low, medium, high
+    - Allowed: `low`, `medium`, `high`
+  - **resource_profile_variable** (`string`) - Resource Profile Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **gre_interface_templates** (`array`) - Gre Interface Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- interface...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **interface_name** (`string`) - Interface Name (String)
+    - Pattern: `^(gre[0-9]{0,3})$`
+  - **interface_name_variable** (`string`) - Interface Name Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **interface_description** (`string`) - Interface Description (String)
+  - **interface_description_variable** (`string`) - Interface Description Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **shutdown** (`boolean`) - Shutdown (Boolean)
+  - **shutdown_variable** (`string`) - Shutdown Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tunnel_source_interface** (`string`) - Tunnel Source Interface (String)
+  - **tunnel_source_interface_variable** (`string`) - Tunnel Source Interface Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tunnel_source_ip** (`string`) - Tunnel Source IP (String)
+- IPv4 or IPv6 address
+  - **tunnel_source_ip_variable** (`string`) - Tunnel Source IP Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tunnel_destination** (`string`) - Tunnel Destination (String)
+- IPv4 or IPv6 address
+  - **tunnel_destination_variable** (`string`) - Tunnel Destination Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ip_address** (`string`) - IP Address (String)
+- IPv4 or IPv6 address
+  - **ip_address_variable** (`string`) - IP Address Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ip_mtu** (`integer`) - IP MTU (Integer)
+- Minimum value: 64
+- Maximum value: 18000
+    - Range: 64 - 18000
+  - **ip_mtu_variable** (`string`) - IP MTU Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tcp_mss** (`integer`) - Tcp Mss (Integer)
+- Minimum value: 500
+- Maximum value: 1460
+    - Range: 500 - 1460
+  - **tcp_mss_variable** (`string`) - Tcp Mss Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **clear_dont_fragment** (`boolean`) - Clear Dont Fragment (Boolean)
+  - **clear_dont_fragment_variable** (`string`) - Clear Dont Fragment Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **rewrite_rule** (`string`) - Rewrite Rule (String)
+- Maximum length: 128
+    - Length: 0 - 128
+  - **rewrite_rule_variable** (`string`) - Rewrite Rule Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_egress_access_list** (`string`) - Ipv4 Egress Access List (String)
+  - **ipv4_egress_access_list_variable** (`string`) - Ipv4 Egress Access List Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_ingress_access_list** (`string`) - Ipv4 Ingress Access List (String)
+  - **ipv4_ingress_access_list_variable** (`string`) - Ipv4 Ingress Access List Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tracker** (`string`) - Tracker (String)
+  - **tracker_variable** (`string`) - Tracker Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **application** (`string`) - Application (String)
+- Allowed values: none, sig
+    - Allowed: `none`, `sig`
+  - **application_variable** (`string`) - Application Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **cellular_interface_templates** (`array`) - Cellular Interface Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- inte...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **interface_name** (`string`) - Interface Name (String)
+  - **interface_name_variable** (`string`) - Interface Name Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **interface_description** (`string`) - Interface Description (String)
+  - **interface_description_variable** (`string`) - Interface Description Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **shutdown** (`boolean`) - Shutdown (Boolean)
+  - **shutdown_variable** (`string`) - Shutdown Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **dhcp_helpers** (`array`) - DHCP Helpers (List - String)
+  - **dhcp_helpers_variable** (`string`) - DHCP Helpers Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **bandwidth_downstream** (`integer`) - Bandwidth Downstream (Integer)
+- Minimum value: 1
+- Maximum value: 2147483647
+    - Range: 1 - 2147483647
+  - **bandwidth_downstream_variable** (`string`) - Bandwidth Downstream Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **bandwidth_upstream** (`integer`) - Bandwidth Upstream (Integer)
+- Minimum value: 1
+- Maximum value: 2147483647
+    - Range: 1 - 2147483647
+  - **bandwidth_upstream_variable** (`string`) - Bandwidth Upstream Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ip_mtu** (`integer`) - IP MTU (Integer)
+- Minimum value: 68
+- Maximum value: 1500
+    - Range: 68 - 1500
+  - **ip_mtu_variable** (`string`) - IP MTU Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tunnel_interface** (`object`) - Tunnel Interface (Object)
+
+Elements:
+- allow_service_all
+- allow_service_all_variable
+- allow_service_bgp
+- allow_servic...
+    - **allow_service_all** (`boolean`) - Allow Service All (Boolean)
+    - **allow_service_all_variable** (`string`) - Allow Service All Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_bgp** (`boolean`) - Allow Service BGP (Boolean)
+    - **allow_service_bgp_variable** (`string`) - Allow Service BGP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_dhcp** (`boolean`) - Allow Service DHCP (Boolean)
+    - **allow_service_dhcp_variable** (`string`) - Allow Service DHCP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_dns** (`boolean`) - Allow Service DNS (Boolean)
+    - **allow_service_dns_variable** (`string`) - Allow Service DNS Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_https** (`boolean`) - Allow Service Https (Boolean)
+    - **allow_service_https_variable** (`string`) - Allow Service Https Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_icmp** (`boolean`) - Allow Service Icmp (Boolean)
+    - **allow_service_icmp_variable** (`string`) - Allow Service Icmp Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_netconf** (`boolean`) - Allow Service Netconf (Boolean)
+    - **allow_service_netconf_variable** (`string`) - Allow Service Netconf Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_ntp** (`boolean`) - Allow Service NTP (Boolean)
+    - **allow_service_ntp_variable** (`string`) - Allow Service NTP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_ospf** (`boolean`) - Allow Service OSPF (Boolean)
+    - **allow_service_ospf_variable** (`string`) - Allow Service OSPF Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_snmp** (`boolean`) - Allow Service SNMP (Boolean)
+    - **allow_service_snmp_variable** (`string`) - Allow Service SNMP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_ssh** (`boolean`) - Allow Service SSH (Boolean)
+    - **allow_service_ssh_variable** (`string`) - Allow Service SSH Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **allow_service_stun** (`boolean`) - Allow Service Stun (Boolean)
+    - **allow_service_stun_variable** (`string`) - Allow Service Stun Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **bind_loopback_tunnel** (`string`) - Bind Loopback Tunnel (String)
+    - **bind_loopback_tunnel_variable** (`string`) - Bind Loopback Tunnel Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **border** (`boolean`) - Border (Boolean)
+    - **border_variable** (`string`) - Border Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **carrier** (`string`) - Carrier (String)
+- Allowed values: default, carrier1, carrier2, carrier3, carrier4, carrier5, carrier6, carrier7, carrie...
+      - Allowed: `default`, `carrier1`, `carrier2`, `carrier3`, `carrier4`, `carrier5`, `carrier6`, `carrier7`, `carrier8`
+    - **carrier_variable** (`string`) - Carrier Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **clear_dont_fragment** (`boolean`) - Clear Dont Fragment (Boolean)
+    - **clear_dont_fragment_variable** (`string`) - Clear Dont Fragment Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **color** (`string`) - Color (String)
+- Allowed values: 3g, biz-internet, blue, bronze, custom1, custom2, custom3, default, gold, green, lte, m...
+      - Allowed: `3g`, `biz-internet`, `blue`, `bronze`, `custom1`, `custom2`, `custom3`, `default`, `gold`, `green`, `lte`, `metro-ethernet`, `mpls`, `public-internet`, `private1`, `... +7 more`
+    - **color_variable** (`string`) - Color Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **core_region** (`string`) - Core Region (String)
+- Allowed values: core, core-shared
+      - Allowed: `core`, `core-shared`
+    - **core_region_variable** (`string`) - Core Region Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **enable_core_region** (`boolean`) - Enable Core Region (Boolean)
+    - **enable_core_region_variable** (`string`) - Enable Core Region Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **exclude_controller_groups** (`array`) - Exclude Controller Groups (List - Integer)
+    - **exclude_controller_groups_variable** (`string`) - Exclude Controller Groups Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **gre_encapsulation** (`boolean`) - Gre Encapsulation (Boolean)
+    - **gre_preference** (`integer`) - Gre Preference (Integer)
+- Maximum value: 4294967295
+      - Range: .. - 4294967295
+    - **gre_preference_variable** (`string`) - Gre Preference Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **gre_weight** (`integer`) - Gre Weight (Integer)
+- Minimum value: 1
+- Maximum value: 255
+      - Range: 1 - 255
+    - **gre_weight_variable** (`string`) - Gre Weight Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **group** (`integer`) - Group (Integer)
+- Minimum value: 1
+- Maximum value: 4294967295
+      - Range: 1 - 4294967295
+    - **group_variable** (`string`) - Group Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **hello_interval** (`integer`) - Hello Interval (Integer)
+- Minimum value: 100
+- Maximum value: 600000
+      - Range: 100 - 600000
+    - **hello_interval_variable** (`string`) - Hello Interval Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **hello_tolerance** (`integer`) - Hello Tolerance (Integer)
+- Minimum value: 12
+- Maximum value: 6000
+      - Range: 12 - 6000
+    - **hello_tolerance_variable** (`string`) - Hello Tolerance Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ipsec_encapsulation** (`boolean`) - Ipsec Encapsulation (Boolean)
+    - **ipsec_preference** (`integer`) - Ipsec Preference (Integer)
+- Maximum value: 4294967295
+      - Range: .. - 4294967295
+    - **ipsec_preference_variable** (`string`) - Ipsec Preference Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **ipsec_weight** (`integer`) - Ipsec Weight (Integer)
+- Minimum value: 1
+- Maximum value: 255
+      - Range: 1 - 255
+    - **ipsec_weight_variable** (`string`) - Ipsec Weight Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **last_resort_circuit** (`boolean`) - Last Resort Circuit (Boolean)
+    - **last_resort_circuit_variable** (`string`) - Last Resort Circuit Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **low_bandwidth_link** (`boolean`) - Low Bandwidth Link (Boolean)
+    - **low_bandwidth_link_variable** (`string`) - Low Bandwidth Link Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **max_control_connections** (`integer`) - Max Control Connections (Integer)
+- Maximum value: 100
+      - Range: .. - 100
+    - **max_control_connections_variable** (`string`) - Max Control Connections Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **nat_refresh_interval** (`integer`) - Nat Refresh Interval (Integer)
+- Minimum value: 1
+- Maximum value: 60
+      - Range: 1 - 60
+    - **nat_refresh_interval_variable** (`string`) - Nat Refresh Interval Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **network_broadcast** (`boolean`) - Network Broadcast (Boolean)
+    - **network_broadcast_variable** (`string`) - Network Broadcast Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **port_hop** (`boolean`) - Port Hop (Boolean)
+    - **port_hop_variable** (`string`) - Port Hop Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **tcp_mss** (`integer`) - Tcp Mss (Integer)
+- Minimum value: 500
+- Maximum value: 1460
+      - Range: 500 - 1460
+    - **tcp_mss_variable** (`string`) - Tcp Mss Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **per_tunnel_qos_mode** (`string`) - Per Tunnel QoS Mode (String)
+- Allowed values: hub, spoke
+      - Allowed: `hub`, `spoke`
+    - **per_tunnel_qos_mode_variable** (`string`) - Per Tunnel QoS Mode Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **restrict** (`boolean`) - Restrict (Boolean)
+    - **restrict_variable** (`string`) - Restrict Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **secondary_region** (`string`) - Secondary Region (String)
+- Allowed values: off, secondary-only, secondary-shared
+      - Allowed: `off`, `secondary-only`, `secondary-shared`
+    - **secondary_region_variable** (`string`) - Secondary Region Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **vbond_as_stun_server** (`boolean`) - Vbond AS Stun Server (Boolean)
+    - **vbond_as_stun_server_variable** (`string`) - Vbond AS Stun Server Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **vmanage_connection_preference** (`integer`) - Vmanage Connection Preference (Integer)
+- Maximum value: 8
+      - Range: .. - 8
+    - **vmanage_connection_preference_variable** (`string`) - Vmanage Connection Preference Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **nat** (`boolean`) - Nat (Boolean)
+  - **nat_refresh_mode** (`string`) - Nat Refresh Mode (String)
+- Allowed values: outbound, bi-directional
+    - Allowed: `outbound`, `bi-directional`
+  - **nat_refresh_mode_variable** (`string`) - Nat Refresh Mode Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **nat_tcp_timeout** (`integer`) - Nat Tcp Timeout (Integer)
+- Minimum value: 1
+- Maximum value: 8947
+    - Range: 1 - 8947
+  - **nat_tcp_timeout_variable** (`string`) - Nat Tcp Timeout Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **nat_udp_timeout** (`integer`) - Nat Udp Timeout (Integer)
+- Minimum value: 1
+- Maximum value: 8947
+    - Range: 1 - 8947
+  - **nat_udp_timeout_variable** (`string`) - Nat Udp Timeout Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **nat_block_icmp** (`boolean`) - Nat Block Icmp (Boolean)
+  - **nat_block_icmp_variable** (`string`) - Nat Block Icmp Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **nat_respond_to_ping** (`boolean`) - Nat Respond To Ping (Boolean)
+  - **nat_respond_to_ping_variable** (`string`) - Nat Respond To Ping Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **nat_port_forwarding_rules** (`array`) - Nat Port Forwarding Rules (List - Object)
+
+Elements:
+- port_range_start (required)
+- port_range_end (required)
+- protoco...
+    - **port_range_start** (`integer`) **(required)** - Port Range Start (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+      - Range: 1 - 65535
+    - **port_range_end** (`integer`) **(required)** - Port Range End (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+      - Range: 1 - 65535
+    - **protocol** (`string`) **(required)** - Protocol (String)
+- Allowed values: tcp, udp
+      - Allowed: `tcp`, `udp`
+    - **vpn** (`integer`) - VPN (Integer)
+- Maximum value: 65535
+      - Range: .. - 65535
+    - **vpn_variable** (`string`) - VPN Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **private_ip** (`string`) - Private IP (String)
+- IPv4 or IPv6 address
+    - **private_ip_variable** (`string`) - Private IP Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **adaptive_qos_period** (`integer`) - Adaptive QoS Period (Integer)
+- Minimum value: 1
+- Maximum value: 720
+    - Range: 1 - 720
+  - **adaptive_qos_period_variable** (`string`) - Adaptive QoS Period Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **adaptive_qos_shaping_rate_downstream** (`object`) - Adaptive QoS Shaping Rate Downstream (Object)
+
+Elements:
+- default
+- default_variable
+- maximum
+- maximum_variable
+- min...
+    - **default** (`integer`) - Default (Integer)
+- Minimum value: 8
+- Maximum value: 100000000
+      - Range: 8 - 100000000
+    - **default_variable** (`string`) - Default Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **maximum** (`integer`) - Maximum (Integer)
+- Minimum value: 8
+- Maximum value: 100000000
+      - Range: 8 - 100000000
+    - **maximum_variable** (`string`) - Maximum Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **minimum** (`integer`) - Minimum (Integer)
+- Minimum value: 8
+- Maximum value: 100000000
+      - Range: 8 - 100000000
+    - **minimum_variable** (`string`) - Minimum Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **adaptive_qos_shaping_rate_upstream** (`object`) - Adaptive QoS Shaping Rate Upstream (Object)
+
+Elements:
+- default
+- default_variable
+- maximum
+- maximum_variable
+- minim...
+    - **default** (`integer`) - Default (Integer)
+- Minimum value: 8
+- Maximum value: 100000000
+      - Range: 8 - 100000000
+    - **default_variable** (`string`) - Default Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **maximum** (`integer`) - Maximum (Integer)
+- Minimum value: 8
+- Maximum value: 100000000
+      - Range: 8 - 100000000
+    - **maximum_variable** (`string`) - Maximum Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **minimum** (`integer`) - Minimum (Integer)
+- Minimum value: 8
+- Maximum value: 100000000
+      - Range: 8 - 100000000
+    - **minimum_variable** (`string`) - Minimum Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **shaping_rate** (`integer`) - Shaping Rate (Integer)
+- Minimum value: 8
+- Maximum value: 100000000
+    - Range: 8 - 100000000
+  - **shaping_rate_variable** (`string`) - Shaping Rate Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **qos_map** (`string`) - QoS Map (String)
+- Maximum length: 128
+    - Length: 0 - 128
+  - **qos_map_variable** (`string`) - QoS Map Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **vpn_qos_map** (`string`) - VPN QoS Map (String)
+- Maximum length: 128
+    - Length: 0 - 128
+  - **vpn_qos_map_variable** (`string`) - VPN QoS Map Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **rewrite_rule** (`string`) - Rewrite Rule (String)
+- Maximum length: 128
+    - Length: 0 - 128
+  - **rewrite_rule_variable** (`string`) - Rewrite Rule Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_egress_access_list** (`string`) - Ipv4 Egress Access List (String)
+  - **ipv4_egress_access_list_variable** (`string`) - Ipv4 Egress Access List Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv4_ingress_access_list** (`string`) - Ipv4 Ingress Access List (String)
+  - **ipv4_ingress_access_list_variable** (`string`) - Ipv4 Ingress Access List Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_egress_access_list** (`string`) - IPv6 Egress Access List (String)
+  - **ipv6_egress_access_list_variable** (`string`) - IPv6 Egress Access List Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ipv6_ingress_access_list** (`string`) - IPv6 Ingress Access List (String)
+  - **ipv6_ingress_access_list_variable** (`string`) - IPv6 Ingress Access List Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ingress_policer_name** (`string`) - Ingress Policer Name (String)
+  - **egress_policer_name** (`string`) - Egress Policer Name (String)
+  - **static_arps** (`array`) - Static Arps (List - Object)
+
+Elements:
+- ip_address
+- ip_address_variable
+- mac_address
+- mac_address_variable
+- optiona...
+    - **ip_address** (`string`) - IP Address (String)
+- IPv4 or IPv6 address
+    - **ip_address_variable** (`string`) - IP Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **mac_address** (`string`) - MAC Address (String)
+      - Pattern: `^(([a-fA-F\d]{2}:){5}[a-fA-F\d]{2})$`
+    - **mac_address_variable** (`string`) - MAC Address Variable (String)
+      - Pattern: `^[^"~`$&+,]{1,255}$`
+    - **optional** (`boolean`) - Optional (Boolean)
+  - **path_mtu_discovery** (`boolean`) - Path MTU Discovery (Boolean)
+  - **path_mtu_discovery_variable** (`string`) - Path MTU Discovery Variable (String)
+    - Pattern: `^[./\[\]a-zA-Z0-9_-]{1,64}$`
+  - **tcp_mss** (`integer`) - Tcp Mss (Integer)
+- Minimum value: 500
+- Maximum value: 1460
+    - Range: 500 - 1460
+  - **tcp_mss_variable** (`string`) - Tcp Mss Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **clear_dont_fragment** (`boolean`) - Clear Dont Fragment (Boolean)
+  - **clear_dont_fragment_variable** (`string`) - Clear Dont Fragment Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **static_ingress_qos** (`integer`) - Static Ingress QoS (Integer)
+- Maximum value: 7
+    - Range: .. - 7
+  - **static_ingress_qos_variable** (`string`) - Static Ingress QoS Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **autonegotiate** (`boolean`) - Autonegotiate (Boolean)
+  - **autonegotiate_variable** (`string`) - Autonegotiate Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tloc_extension** (`string`) - Tloc Extension (String)
+  - **tloc_extension_variable** (`string`) - Tloc Extension Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **tracker** (`string`) - Tracker (String)
+  - **tracker_variable** (`string`) - Tracker Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **ip_directed_broadcast** (`boolean`) - IP Directed Broadcast (Boolean)
+  - **ip_directed_broadcast_variable** (`string`) - IP Directed Broadcast Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **cellular_controller_templates** (`array`) - Cellular Controller Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- cel...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **cellular_interface_id** (`string`) - Cellular Interface ID (String)
+- Maximum length: 5
+    - Length: 0 - 5
+  - **cellular_interface_id_variable** (`string`) - Cellular Interface ID Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **primary_sim_slot** (`integer`) - Primary Sim Slot (Integer)
+- Maximum value: 255
+    - Range: .. - 255
+  - **primary_sim_slot_variable** (`string`) - Primary Sim Slot Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **sim_failover_retries** (`integer`) - Sim Failover Retries (Integer)
+- Maximum value: 65535
+    - Range: .. - 65535
+  - **sim_failover_retries_variable** (`string`) - Sim Failover Retries Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **sim_failover_timeout** (`integer`) - Sim Failover Timeout (Integer)
+- Minimum value: 3
+- Maximum value: 7
+    - Range: 3 - 7
+  - **sim_failover_timeout_variable** (`string`) - Sim Failover Timeout Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+- **cellular_profile_templates** (`array`) - Cellular Profile Templates (List - Object)
+
+Elements:
+- name (required)
+- description (required)
+- device_types
+- profil...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[^<>!&" ]{1,128}$`
+  - **description** (`string`) **(required)** - Description (String)
+  - **device_types** (`array`) - Device Types (List - String)
+  - **profile_id** (`integer`) - Profile ID (Integer)
+- Minimum value: 1
+- Maximum value: 16
+    - Range: 1 - 16
+  - **profile_id_variable** (`string`) - Profile ID Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **access_point_name** (`string`) - Access Point Name (String)
+  - **access_point_name_variable** (`string`) - Access Point Name Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **packet_data_network_type** (`string`) - Packet Data Network Type (String)
+- Allowed values: ipv4, ipv6, ipv4v6
+    - Allowed: `ipv4`, `ipv6`, `ipv4v6`
+  - **packet_data_network_type_variable** (`string`) - Packet Data Network Type Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **authentication_type** (`string`) - Authentication Type (String)
+- Allowed values: none, pap, chap, pap_chap
+    - Allowed: `none`, `pap`, `chap`, `pap_chap`
+  - **authentication_type_variable** (`string`) - Authentication Type Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **profile_username** (`string`) - Profile Username (String)
+  - **profile_username_variable** (`string`) - Profile Username Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **profile_password** (`string`) - Profile Password (String)
+  - **profile_password_variable** (`string`) - Profile Password Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`
+  - **no_overwrite** (`boolean`) - No Overwrite (Boolean)
+  - **no_overwrite_variable** (`string`) - No Overwrite Variable (String)
+    - Pattern: `^[^"~`$&+,]{1,255}$`

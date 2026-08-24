@@ -1,0 +1,713 @@
+# CATALYST_CENTER: wireless
+
+Wireless (Object)
+
+Elements:
+- ssids
+- rf_profiles
+- interfaces
+- dot11be_profiles
+- ap_profiles
+- power_profiles
+- anchor_groups
+- security_settings
+
+## Attributes
+
+- **ssids** (`array`) - Ssids (List - Object)
+
+Elements:
+- name (required)
+- auth_type (required)
+- wlan_type (required)
+- aaa_override
+- acct_s...
+  - **name** (`string`) **(required)** - Name (String)
+  - **auth_type** (`string`) **(required)** - Auth Type (String)
+- Allowed values: WPA2_ENTERPRISE, WPA2_PERSONAL, OPEN, WPA3_ENTERPRISE, WPA3_PERSONAL, WPA2_WPA3_PER...
+    - Allowed: `WPA2_ENTERPRISE`, `WPA2_PERSONAL`, `OPEN`, `WPA3_ENTERPRISE`, `WPA3_PERSONAL`, `WPA2_WPA3_PERSONAL`, `WPA2_WPA3_ENTERPRISE`, `OPEN_SECURED`
+  - **wlan_type** (`string`) **(required)** - Wlan Type (String)
+- Allowed values: Enterprise, Guest
+    - Allowed: `Enterprise`, `Guest`
+  - **aaa_override** (`boolean`) - AAA Override (Boolean)
+  - **acct_servers** (`array`) - Acct Servers (List - String)
+  - **acl_name** (`string`) - ACL Name (String)
+  - **ap_beacon_protection** (`boolean`) - Ap Beacon Protection (Boolean)
+  - **auth_key8021x** (`boolean`) - Auth Key8021X (Boolean)
+  - **auth_key8021x_plus_ft** (`boolean`) - Auth Key8021X Plus Ft (Boolean)
+  - **auth_key8021x_sha256** (`boolean`) - Auth Key8021X Sha256 (Boolean)
+  - **auth_key_easy_psk** (`boolean`) - Auth Key Easy Psk (Boolean)
+  - **auth_key_easy_psk_sha256** (`boolean`) - Auth Key Easy Psk Sha256 (Boolean)
+  - **auth_key_owe** (`boolean`) - Auth Key Owe (Boolean)
+  - **auth_key_psk** (`boolean`) - Auth Key Psk (Boolean)
+  - **auth_key_psk_plus_ft** (`boolean`) - Auth Key Psk Plus Ft (Boolean)
+  - **auth_key_sae** (`boolean`) - Auth Key Sae (Boolean)
+  - **auth_key_sae_ext** (`boolean`) - Auth Key Sae EXT (Boolean)
+  - **auth_key_sae_ext_plus_ft** (`boolean`) - Auth Key Sae EXT Plus Ft (Boolean)
+  - **auth_key_sae_plus_ft** (`boolean`) - Auth Key Sae Plus Ft (Boolean)
+  - **auth_key_suite_b1921x** (`boolean`) - Auth Key Suite B1921X (Boolean)
+  - **auth_key_suite_b1x** (`boolean`) - Auth Key Suite B1X (Boolean)
+  - **auth_server** (`string`) - Auth Server (String)
+- Allowed values: auth_ise, auth_external, auth_internal
+    - Allowed: `auth_ise`, `auth_external`, `auth_internal`
+  - **auth_servers** (`array`) - Auth Servers (List - String)
+  - **basic_service_set_client_idle_timeout** (`integer`) - Basic Service Set Client Idle Timeout (Integer)
+- Minimum value: 15
+- Maximum value: 100000
+    - Range: 15 - 100000
+  - **basic_service_set_max_idle** (`boolean`) - Basic Service Set Max Idle (Boolean)
+  - **broadcast_ssid** (`boolean`) - Broadcast Ssid (Boolean)
+  - **cckm** (`boolean`) - Cckm (Boolean)
+  - **cckm_tsf_tolerance** (`object`) - Cckm Tsf Tolerance (Integer, Integer)
+  - **client_exclusion** (`boolean`) - Client Exclusion (Boolean)
+  - **client_exclusion_timeout** (`integer`) - Client Exclusion Timeout (Integer)
+- Maximum value: 2147483647
+    - Range: .. - 2147483647
+  - **client_rate_limit** (`object`) - Client Rate Limit (Integer, Integer)
+  - **coverage_hole_detection** (`boolean`) - Coverage Hole Detection (Boolean)
+  - **directed_multicast_service** (`boolean`) - Directed Multicast Service (Boolean)
+  - **egress_qos** (`string`) - Egress QoS (String)
+- Allowed values: PLATINUM, SILVER, GOLD, BRONZE
+    - Allowed: `PLATINUM`, `SILVER`, `GOLD`, `BRONZE`
+  - **enabled** (`boolean`) - Enabled (Boolean)
+  - **external_auth_ip_address** (`string`) - External Auth IP Address (String)
+  - **fast_lane** (`boolean`) - Fast Lane (Boolean)
+  - **fast_transition** (`string`) - Fast Transition (String)
+- Allowed values: ADAPTIVE, DISABLE, ENABLE
+    - Allowed: `ADAPTIVE`, `DISABLE`, `ENABLE`
+  - **fast_transition_over_the_distributed_system** (`boolean`) - Fast Transition Over The Distributed System (Boolean)
+  - **ghz24_policy** (`string`) - Ghz24 Policy (String)
+- Allowed values: dot11-g-only, dot11-bg-only
+    - Allowed: `dot11-g-only`, `dot11-bg-only`
+  - **ghz6_policy_client_steering** (`boolean`) - Ghz6 Policy Client Steering (Boolean)
+  - **hex** (`boolean`) - Hex (Boolean)
+  - **ingress_qos** (`string`) - Ingress QoS (String)
+- Allowed values: PLATINUM-UP, SILVER-UP, GOLD-UP, BRONZE-UP
+    - Allowed: `PLATINUM-UP`, `SILVER-UP`, `GOLD-UP`, `BRONZE-UP`
+  - **l3_auth_type** (`string`) - L3 Auth Type (String)
+- Allowed values: open, web_auth
+    - Allowed: `open`, `web_auth`
+  - **mac_filtering** (`boolean`) - MAC Filtering (Boolean)
+  - **mft_client_protection** (`string`) - Mft Client Protection (String)
+- Allowed values: OPTIONAL, DISABLED, REQUIRED
+    - Allowed: `OPTIONAL`, `DISABLED`, `REQUIRED`
+  - **multi_psk_settings** (`object`) - Multi Psk Settings (Object)
+
+Elements:
+- priority (required)
+- passphrase
+- passphrase_type
+    - **priority** (`string`) **(required)** - Priority (String)
+    - **passphrase** (`string`) - Passphrase (String)
+    - **passphrase_type** (`string`) - Passphrase Type (String)
+- Allowed values: ASCII, HEX
+      - Allowed: `ASCII`, `HEX`
+  - **nas_options** (`array`) - Nas Options (List - String)
+  - **neighbor_list** (`boolean`) - Neighbor List (Boolean)
+  - **open_ssid** (`boolean`) - Open Ssid (Boolean)
+  - **passphrase** (`string`) - Passphrase (String)
+  - **policy_profile_name** (`string`) - Policy Profile Name (String)
+  - **posturing** (`boolean`) - Posturing (Boolean)
+  - **profile_name** (`string`) - Profile Name (String)
+  - **protected_management_frame** (`string`) - Protected Management Frame (String)
+- Allowed values: REQUIRED, DISABLED, OPTIONAL
+    - Allowed: `REQUIRED`, `DISABLED`, `OPTIONAL`
+  - **radius_profiling** (`boolean`) - Radius Profiling (Boolean)
+  - **random_mac_filter** (`boolean`) - Random MAC Filter (Boolean)
+  - **rsn_cipher_suite_ccmp128** (`boolean`) - Rsn Cipher Suite Ccmp128 (Boolean)
+  - **rsn_cipher_suite_gcmp128** (`boolean`) - Rsn Cipher Suite Gcmp128 (Boolean)
+  - **rsn_cipher_suite_ccmp256** (`boolean`) - Rsn Cipher Suite Ccmp256 (Boolean)
+  - **rsn_cipher_suite_gcmp256** (`boolean`) - Rsn Cipher Suite Gcmp256 (Boolean)
+  - **session_timeout** (`object`) - Session Timeout (Integer, Integer)
+  - **session_timeout_enable** (`boolean`) - Session Timeout Enable (Boolean)
+  - **sleeping_client** (`boolean`) - Sleeping Client (Boolean)
+  - **sleeping_client_timeout** (`integer`) - Sleeping Client Timeout (Integer)
+- Minimum value: 10
+- Maximum value: 43200
+    - Range: 10 - 43200
+  - **ssid_radio_type** (`string`) - Ssid Radio Type (String)
+- Allowed values: Triple Band, 5GHz, 2.
+    - Allowed: `Triple Band`, `5GHz`, `2.4GHz`, `6GHz`, `2.4GHz and 5GHz`, `2.4GHz and 6GHz`, `5GHz and 6GHz`
+  - **web_passthrough** (`boolean`) - Web Passthrough (Boolean)
+  - **wlan_band_select** (`boolean`) - Wlan Band Select (Boolean)
+- **rf_profiles** (`array`) - Rf Profiles (List - Object)
+
+Elements:
+- name (required)
+- default_rf_profile
+- enable_radio_type_a (required)
+- enable_...
+  - **name** (`string`) **(required)** - Name (String)
+  - **default_rf_profile** (`boolean`) - Default Rf Profile (Boolean)
+- Default value: false
+    - Default: `false`
+  - **enable_radio_type_a** (`boolean`) **(required)** - Enable Radio Type A (Boolean)
+  - **enable_radio_type_b** (`boolean`) **(required)** - Enable Radio Type B (Boolean)
+  - **enable_radio_type_c** (`boolean`) **(required)** - Enable Radio Type C (Boolean)
+  - **radio_type_a_properties** (`object`) - Radio Type A Properties (Object)
+
+Elements:
+- parent_profile
+- radio_channels
+- data_rates
+- mandatory_data_rates
+- powe...
+    - **parent_profile** (`string`) - Parent Profile (String)
+- Allowed values: HIGH, TYPICAL, LOW, CUSTOM
+      - Allowed: `HIGH`, `TYPICAL`, `LOW`, `CUSTOM`
+    - **radio_channels** (`string`) - Radio Channels (String)
+    - **data_rates** (`string`) - Data Rates (String)
+    - **mandatory_data_rates** (`string`) - Mandatory Data Rates (String)
+    - **power_threshold_v1** (`integer`) - Power Threshold V1 (Integer)
+- Minimum value: -80
+- Maximum value: -50
+      - Range: -80 - -50
+    - **rx_sop_threshold** (`string`) - RX Sop Threshold (String)
+- Allowed values: HIGH, MEDIUM, LOW, AUTO, CUSTOM
+      - Allowed: `HIGH`, `MEDIUM`, `LOW`, `AUTO`, `CUSTOM`
+    - **min_power_level** (`integer`) - Min Power Level (Integer)
+- Minimum value: -10
+- Maximum value: 30
+      - Range: -10 - 30
+    - **max_power_level** (`integer`) - Max Power Level (Integer)
+- Minimum value: -10
+- Maximum value: 30
+      - Range: -10 - 30
+    - **channel_width** (`string`) - Channel Width (String)
+- Allowed values: 20, 40, 80, 160, best
+      - Allowed: `20`, `40`, `80`, `160`, `best`
+    - **preamble_puncture** (`boolean`) - Preamble Puncture (Boolean)
+    - **zero_wait_dfs_enable** (`boolean`) - Zero Wait Dfs Enable (Boolean)
+    - **custom_rx_sop_threshold** (`integer`) - Custom RX Sop Threshold (Integer)
+- Minimum value: -85
+- Maximum value: -60
+      - Range: -85 - -60
+    - **max_radio_clients** (`integer`) - Max Radio Clients (Integer)
+- Maximum value: 500
+      - Range: .. - 500
+    - **fra_properties_a** (`object`) - Fra Properties A (Object)
+
+Elements:
+- client_aware
+- client_select
+- client_reset
+      - **client_aware** (`boolean`) - Client Aware (Boolean)
+      - **client_select** (`integer`) - Client Select (Integer)
+- Maximum value: 100
+        - Range: .. - 100
+      - **client_reset** (`integer`) - Client Reset (Integer)
+- Maximum value: 100
+        - Range: .. - 100
+    - **coverage_hole_detection_properties** (`object`) - Coverage Hole Detection Properties (Object)
+
+Elements:
+- chd_client_level
+- chd_data_rssi_threshold
+- chd_voice_rssi_thr...
+      - **chd_client_level** (`integer`) - Chd Client Level (Integer)
+- Minimum value: 1
+- Maximum value: 200
+        - Range: 1 - 200
+      - **chd_data_rssi_threshold** (`integer`) - Chd Data Rssi Threshold (Integer)
+- Minimum value: -90
+- Maximum value: -60
+        - Range: -90 - -60
+      - **chd_voice_rssi_threshold** (`integer`) - Chd Voice Rssi Threshold (Integer)
+- Minimum value: -90
+- Maximum value: -60
+        - Range: -90 - -60
+      - **chd_exception_level** (`integer`) - Chd Exception Level (Integer)
+- Maximum value: 100
+        - Range: .. - 100
+    - **spatial_reuse_properties** (`object`) - Spatial Reuse Properties (Object)
+
+Elements:
+- dot11ax_non_srg_obss_packet_detect
+- dot11ax_non_srg_obss_packet_detect_m...
+      - **dot11ax_non_srg_obss_packet_detect** (`boolean`) - Dot11Ax Non Srg Obss Packet Detect (Boolean)
+      - **dot11ax_non_srg_obss_packet_detect_max_threshold** (`integer`) - Dot11Ax Non Srg Obss Packet Detect Max Threshold (Integer)
+- Minimum value: -82
+- Maximum value: -62
+        - Range: -82 - -62
+      - **dot11ax_srg_obss_packet_detect** (`boolean`) - Dot11Ax Srg Obss Packet Detect (Boolean)
+      - **dot11ax_srg_obss_packet_detect_min_threshold** (`integer`) - Dot11Ax Srg Obss Packet Detect Min Threshold (Integer)
+- Minimum value: -82
+- Maximum value: -62
+        - Range: -82 - -62
+      - **dot11ax_srg_obss_packet_detect_max_threshold** (`integer`) - Dot11Ax Srg Obss Packet Detect Max Threshold (Integer)
+- Minimum value: -82
+- Maximum value: -62
+        - Range: -82 - -62
+  - **radio_type_b_properties** (`object`) - Radio Type B Properties (Object)
+
+Elements:
+- parent_profile
+- radio_channels
+- data_rates
+- mandatory_data_rates
+- powe...
+    - **parent_profile** (`string`) - Parent Profile (String)
+- Allowed values: HIGH, TYPICAL, LOW, CUSTOM
+      - Allowed: `HIGH`, `TYPICAL`, `LOW`, `CUSTOM`
+    - **radio_channels** (`string`) - Radio Channels (String)
+    - **data_rates** (`string`) - Data Rates (String)
+    - **mandatory_data_rates** (`string`) - Mandatory Data Rates (String)
+    - **power_threshold_v1** (`integer`) - Power Threshold V1 (Integer)
+- Minimum value: -80
+- Maximum value: -50
+      - Range: -80 - -50
+    - **rx_sop_threshold** (`string`) - RX Sop Threshold (String)
+- Allowed values: HIGH, MEDIUM, LOW, AUTO, CUSTOM
+      - Allowed: `HIGH`, `MEDIUM`, `LOW`, `AUTO`, `CUSTOM`
+    - **min_power_level** (`integer`) - Min Power Level (Integer)
+- Minimum value: -10
+- Maximum value: 30
+      - Range: -10 - 30
+    - **max_power_level** (`integer`) - Max Power Level (Integer)
+- Minimum value: -10
+- Maximum value: 30
+      - Range: -10 - 30
+    - **custom_rx_sop_threshold** (`integer`) - Custom RX Sop Threshold (Integer)
+- Minimum value: -85
+- Maximum value: -60
+      - Range: -85 - -60
+    - **max_radio_clients** (`integer`) - Max Radio Clients (Integer)
+- Maximum value: 500
+      - Range: .. - 500
+    - **coverage_hole_detection_properties** (`object`) - Coverage Hole Detection Properties (Object)
+
+Elements:
+- chd_client_level
+- chd_data_rssi_threshold
+- chd_voice_rssi_thr...
+      - **chd_client_level** (`integer`) - Chd Client Level (Integer)
+- Minimum value: 1
+- Maximum value: 200
+        - Range: 1 - 200
+      - **chd_data_rssi_threshold** (`integer`) - Chd Data Rssi Threshold (Integer)
+- Minimum value: -90
+- Maximum value: -60
+        - Range: -90 - -60
+      - **chd_voice_rssi_threshold** (`integer`) - Chd Voice Rssi Threshold (Integer)
+- Minimum value: -90
+- Maximum value: -60
+        - Range: -90 - -60
+      - **chd_exception_level** (`integer`) - Chd Exception Level (Integer)
+- Maximum value: 100
+        - Range: .. - 100
+    - **spatial_reuse_properties** (`object`) - Spatial Reuse Properties (Object)
+
+Elements:
+- dot11ax_non_srg_obss_packet_detect
+- dot11ax_non_srg_obss_packet_detect_m...
+      - **dot11ax_non_srg_obss_packet_detect** (`boolean`) - Dot11Ax Non Srg Obss Packet Detect (Boolean)
+      - **dot11ax_non_srg_obss_packet_detect_max_threshold** (`integer`) - Dot11Ax Non Srg Obss Packet Detect Max Threshold (Integer)
+- Minimum value: -82
+- Maximum value: -62
+        - Range: -82 - -62
+      - **dot11ax_srg_obss_packet_detect** (`boolean`) - Dot11Ax Srg Obss Packet Detect (Boolean)
+      - **dot11ax_srg_obss_packet_detect_min_threshold** (`integer`) - Dot11Ax Srg Obss Packet Detect Min Threshold (Integer)
+- Minimum value: -82
+- Maximum value: -62
+        - Range: -82 - -62
+      - **dot11ax_srg_obss_packet_detect_max_threshold** (`integer`) - Dot11Ax Srg Obss Packet Detect Max Threshold (Integer)
+- Minimum value: -82
+- Maximum value: -62
+        - Range: -82 - -62
+  - **radio_type_c_properties** (`object`) - Radio Type C Properties (Object)
+
+Elements:
+- parent_profile
+- radio_channels
+- data_rates
+- mandatory_data_rates
+- powe...
+    - **parent_profile** (`string`) - Parent Profile (String)
+- Allowed values: CUSTOM
+      - Allowed: `CUSTOM`
+    - **radio_channels** (`string`) - Radio Channels (String)
+    - **data_rates** (`string`) - Data Rates (String)
+    - **mandatory_data_rates** (`string`) - Mandatory Data Rates (String)
+    - **power_threshold_v1** (`integer`) - Power Threshold V1 (Integer)
+- Minimum value: -80
+- Maximum value: -50
+      - Range: -80 - -50
+    - **rx_sop_threshold** (`string`) - RX Sop Threshold (String)
+- Allowed values: HIGH, MEDIUM, LOW, AUTO, CUSTOM
+      - Allowed: `HIGH`, `MEDIUM`, `LOW`, `AUTO`, `CUSTOM`
+    - **min_power_level** (`integer`) - Min Power Level (Integer)
+- Minimum value: -10
+- Maximum value: 30
+      - Range: -10 - 30
+    - **max_power_level** (`integer`) - Max Power Level (Integer)
+- Minimum value: -10
+- Maximum value: 30
+      - Range: -10 - 30
+    - **enable_standard_power_service** (`boolean`) - Enable Standard Power Service (Boolean)
+    - **multi_bssid_properties** (`object`) - Multi Bssid Properties (Object)
+
+Elements:
+- dot11ax_parameters
+- dot11be_parameters
+- target_wake_time
+- twt_broadcast_...
+      - **dot11ax_parameters** (`object`) - Dot11Ax Parameters (Object)
+
+Elements:
+- ofdma_down_link
+- ofdma_up_link
+- mu_mimo_up_link
+- mu_mimo_down_link
+        - **ofdma_down_link** (`boolean`) - Ofdma Down Link (Boolean)
+        - **ofdma_up_link** (`boolean`) - Ofdma Up Link (Boolean)
+        - **mu_mimo_up_link** (`boolean`) - Mu Mimo Up Link (Boolean)
+        - **mu_mimo_down_link** (`boolean`) - Mu Mimo Down Link (Boolean)
+      - **dot11be_parameters** (`object`) - Dot11Be Parameters (Object)
+
+Elements:
+- ofdma_down_link
+- ofdma_up_link
+- mu_mimo_up_link
+- mu_mimo_down_link
+- ofdma_m...
+        - **ofdma_down_link** (`boolean`) - Ofdma Down Link (Boolean)
+        - **ofdma_up_link** (`boolean`) - Ofdma Up Link (Boolean)
+        - **mu_mimo_up_link** (`boolean`) - Mu Mimo Up Link (Boolean)
+        - **mu_mimo_down_link** (`boolean`) - Mu Mimo Down Link (Boolean)
+        - **ofdma_multi_ru** (`boolean`) - Ofdma Multi Ru (Boolean)
+      - **target_wake_time** (`boolean`) - Target Wake Time (Boolean)
+      - **twt_broadcast_support** (`boolean`) - Twt Broadcast Support (Boolean)
+    - **preamble_puncture** (`boolean`) - Preamble Puncture (Boolean)
+    - **min_dbs_width** (`integer`) - Min Dbs Width (Integer)
+- Allowed values: 20, 40, 80, 160, 320
+      - Allowed: `20`, `40`, `80`, `160`, `320`
+    - **max_dbs_width** (`integer`) - Max Dbs Width (Integer)
+- Allowed values: 20, 40, 80, 160, 320
+      - Allowed: `20`, `40`, `80`, `160`, `320`
+    - **max_radio_clients** (`integer`) - Max Radio Clients (Integer)
+- Maximum value: 500
+      - Range: .. - 500
+    - **custom_rx_sop_threshold** (`integer`) - Custom RX Sop Threshold (Integer)
+- Minimum value: -85
+- Maximum value: -60
+      - Range: -85 - -60
+    - **psc_enforcing_enabled** (`boolean`) - Psc Enforcing Enabled (Boolean)
+    - **discovery_frames_6ghz** (`string`) - Discovery Frames 6Ghz (String)
+- Allowed values: None, Broadcast Probe Response, FILS Discovery
+      - Allowed: `None`, `Broadcast Probe Response`, `FILS Discovery`
+    - **broadcast_probe_response_interval** (`integer`) - Broadcast Probe Response Interval (Integer)
+- Minimum value: 5
+- Maximum value: 25
+      - Range: 5 - 25
+    - **fra_properties_c** (`object`) - Fra Properties C (Object)
+
+Elements:
+- client_reset_count
+- client_utilization_threshold
+      - **client_reset_count** (`integer`) - Client Reset Count (Integer)
+- Minimum value: 1
+- Maximum value: 10
+        - Range: 1 - 10
+      - **client_utilization_threshold** (`integer`) - Client Utilization Threshold (Integer)
+- Maximum value: 100
+        - Range: .. - 100
+    - **coverage_hole_detection_properties** (`object`) - Coverage Hole Detection Properties (Object)
+
+Elements:
+- chd_client_level
+- chd_data_rssi_threshold
+- chd_voice_rssi_thr...
+      - **chd_client_level** (`integer`) - Chd Client Level (Integer)
+- Minimum value: 1
+- Maximum value: 200
+        - Range: 1 - 200
+      - **chd_data_rssi_threshold** (`integer`) - Chd Data Rssi Threshold (Integer)
+- Minimum value: -90
+- Maximum value: -60
+        - Range: -90 - -60
+      - **chd_voice_rssi_threshold** (`integer`) - Chd Voice Rssi Threshold (Integer)
+- Minimum value: -90
+- Maximum value: -60
+        - Range: -90 - -60
+      - **chd_exception_level** (`integer`) - Chd Exception Level (Integer)
+- Maximum value: 100
+        - Range: .. - 100
+    - **spatial_reuse_properties** (`object`) - Spatial Reuse Properties (Object)
+
+Elements:
+- dot11ax_non_srg_obss_packet_detect
+- dot11ax_non_srg_obss_packet_detect_m...
+      - **dot11ax_non_srg_obss_packet_detect** (`boolean`) - Dot11Ax Non Srg Obss Packet Detect (Boolean)
+      - **dot11ax_non_srg_obss_packet_detect_max_threshold** (`integer`) - Dot11Ax Non Srg Obss Packet Detect Max Threshold (Integer)
+- Minimum value: -82
+- Maximum value: -62
+        - Range: -82 - -62
+      - **dot11ax_srg_obss_packet_detect** (`boolean`) - Dot11Ax Srg Obss Packet Detect (Boolean)
+      - **dot11ax_srg_obss_packet_detect_min_threshold** (`integer`) - Dot11Ax Srg Obss Packet Detect Min Threshold (Integer)
+- Minimum value: -82
+- Maximum value: -62
+        - Range: -82 - -62
+      - **dot11ax_srg_obss_packet_detect_max_threshold** (`integer`) - Dot11Ax Srg Obss Packet Detect Max Threshold (Integer)
+- Minimum value: -82
+- Maximum value: -62
+        - Range: -82 - -62
+- **interfaces** (`array`) - Interfaces (List - Object)
+
+Elements:
+- name (required)
+- vlan_id (required)
+  - **name** (`string`) **(required)** - Name (String)
+  - **vlan_id** (`integer`) **(required)** - Vlan ID (Integer)
+- Minimum value: 1
+- Maximum value: 4094
+    - Range: 1 - 4094
+- **dot11be_profiles** (`array`) - Dot11Be Profiles (List - Object)
+
+Elements:
+- name (required)
+- ofdma_down_link
+- ofdma_up_link
+- mu_mimo_down_link
+- mu...
+  - **name** (`string`) **(required)** - Name (String)
+  - **ofdma_down_link** (`boolean`) - Ofdma Down Link (Boolean)
+  - **ofdma_up_link** (`boolean`) - Ofdma Up Link (Boolean)
+  - **mu_mimo_down_link** (`boolean`) - Mu Mimo Down Link (Boolean)
+  - **mu_mimo_up_link** (`boolean`) - Mu Mimo Up Link (Boolean)
+  - **ofdma_multi_ru** (`boolean`) - Ofdma Multi Ru (Boolean)
+- **ap_profiles** (`array`) - Ap Profiles (List - Object)
+
+Elements:
+- name (required)
+- description
+- remote_worker_enabled
+- auth_type
+- dot1x_usern...
+  - **name** (`string`) **(required)** - Name (String)
+- Maximum length: 32
+    - Length: 0 - 32
+  - **description** (`string`) - Description (String)
+- Maximum length: 241
+    - Length: 0 - 241
+  - **remote_worker_enabled** (`boolean`) - Remote Worker Enabled (Boolean)
+- Default value: false
+    - Default: `false`
+  - **auth_type** (`string`) - Auth Type (String)
+- Default value: NO-AUTH
+- Allowed values: NO-AUTH, EAP-TLS, EAP-PEAP, EAP-FAST
+    - Allowed: `NO-AUTH`, `EAP-TLS`, `EAP-PEAP`, `EAP-FAST` | Default: `NO-AUTH`
+  - **dot1x_username** (`string`) - Dot1X Username (String)
+- Minimum length: 1
+- Maximum length: 32
+    - Length: 1 - 32
+  - **dot1x_password** (`string`) - Dot1X Password (String)
+- Maximum length: 120
+    - Length: 0 - 120
+  - **ssh_enabled** (`boolean`) - SSH Enabled (Boolean)
+- Default value: false
+    - Default: `false`
+  - **telnet_enabled** (`boolean`) - Telnet Enabled (Boolean)
+- Default value: false
+    - Default: `false`
+  - **management_user_name** (`string`) - Management User Name (String)
+- Minimum length: 1
+- Maximum length: 32
+    - Length: 1 - 32
+  - **management_password** (`string`) - Management Password (String)
+- Minimum length: 8
+- Maximum length: 120
+    - Length: 8 - 120
+  - **management_enable_password** (`string`) - Management Enable Password (String)
+- Minimum length: 8
+- Maximum length: 120
+    - Length: 8 - 120
+  - **cdp_state** (`boolean`) - CDP State (Boolean)
+- Default value: false
+    - Default: `false`
+  - **awips_enabled** (`boolean`) - Awips Enabled (Boolean)
+- Default value: false
+    - Default: `false`
+  - **awips_forensic_enabled** (`boolean`) - Awips Forensic Enabled (Boolean)
+- Default value: false
+    - Default: `false`
+  - **rogue_detection** (`boolean`) - Rogue Detection (Boolean)
+- Default value: false
+    - Default: `false`
+  - **rogue_detection_min_rssi** (`integer`) - Rogue Detection Min Rssi (Integer)
+- Default value: -90
+- Minimum value: -128
+- Maximum value: -70
+    - Default: `-90` | Range: -128 - -70
+  - **rogue_detection_transient_interval** (`integer`) - Rogue Detection Transient Interval (Integer)
+  - **rogue_detection_report_interval** (`integer`) - Rogue Detection Report Interval (Integer)
+- Default value: 10
+- Minimum value: 10
+- Maximum value: 300
+    - Default: `10` | Range: 10 - 300
+  - **pmf_denial_enabled** (`boolean`) - Pmf Denial Enabled (Boolean)
+- Default value: false
+    - Default: `false`
+  - **mesh_enabled** (`boolean`) - Mesh Enabled (Boolean)
+- Default value: false
+    - Default: `false`
+  - **bridge_group_name** (`string`) - Bridge Group Name (String)
+- Maximum length: 10
+    - Length: 0 - 10
+  - **backhaul_client_access** (`boolean`) - Backhaul Client Access (Boolean)
+  - **range** (`integer`) - Range (Integer)
+- Minimum value: 150
+- Maximum value: 132000
+    - Range: 150 - 132000
+  - **ghz5_backhaul_data_rates** (`string`) - Ghz5 Backhaul Data Rates (String)
+- Allowed values: auto, 802.11abg, 802.11ac, 802.11ax, 802.11n
+    - Allowed: `auto`, `802.11abg`, `802.11ac`, `802.11ax`, `802.11n`
+  - **ghz24_backhaul_data_rates** (`string`) - Ghz24 Backhaul Data Rates (String)
+- Allowed values: auto, 802.11abg, 802.11ax, 802.11n
+    - Allowed: `auto`, `802.11abg`, `802.11ax`, `802.11n`
+  - **rap_downlink_backhaul** (`string`) - Rap Downlink Backhaul (String)
+- Allowed values: 5 GHz, 2.4 GHz
+    - Allowed: `5 GHz`, `2.4 GHz`
+  - **power_profile** (`string`) - Power Profile (String)
+  - **calendar_power_profiles** (`array`) - Calendar Power Profiles (List - Object)
+
+Elements:
+- power_profile (required)
+- scheduler_type (required)
+- scheduler_st...
+    - **power_profile** (`string`) **(required)** - Power Profile (String)
+    - **scheduler_type** (`string`) **(required)** - Scheduler Type (String)
+- Allowed values: DAILY, WEEKLY, MONTHLY
+      - Allowed: `DAILY`, `WEEKLY`, `MONTHLY`
+    - **scheduler_start_time** (`string`) **(required)** - Scheduler Start Time (String)
+    - **scheduler_end_time** (`string`) **(required)** - Scheduler End Time (String)
+    - **scheduler_day** (`array`) - Scheduler Day (List - String)
+    - **scheduler_date** (`array`) - Scheduler Date (List - String)
+  - **country_code** (`string`) - Country Code (String)
+- Allowed values: AF, AE, AL, AR, AT, AO, AU, BD, BA, BB, BE, BG, BH, BM, BN, BO, BR, BT, BY, CA, ...
+    - Allowed: `AF`, `AE`, `AL`, `AR`, `AT`, `AO`, `AU`, `BD`, `BA`, `BB`, `BE`, `BG`, `BH`, `BM`, `BN`, `... +124 more`
+  - **time_zone** (`string`) - Time Zone (String)
+- Default value: Not Configured
+- Allowed values: Not Configured, Controller, Delta from Controller
+    - Allowed: `Not Configured`, `Controller`, `Delta from Controller` | Default: `Not Configured`
+  - **time_zone_offset_hour** (`integer`) - Time Zone Offset Hour (Integer)
+- Minimum value: -12
+- Maximum value: 14
+    - Range: -12 - 14
+  - **time_zone_offset_minutes** (`integer`) - Time Zone Offset Minutes (Integer)
+- Maximum value: 59
+    - Range: .. - 59
+  - **client_limit** (`integer`) - Client Limit (Integer)
+- Maximum value: 1200
+    - Range: .. - 1200
+- **power_profiles** (`array`) - Power Profiles (List - Object)
+
+Elements:
+- name (required)
+- description
+- rules
+  - **name** (`string`) **(required)** - Name (String)
+- Maximum length: 128
+    - Length: 0 - 128
+  - **description** (`string`) - Description (String)
+- Maximum length: 128
+    - Length: 0 - 128
+  - **rules** (`array`) - Rules (List - Object)
+
+Elements:
+- interface_type (required)
+- interface_id (required)
+- parameter_type (required)
+- par...
+    - **interface_type** (`string`) **(required)** - Interface Type (String)
+- Allowed values: ETHERNET, RADIO, USB
+      - Allowed: `ETHERNET`, `RADIO`, `USB`
+    - **interface_id** (`string`) **(required)** - Interface ID (String)
+- Allowed values: GIGABITETHERNET0, GIGABITETHERNET1, LAN1, LAN2, LAN3, 6GHZ, 5GHZ, SECONDARY_5GHZ...
+      - Allowed: `GIGABITETHERNET0`, `GIGABITETHERNET1`, `LAN1`, `LAN2`, `LAN3`, `6GHZ`, `5GHZ`, `SECONDARY_5GHZ`, `2_4GHZ`, `USB0`
+    - **parameter_type** (`string`) **(required)** - Parameter Type (String)
+- Allowed values: SPEED, SPATIALSTREAM, STATE
+      - Allowed: `SPEED`, `SPATIALSTREAM`, `STATE`
+    - **parameter_value** (`string`) **(required)** - Parameter Value (String)
+- Allowed values: 5000MBPS, 2500MBPS, 1000MBPS, 100MBPS, EIGHT_BY_EIGHT, FOUR_BY_FOUR, THREE_BY...
+      - Allowed: `5000MBPS`, `2500MBPS`, `1000MBPS`, `100MBPS`, `EIGHT_BY_EIGHT`, `FOUR_BY_FOUR`, `THREE_BY_THREE`, `TWO_BY_TWO`, `ONE_BY_ONE`, `DISABLE`
+- **anchor_groups** (`array`) - Anchor Groups (List - Object)
+
+Elements:
+- name (required)
+- mobility_anchors (required)
+  - **name** (`string`) **(required)** - Name (String)
+- Maximum length: 32
+    - Length: 0 - 32
+  - **mobility_anchors** (`array`) **(required)** - Mobility Anchors (List - Object)
+
+Elements:
+- device_name (required)
+- ip_address (required)
+- anchor_priority (required...
+    - **device_name** (`string`) **(required)** - Device Name (String)
+    - **ip_address** (`string`) **(required)** - IP Address (String)
+- IPv4 or IPv6 address
+    - **anchor_priority** (`string`) **(required)** - Anchor Priority (String)
+- Allowed values: PRIMARY, SECONDARY, TERTIARY
+      - Allowed: `PRIMARY`, `SECONDARY`, `TERTIARY`
+    - **managed_anchor_wlc** (`boolean`) **(required)** - Managed Anchor Wlc (Boolean)
+    - **peer_device_type** (`string`) - Peer Device Type (String)
+- Allowed values: IOS-XE, AIREOS
+      - Allowed: `IOS-XE`, `AIREOS`
+    - **mac_address** (`string`) - MAC Address (String)
+    - **mobility_group_name** (`string`) - Mobility Group Name (String)
+- Maximum length: 31
+      - Length: 0 - 31
+    - **private_ip** (`string`) - Private IP (String)
+- IPv4 or IPv6 address
+- **security_settings** (`object`) - Security Settings (Object)
+
+Elements:
+- pre_auth_acls
+  - **pre_auth_acls** (`array`) - Pre Auth ACLs (List - Object)
+
+Elements:
+- name (required)
+- acl_name
+- ipv6_enabled
+- include_auto_generated_rules
+- wa...
+    - **name** (`string`) **(required)** - Name (String)
+- Maximum length: 32
+      - Length: 0 - 32
+    - **acl_name** (`string`) - ACL Name (String)
+- Maximum length: 32
+      - Length: 0 - 32
+    - **ipv6_enabled** (`boolean`) - IPv6 Enabled (Boolean)
+- Default value: false
+      - Default: `false`
+    - **include_auto_generated_rules** (`boolean`) - Include Auto Generated Rules (Boolean)
+- Default value: true
+      - Default: `true`
+    - **walled_garden_urls** (`array`) - Walled Garden URLs (List - String)
+    - **rules** (`array`) **(required)** - Rules (List - Object)
+
+Elements:
+- protocol (required)
+- source_address (required)
+- source_prefix
+- destination_address...
+      - **protocol** (`string`) **(required)** - Protocol (String)
+- Allowed values: ANY, AHP, ESP, GRE, ICMP, IGMP, IP, IPINIP, NOS, OSPF, PCP, PIM, TCP, UDP, ICMPV6, I...
+        - Allowed: `ANY`, `AHP`, `ESP`, `GRE`, `ICMP`, `IGMP`, `IP`, `IPINIP`, `NOS`, `OSPF`, `PCP`, `PIM`, `TCP`, `UDP`, `ICMPV6`, `... +2 more`
+      - **source_address** (`string`) **(required)** - Source Address (String)
+      - **source_prefix** (`integer`) - Source Prefix (Integer)
+- Default value: 32
+- Maximum value: 128
+        - Default: `32` | Range: .. - 128
+      - **destination_address** (`string`) **(required)** - Destination Address (String)
+      - **destination_prefix** (`integer`) - Destination Prefix (Integer)
+- Default value: 32
+- Maximum value: 128
+        - Default: `32` | Range: .. - 128
+      - **source_ports** (`string`) - Source Ports (String)
+- Default value: 0-65535
+        - Default: `0-65535`
+      - **destination_ports** (`string`) - Destination Ports (String)
+- Default value: 0-65535
+        - Default: `0-65535`

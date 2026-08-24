@@ -1,0 +1,110 @@
+# NXOS: ptp
+
+PTP (Object)
+
+Elements:
+- domain
+- priority1
+- priority2
+- device_type
+- source
+- source_ipv6
+- vrf
+- vrf_ipv6
+- offload
+- clock_operation_one_step
+- clock_identity
+- clock_periodic_update
+- clock_periodic_update_interval
+- clock_sync_auto
+- using_system_clock
+- management
+- forward_version1
+- scale_on_1g
+- convergence_time
+- correction_range
+- correction_range_logging
+- mean_path_delay
+- delay_tolerance_mean_path
+- delay_tolerance_mean_path_value
+- delay_tolerance_reverse_path
+- delay_tolerance_reverse_path_value
+- pdelay_req_interval
+- grandmaster_capable
+- grandmaster_capable_convergence_time
+- multi_domain
+- multi_domain_transition_attributes_priority1
+- multi_domain_transition_attributes_priority2
+- enhanced_client_scale
+- acl_redirect
+- ipv6_multicast_scope_tx
+- ipv6_multicast_scope_rx
+- notification_gm_change
+- notification_parent_change
+- notification_high_correction
+- notification_high_correction_interval
+- notification_high_correction_periodic_notification
+- notification_port_state_change
+- notification_port_state_change_category
+- notification_port_state_change_interval
+- notification_port_state_change_periodic_notification
+- domains
+
+## Attributes
+
+- **domain** (`object`) - Domain (Integer, String)
+- **priority1** (`object`) - Priority1 (Integer, String)
+- **priority2** (`object`) - Priority2 (Integer, String)
+- **device_type** (`object`) - Device Type (String, String)
+- **source** (`object`) - Source (String, String)
+- **source_ipv6** (`object`) - Source IPv6 (String, String)
+- **vrf** (`string`) - VRF (String)
+- **vrf_ipv6** (`string`) - VRF IPv6 (String)
+- **offload** (`boolean`) - Offload (Boolean)
+- **clock_operation_one_step** (`boolean`) - Clock Operation One Step (Boolean)
+- **clock_identity** (`string`) - Clock Identity (String)
+- **clock_periodic_update** (`boolean`) - Clock Periodic Update (Boolean)
+- **clock_periodic_update_interval** (`object`) - Clock Periodic Update Interval (Integer, String)
+- **clock_sync_auto** (`boolean`) - Clock Sync Auto (Boolean)
+- **using_system_clock** (`boolean`) - Using System Clock (Boolean)
+- **management** (`boolean`) - Management (Boolean)
+- **forward_version1** (`boolean`) - Forward Version1 (Boolean)
+- **scale_on_1g** (`boolean`) - Scale On 1G (Boolean)
+- **convergence_time** (`object`) - Convergence Time (Integer, String)
+- **correction_range** (`object`) - Correction Range (Integer, String)
+- **correction_range_logging** (`boolean`) - Correction Range Logging (Boolean)
+- **mean_path_delay** (`object`) - Mean Path Delay (Integer, String)
+- **delay_tolerance_mean_path** (`boolean`) - Delay Tolerance Mean Path (Boolean)
+- **delay_tolerance_mean_path_value** (`object`) - Delay Tolerance Mean Path Value (Integer, String)
+- **delay_tolerance_reverse_path** (`boolean`) - Delay Tolerance Reverse Path (Boolean)
+- **delay_tolerance_reverse_path_value** (`object`) - Delay Tolerance Reverse Path Value (Integer, String)
+- **pdelay_req_interval** (`object`) - Pdelay Req Interval (Integer, String)
+- **grandmaster_capable** (`boolean`) - Grandmaster Capable (Boolean)
+- **grandmaster_capable_convergence_time** (`object`) - Grandmaster Capable Convergence Time (Integer, String)
+- **multi_domain** (`boolean`) - Multi Domain (Boolean)
+- **multi_domain_transition_attributes_priority1** (`object`) - Multi Domain Transition Attributes Priority1 (Integer, String)
+- **multi_domain_transition_attributes_priority2** (`object`) - Multi Domain Transition Attributes Priority2 (Integer, String)
+- **enhanced_client_scale** (`boolean`) - Enhanced Client Scale (Boolean)
+- **acl_redirect** (`boolean`) - ACL Redirect (Boolean)
+- **ipv6_multicast_scope_tx** (`object`) - IPv6 Multicast Scope TX (Integer, String)
+- **ipv6_multicast_scope_rx** (`object`) - IPv6 Multicast Scope RX (Integer, String)
+- **notification_gm_change** (`boolean`) - Notification Gm Change (Boolean)
+- **notification_parent_change** (`boolean`) - Notification Parent Change (Boolean)
+- **notification_high_correction** (`boolean`) - Notification High Correction (Boolean)
+- **notification_high_correction_interval** (`object`) - Notification High Correction Interval (Integer, String)
+- **notification_high_correction_periodic_notification** (`boolean`) - Notification High Correction Periodic Notification (Boolean)
+- **notification_port_state_change** (`boolean`) - Notification Port State Change (Boolean)
+- **notification_port_state_change_category** (`object`) - Notification Port State Change Category (String, String)
+- **notification_port_state_change_interval** (`object`) - Notification Port State Change Interval (Integer, String)
+- **notification_port_state_change_periodic_notification** (`boolean`) - Notification Port State Change Periodic Notification (Boolean)
+- **domains** (`array`) - Domains (List - Object)
+
+Elements:
+- domain (required)
+- clock_accuracy_threshold
+- clock_class_threshold
+- priority
+  - **domain** (`object`) **(required)** - Domain (Integer, String)
+  - **clock_accuracy_threshold** (`object`) - Clock Accuracy Threshold (Integer, String)
+  - **clock_class_threshold** (`object`) - Clock Class Threshold (Integer, String)
+  - **priority** (`object`) - Priority (Integer, String)

@@ -1,0 +1,84 @@
+# FMC: nac_configuration
+
+Nac Configuration (Object)
+
+Elements:
+- bulk
+- hosts_bulk
+- networks_bulk
+- ranges_bulk
+- fqdns_bulk
+- ports_bulk
+- icmpv4s_bulk
+- icmpv6s_bulk
+- port_groups_bulk
+- urls_bulk
+- url_groups_bulk
+- vlan_tags_bulk
+- vlan_tag_groups_bulk
+- sgts_bulk
+- tunnel_zones_bulk
+- security_zones_bulk
+- application_filters_bulk
+- time_ranges_bulk
+- ipv4_address_pools_bulk
+- ipv6_address_pools_bulk
+- interface_groups_bulk
+- resource_profiles_bulk
+- as_paths_bulk
+- ipv4_prefix_lists_bulk
+- ipv6_prefix_lists_bulk
+- standard_community_lists_bulk
+- expanded_community_lists_bulk
+- extended_community_lists_bulk
+- policy_lists_bulk
+- geolocations_bulk
+- ikev1_ipsec_proposals_bulk
+- ikev1_policies_bulk
+- ikev2_ipsec_proposals_bulk
+- ikev2_policies_bulk
+- bfd_templates_bulk
+- certificate_maps_bulk
+- dns_server_groups_bulk
+
+## Attributes
+
+- **bulk** (`boolean`) - Bulk (Boolean)
+- Default value: false
+  - Default: `false`
+- **hosts_bulk** (`boolean`) - Hosts Bulk (Boolean)
+- **networks_bulk** (`boolean`) - Networks Bulk (Boolean)
+- **ranges_bulk** (`boolean`) - Ranges Bulk (Boolean)
+- **fqdns_bulk** (`boolean`) - Fqdns Bulk (Boolean)
+- **ports_bulk** (`boolean`) - Ports Bulk (Boolean)
+- **icmpv4s_bulk** (`boolean`) - Icmpv4S Bulk (Boolean)
+- **icmpv6s_bulk** (`boolean`) - Icmpv6S Bulk (Boolean)
+- **port_groups_bulk** (`boolean`) - Port Groups Bulk (Boolean)
+- **urls_bulk** (`boolean`) - URLs Bulk (Boolean)
+- **url_groups_bulk** (`boolean`) - Url Groups Bulk (Boolean)
+- **vlan_tags_bulk** (`boolean`) - Vlan Tags Bulk (Boolean)
+- **vlan_tag_groups_bulk** (`boolean`) - Vlan Tag Groups Bulk (Boolean)
+- **sgts_bulk** (`boolean`) - SGTs Bulk (Boolean)
+- **tunnel_zones_bulk** (`boolean`) - Tunnel Zones Bulk (Boolean)
+- **security_zones_bulk** (`boolean`) - Security Zones Bulk (Boolean)
+- **application_filters_bulk** (`boolean`) - Application Filters Bulk (Boolean)
+- **time_ranges_bulk** (`boolean`) - Time Ranges Bulk (Boolean)
+- **ipv4_address_pools_bulk** (`boolean`) - Ipv4 Address Pools Bulk (Boolean)
+- **ipv6_address_pools_bulk** (`boolean`) - IPv6 Address Pools Bulk (Boolean)
+- **interface_groups_bulk** (`boolean`) - Interface Groups Bulk (Boolean)
+- **resource_profiles_bulk** (`boolean`) - Resource Profiles Bulk (Boolean)
+- **as_paths_bulk** (`boolean`) - AS Paths Bulk (Boolean)
+- **ipv4_prefix_lists_bulk** (`boolean`) - Ipv4 Prefix Lists Bulk (Boolean)
+- **ipv6_prefix_lists_bulk** (`boolean`) - IPv6 Prefix Lists Bulk (Boolean)
+- **standard_community_lists_bulk** (`boolean`) - Standard Community Lists Bulk (Boolean)
+- **expanded_community_lists_bulk** (`boolean`) - Expanded Community Lists Bulk (Boolean)
+- **extended_community_lists_bulk** (`boolean`) - Extended Community Lists Bulk (Boolean)
+- **policy_lists_bulk** (`boolean`) - Policy Lists Bulk (Boolean)
+- **geolocations_bulk** (`boolean`) - Geolocations Bulk (Boolean)
+- **ikev1_ipsec_proposals_bulk** (`boolean`) - Ikev1 Ipsec Proposals Bulk (Boolean)
+- **ikev1_policies_bulk** (`boolean`) - Ikev1 Policies Bulk (Boolean)
+- **ikev2_ipsec_proposals_bulk** (`boolean`) - Ikev2 Ipsec Proposals Bulk (Boolean)
+- **ikev2_policies_bulk** (`boolean`) - Ikev2 Policies Bulk (Boolean)
+- **bfd_templates_bulk** (`boolean`) - BFD Templates Bulk (Boolean)
+- **certificate_maps_bulk** (`boolean`) - Certificate Maps Bulk (Boolean)
+- **dns_server_groups_bulk** (`boolean`) - DNS Server Groups Bulk (Boolean)

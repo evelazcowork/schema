@@ -1,0 +1,1908 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "fmc": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "domains": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "title": "Name",
+                "description": "Name (String)"
+              },
+              "devices": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "devices": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+ -]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        },
+                        "vrfs": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "pattern": "^[a-zA-Z0-9_.+ -]{1,64}$",
+                                "title": "Name",
+                                "description": "Name (String)"
+                              },
+                              "ipv4_static_routes": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "name": {
+                                      "type": "string",
+                                      "pattern": "^[a-zA-Z0-9_.+-]{1,64}$",
+                                      "title": "Name",
+                                      "description": "Name (String)"
+                                    }
+                                  },
+                                  "required": []
+                                },
+                                "title": "Ipv4 Static Routes",
+                                "description": "Ipv4 Static Routes (List - Object)\n\nElements:\n- name"
+                              },
+                              "physical_interfaces": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "name": {
+                                      "type": "string",
+                                      "title": "Name",
+                                      "description": "Name (String)"
+                                    }
+                                  },
+                                  "required": [
+                                    "name"
+                                  ]
+                                },
+                                "title": "Physical Interfaces",
+                                "description": "Physical Interfaces (List - Object)\n\nElements:\n- name (required)"
+                              },
+                              "etherchannel_interfaces": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "name": {
+                                      "type": "string",
+                                      "title": "Name",
+                                      "description": "Name (String)"
+                                    }
+                                  },
+                                  "required": [
+                                    "name"
+                                  ]
+                                },
+                                "title": "Etherchannel Interfaces",
+                                "description": "Etherchannel Interfaces (List - Object)\n\nElements:\n- name (required)"
+                              },
+                              "sub_interfaces": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "name": {
+                                      "type": "string",
+                                      "title": "Name",
+                                      "description": "Name (String)"
+                                    }
+                                  },
+                                  "required": [
+                                    "name"
+                                  ]
+                                },
+                                "title": "Sub Interfaces",
+                                "description": "Sub Interfaces (List - Object)\n\nElements:\n- name (required)"
+                              },
+                              "loopback_interfaces": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "name": {
+                                      "type": "string",
+                                      "title": "Name",
+                                      "description": "Name (String)"
+                                    }
+                                  },
+                                  "required": [
+                                    "name"
+                                  ]
+                                },
+                                "title": "Loopback Interfaces",
+                                "description": "Loopback Interfaces (List - Object)\n\nElements:\n- name (required)"
+                              },
+                              "virtual_tunnel_interfaces": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "name": {
+                                      "type": "string",
+                                      "title": "Name",
+                                      "description": "Name (String)"
+                                    }
+                                  },
+                                  "required": [
+                                    "name"
+                                  ]
+                                },
+                                "title": "Virtual Tunnel Interfaces",
+                                "description": "Virtual Tunnel Interfaces (List - Object)\n\nElements:\n- name (required)"
+                              }
+                            },
+                            "required": [
+                              "name"
+                            ]
+                          },
+                          "title": "VRFs",
+                          "description": "VRFs (List - Object)\n\nElements:\n- name (required)\n- ipv4_static_routes\n- physical_interfaces\n- etherchannel_interfaces\n- sub_interfaces\n- loopback_interfaces\n- virtual_tunnel_interfaces"
+                        },
+                        "bgp_general_settings": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "as_number": {
+                                "type": "string",
+                                "pattern": "^[a-zA-Z0-9_.+ -]{1,64}$",
+                                "title": "AS Number",
+                                "description": "AS Number (String)"
+                              }
+                            },
+                            "required": [
+                              "as_number"
+                            ]
+                          },
+                          "title": "BGP General Settings",
+                          "description": "BGP General Settings (List - Object)\n\nElements:\n- as_number (required)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Devices",
+                    "description": "Devices (List - Object)\n\nElements:\n- name (required)\n- vrfs\n- bgp_general_settings"
+                  },
+                  "clusters": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+ -]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Clusters",
+                    "description": "Clusters (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "ha_pairs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+ -]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Ha Pairs",
+                    "description": "Ha Pairs (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "chassis": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+ -]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        },
+                        "physical_interfaces": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "title": "Name",
+                                "description": "Name (String)"
+                              }
+                            },
+                            "required": [
+                              "name"
+                            ]
+                          },
+                          "title": "Physical Interfaces",
+                          "description": "Physical Interfaces (List - Object)\n\nElements:\n- name (required)"
+                        },
+                        "sub_interfaces": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "title": "Name",
+                                "description": "Name (String)"
+                              }
+                            },
+                            "required": [
+                              "name"
+                            ]
+                          },
+                          "title": "Sub Interfaces",
+                          "description": "Sub Interfaces (List - Object)\n\nElements:\n- name (required)"
+                        },
+                        "etherchannel_interfaces": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "title": "Name",
+                                "description": "Name (String)"
+                              }
+                            },
+                            "required": [
+                              "name"
+                            ]
+                          },
+                          "title": "Etherchannel Interfaces",
+                          "description": "Etherchannel Interfaces (List - Object)\n\nElements:\n- name (required)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Chassis",
+                    "description": "Chassis (List - Object)\n\nElements:\n- name (required)\n- physical_interfaces\n- sub_interfaces\n- etherchannel_interfaces"
+                  },
+                  "ftd_platform_settings": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+ -]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Ftd Platform Settings",
+                    "description": "Ftd Platform Settings (List - Object)\n\nElements:\n- name (required)"
+                  }
+                },
+                "required": [],
+                "title": "Devices",
+                "description": "Devices (Object)\n\nElements:\n- devices\n- clusters\n- ha_pairs\n- chassis\n- ftd_platform_settings"
+              },
+              "objects": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "applications": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Applications",
+                    "description": "Applications (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "application_filters": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Application Filters",
+                    "description": "Application Filters (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "application_filter_conditions": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "types": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "title": "Name",
+                              "description": "Name (String)"
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ]
+                        },
+                        "title": "Types",
+                        "description": "Types (List - Object)\n\nElements:\n- name (required)"
+                      },
+                      "tags": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "title": "Name",
+                              "description": "Name (String)"
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ]
+                        },
+                        "title": "Tags",
+                        "description": "Tags (List - Object)\n\nElements:\n- name (required)"
+                      },
+                      "risks": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "title": "Name",
+                              "description": "Name (String)"
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ]
+                        },
+                        "title": "Risks",
+                        "description": "Risks (List - Object)\n\nElements:\n- name (required)"
+                      },
+                      "categories": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "title": "Name",
+                              "description": "Name (String)"
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ]
+                        },
+                        "title": "Categories",
+                        "description": "Categories (List - Object)\n\nElements:\n- name (required)"
+                      },
+                      "business_relevances": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "title": "Name",
+                              "description": "Name (String)"
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ]
+                        },
+                        "title": "Business Relevances",
+                        "description": "Business Relevances (List - Object)\n\nElements:\n- name (required)"
+                      }
+                    },
+                    "required": [],
+                    "title": "Application Filter Conditions",
+                    "description": "Application Filter Conditions (Object)\n\nElements:\n- types\n- tags\n- risks\n- categories\n- business_relevances"
+                  },
+                  "hosts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+-]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Hosts",
+                    "description": "Hosts (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "networks": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+-]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Networks",
+                    "description": "Networks (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "ranges": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+-]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Ranges",
+                    "description": "Ranges (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "network_groups": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Network Groups",
+                    "description": "Network Groups (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "urls": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+-]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "URLs",
+                    "description": "URLs (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "url_groups": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+-]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Url Groups",
+                    "description": "Url Groups (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "ports": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+-]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Ports",
+                    "description": "Ports (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "icmpv4s": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+-]{1,128}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Icmpv4S",
+                    "description": "Icmpv4S (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "icmpv6s": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+-]{1,128}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Icmpv6S",
+                    "description": "Icmpv6S (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "port_groups": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+-]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Port Groups",
+                    "description": "Port Groups (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "fqdns": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+-]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Fqdns",
+                    "description": "Fqdns (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "fqdn_groups": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+-]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "FQDN Groups",
+                    "description": "FQDN Groups (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "dynamic_objects": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+-]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Dynamic Objects",
+                    "description": "Dynamic Objects (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "sgts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+-]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "SGTs",
+                    "description": "SGTs (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "security_zones": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+-]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Security Zones",
+                    "description": "Security Zones (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "standard_access_lists": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+-]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Standard Access Lists",
+                    "description": "Standard Access Lists (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "extended_access_lists": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+-]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Extended Access Lists",
+                    "description": "Extended Access Lists (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "variable_sets": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+-]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Variable Sets",
+                    "description": "Variable Sets (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "bfd_templates": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+-]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "BFD Templates",
+                    "description": "BFD Templates (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "file_types": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "File Types",
+                    "description": "File Types (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "file_categories": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "File Categories",
+                    "description": "File Categories (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "ipv4_address_pools": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Ipv4 Address Pools",
+                    "description": "Ipv4 Address Pools (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "ipv6_address_pools": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "IPv6 Address Pools",
+                    "description": "IPv6 Address Pools (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "ise_sgts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "ISE SGTs",
+                    "description": "ISE SGTs (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "endpoint_device_types": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Endpoint Device Types",
+                    "description": "Endpoint Device Types (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "tunnel_zones": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Tunnel Zones",
+                    "description": "Tunnel Zones (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "interface_groups": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+-]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Interface Groups",
+                    "description": "Interface Groups (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "resource_profiles": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Resource Profiles",
+                    "description": "Resource Profiles (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "as_paths": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 500,
+                          "title": "Name",
+                          "description": "Name (Integer)\n- Minimum value: 1\n- Maximum value: 500"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "AS Paths",
+                    "description": "AS Paths (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "ipv4_prefix_lists": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Ipv4 Prefix Lists",
+                    "description": "Ipv4 Prefix Lists (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "ipv6_prefix_lists": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "IPv6 Prefix Lists",
+                    "description": "IPv6 Prefix Lists (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "standard_community_lists": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Standard Community Lists",
+                    "description": "Standard Community Lists (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "expanded_community_lists": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Expanded Community Lists",
+                    "description": "Expanded Community Lists (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "extended_community_lists": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Extended Community Lists",
+                    "description": "Extended Community Lists (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "policy_lists": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Policy Lists",
+                    "description": "Policy Lists (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "route_maps": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Route Maps",
+                    "description": "Route Maps (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "countries": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Countries",
+                    "description": "Countries (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "continents": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Continents",
+                    "description": "Continents (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "geolocations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Geolocations",
+                    "description": "Geolocations (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "service_accesses": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Service Accesses",
+                    "description": "Service Accesses (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "ikev1_ipsec_proposals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Ikev1 Ipsec Proposals",
+                    "description": "Ikev1 Ipsec Proposals (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "ikev1_policies": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Ikev1 Policies",
+                    "description": "Ikev1 Policies (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "ikev2_ipsec_proposals": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Ikev2 Ipsec Proposals",
+                    "description": "Ikev2 Ipsec Proposals (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "ikev2_policies": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Ikev2 Policies",
+                    "description": "Ikev2 Policies (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "trusted_certificate_authorities": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Trusted Certificate Authorities",
+                    "description": "Trusted Certificate Authorities (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "internal_certificate_authorities": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Internal Certificate Authorities",
+                    "description": "Internal Certificate Authorities (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "internal_certificates": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Internal Certificates",
+                    "description": "Internal Certificates (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "external_certificates": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "External Certificates",
+                    "description": "External Certificates (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "certificate_maps": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Certificate Maps",
+                    "description": "Certificate Maps (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "dns_server_groups": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "DNS Server Groups",
+                    "description": "DNS Server Groups (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "radius_server_groups": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Radius Server Groups",
+                    "description": "Radius Server Groups (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "single_sign_on_servers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Single Sign On Servers",
+                    "description": "Single Sign On Servers (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "secure_client_images": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Secure Client Images",
+                    "description": "Secure Client Images (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "secure_client_profiles": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Secure Client Profiles",
+                    "description": "Secure Client Profiles (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "secure_client_posture_packages": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Secure Client Posture Packages",
+                    "description": "Secure Client Posture Packages (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "secure_client_external_browser_packages": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Secure Client External Browser Packages",
+                    "description": "Secure Client External Browser Packages (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "secure_client_customizations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Secure Client Customizations",
+                    "description": "Secure Client Customizations (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "secure_client_custom_attributes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Secure Client Custom Attributes",
+                    "description": "Secure Client Custom Attributes (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "group_policies": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Group Policies",
+                    "description": "Group Policies (List - Object)\n\nElements:\n- name (required)"
+                  }
+                },
+                "required": [],
+                "title": "Objects",
+                "description": "Objects (Object)\n\nElements:\n- applications\n- application_filters\n- application_filter_conditions\n- hosts\n- networks\n- ranges\n- network_groups\n- urls\n- url_groups\n- ports\n- icmpv4s\n- icmpv6s\n- port_groups\n- fqdns\n- fqdn_groups\n- dynamic_objects\n- sgts\n- security_zones\n- standard_access_lists\n- extended_access_lists\n- variable_sets\n- bfd_templates\n- file_types\n- file_categories\n- ipv4_address_pools\n- ipv6_address_pools\n- ise_sgts\n- endpoint_device_types\n- tunnel_zones\n- interface_groups\n- resource_profiles\n- as_paths\n- ipv4_prefix_lists\n- ipv6_prefix_lists\n- standard_community_lists\n- expanded_community_lists\n- extended_community_lists\n- policy_lists\n- route_maps\n- countries\n- continents\n- geolocations\n- service_accesses\n- ikev1_ipsec_proposals\n- ikev1_policies\n- ikev2_ipsec_proposals\n- ikev2_policies\n- trusted_certificate_authorities\n- internal_certificate_authorities\n- internal_certificates\n- external_certificates\n- certificate_maps\n- dns_server_groups\n- radius_server_groups\n- single_sign_on_servers\n- secure_client_images\n- secure_client_profiles\n- secure_client_posture_packages\n- secure_client_external_browser_packages\n- secure_client_customizations\n- secure_client_custom_attributes\n- group_policies"
+              },
+              "policies": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "alerts": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "syslogs": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "pattern": "^[a-zA-Z0-9_.+ -]{1,64}$",
+                              "title": "Name",
+                              "description": "Name (String)"
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ]
+                        },
+                        "title": "Syslogs",
+                        "description": "Syslogs (List - Object)\n\nElements:\n- name (required)"
+                      },
+                      "snmps": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "pattern": "^[a-zA-Z0-9_.+ -]{1,64}$",
+                              "title": "Name",
+                              "description": "Name (String)"
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ]
+                        },
+                        "title": "Snmps",
+                        "description": "Snmps (List - Object)\n\nElements:\n- name (required)"
+                      }
+                    },
+                    "required": [],
+                    "title": "Alerts",
+                    "description": "Alerts (Object)\n\nElements:\n- syslogs\n- snmps"
+                  },
+                  "access_control_policies": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_ -]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Access Control Policies",
+                    "description": "Access Control Policies (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "ftd_nat_policies": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_ -]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Ftd Nat Policies",
+                    "description": "Ftd Nat Policies (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "intrusion_policies": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 50,
+                          "title": "Name",
+                          "description": "Name (String)\n- Minimum length: 1\n- Maximum length: 50"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Intrusion Policies",
+                    "description": "Intrusion Policies (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "file_policies": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+ -]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "File Policies",
+                    "description": "File Policies (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "prefilter_policies": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 50,
+                          "title": "Name",
+                          "description": "Name (String)\n- Minimum length: 1\n- Maximum length: 50"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Prefilter Policies",
+                    "description": "Prefilter Policies (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "network_analysis_policies": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 50,
+                          "title": "Name",
+                          "description": "Name (String)\n- Minimum length: 1\n- Maximum length: 50"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Network Analysis Policies",
+                    "description": "Network Analysis Policies (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "health_policies": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9_.+ -]{1,64}$",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Health Policies",
+                    "description": "Health Policies (List - Object)\n\nElements:\n- name (required)"
+                  }
+                },
+                "required": [],
+                "title": "Policies",
+                "description": "Policies (Object)\n\nElements:\n- alerts\n- access_control_policies\n- ftd_nat_policies\n- intrusion_policies\n- file_policies\n- prefilter_policies\n- network_analysis_policies\n- health_policies"
+              },
+              "integrations": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "ad_ldap_realms": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Ad Ldap Realms",
+                    "description": "Ad Ldap Realms (List - Object)\n\nElements:\n- name (required)"
+                  },
+                  "local_realms": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "title": "Name",
+                          "description": "Name (String)"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ]
+                    },
+                    "title": "Local Realms",
+                    "description": "Local Realms (List - Object)\n\nElements:\n- name (required)"
+                  }
+                },
+                "required": [],
+                "title": "Integrations",
+                "description": "Integrations (Object)\n\nElements:\n- ad_ldap_realms\n- local_realms"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "title": "Domains",
+          "description": "Domains (List - Object)\n\nElements:\n- name (required)\n- devices\n- objects\n- policies\n- integrations"
+        },
+        "smart_license": {
+          "type": "string",
+          "maxLength": 255,
+          "title": "Smart License",
+          "description": "Smart License (String)\n- Maximum length: 255"
+        },
+        "name": {
+          "type": "string",
+          "title": "Name",
+          "description": "Name (String)"
+        }
+      },
+      "required": [],
+      "title": "Fmc",
+      "description": "Fmc (Object)\n\nElements:\n- domains\n- smart_license\n- name"
+    }
+  },
+  "required": [],
+  "title": "Existing",
+  "description": "Existing (Object)\n\nElements:\n- fmc"
+}

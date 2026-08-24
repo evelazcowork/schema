@@ -1,0 +1,80 @@
+# IOSXE Data Model
+
+_Generated: 2026-08-18 10:55_
+
+Iosxe (Object)
+
+Elements:
+- global
+- devices
+- device_groups
+- interface_groups
+- templates
+
+## Device Configuration Features
+
+- [aaa](device/aaa.md)
+- [access_lists](device/access_lists.md)
+- [arp](device/arp.md)
+- [banner](device/banner.md)
+- [bfd](device/bfd.md)
+- [bridge_domains](device/bridge_domains.md)
+- [cdp](device/cdp.md)
+- [clock](device/clock.md)
+- [community_lists](device/community_lists.md)
+- [crypto](device/crypto.md)
+- [cts](device/cts.md)
+- [device_sensor](device/device_sensor.md)
+- [device_tracking](device/device_tracking.md)
+- [dhcp](device/dhcp.md)
+- [dhcp_pools](device/dhcp_pools.md)
+- [dot1x](device/dot1x.md)
+- [eem](device/eem.md)
+- [errdisable](device/errdisable.md)
+- [evpn](device/evpn.md)
+- [evpn_profile](device/evpn_profile.md)
+- [flow](device/flow.md)
+- [interfaces](device/interfaces.md)
+- [ipv6_dhcp_pools](device/ipv6_dhcp_pools.md)
+- [ipv6_local_pools](device/ipv6_local_pools.md)
+- [ipv6_pim](device/ipv6_pim.md)
+- [ipv6_prefix_lists](device/ipv6_prefix_lists.md)
+- [key_chains](device/key_chains.md)
+- [l2_vfi](device/l2_vfi.md)
+- [license](device/license.md)
+- [line](device/line.md)
+- [lldp](device/lldp.md)
+- [logging](device/logging.md)
+- [mdt_subscriptions](device/mdt_subscriptions.md)
+- [mpls](device/mpls.md)
+- [msdp](device/msdp.md)
+- [multicast](device/multicast.md)
+- [nat](device/nat.md)
+- [ntp](device/ntp.md)
+- [object_groups_fqdn](device/object_groups_fqdn.md)
+- [object_groups_network](device/object_groups_network.md)
+- [object_groups_service](device/object_groups_service.md)
+- [pim](device/pim.md)
+- [policy](device/policy.md)
+- [prefix_lists](device/prefix_lists.md)
+- [qos](device/qos.md)
+- [route_maps](device/route_maps.md)
+- [routing](device/routing.md)
+- [service](device/service.md)
+- [service_templates](device/service_templates.md)
+- [snmp_server](device/snmp_server.md)
+- [spanning_tree](device/spanning_tree.md)
+- [stackwise_virtual](device/stackwise_virtual.md)
+- [system](device/system.md)
+- [templates](device/templates.md)
+- [udld](device/udld.md)
+- [vlan](device/vlan.md)
+- [vrfs](device/vrfs.md)
+- [vtp](device/vtp.md)
+- [zone_pair_security](device/zone_pair_security.md)
+- [zone_security](device/zone_security.md)
+
+- [devices](entity/devices.md)
+- [device_groups](entity/device_groups.md)
+- [interface_groups](entity/interface_groups.md)
+- [templates](entity/templates.md)

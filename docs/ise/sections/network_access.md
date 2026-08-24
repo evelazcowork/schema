@@ -1,0 +1,1199 @@
+# ISE: network_access
+
+Network Access (Object)
+
+Elements:
+- policy_elements
+- policy_sets
+- authorization_global_exception_rules
+
+## Attributes
+
+- **policy_elements** (`object`) - Policy Elements (Object)
+
+Elements:
+- authorization_profiles
+- conditions
+- allowed_protocols
+- downloadable_acls
+- dict...
+  - **authorization_profiles** (`array`) - Authorization Profiles (List - Object)
+
+Elements:
+- name (required)
+- description
+- vlan_name_id
+- vlan_tag_id
+- web_red...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[\w\d_\-\. \(\)]+$`
+    - **description** (`string`) - Description (String)
+    - **vlan_name_id** (`string`) - Vlan Name ID (String)
+    - **vlan_tag_id** (`integer`) - Vlan Tag ID (Integer)
+- Maximum value: 31
+      - Range: .. - 31
+    - **web_redirection** (`object`) - Web Redirection (Object)
+
+Elements:
+- type
+- acl
+- portal_name
+- static_ip_host_name_fqdn
+- display_certificates_renewal...
+      - **type** (`string`) - Type (String)
+- Allowed values: CentralizedWebAuth, HotSpot, NativeSupplicanProvisioning, ClientProvisioning
+        - Allowed: `CentralizedWebAuth`, `HotSpot`, `NativeSupplicanProvisioning`, `ClientProvisioning`
+      - **acl** (`string`) - ACL (String)
+      - **portal_name** (`string`) - Portal Name (String)
+      - **static_ip_host_name_fqdn** (`string`) - Static IP Host Name FQDN (String)
+      - **display_certificates_renewal_messages** (`boolean`) - Display Certificates Renewal Messages (Boolean)
+    - **agentless_posture** (`boolean`) - Agentless Posture (Boolean)
+- Default value: false
+      - Default: `false`
+    - **access_type** (`string`) - Access Type (String)
+- Default value: ACCESS_ACCEPT
+- Allowed values: ACCESS_ACCEPT, ACCESS_REJECT
+      - Allowed: `ACCESS_ACCEPT`, `ACCESS_REJECT` | Default: `ACCESS_ACCEPT`
+    - **profile_name** (`string`) - Profile Name (String)
+    - **airespace_acl** (`string`) - Airespace ACL (String)
+    - **airespace_ipv6_acl** (`string`) - Airespace IPv6 ACL (String)
+    - **acl** (`string`) - ACL (String)
+    - **dacl_name** (`string`) - dACL Name (String)
+    - **ipv6_dacl_name** (`string`) - IPv6 dACL Name (String)
+    - **auto_smart_port** (`string`) - Auto Smart Port (String)
+    - **interface_template** (`string`) - Interface Template (String)
+    - **ipv6_acl_filter** (`string`) - IPv6 ACL Filter (String)
+    - **avc_profile** (`string`) - AVC Profile (String)
+    - **asa_vpn** (`string`) - ASA VPN (String)
+    - **unique_identifier** (`string`) - Unique Identifier (String)
+    - **track_movement** (`boolean`) - Track Movement (Boolean)
+- Default value: false
+      - Default: `false`
+    - **service_template** (`boolean`) - Service Template (Boolean)
+- Default value: false
+      - Default: `false`
+    - **easywired_session_candidate** (`boolean`) - Easywired Session Candidate (Boolean)
+- Default value: false
+      - Default: `false`
+    - **voice_domain_permission** (`boolean`) - Voice Domain Permission (Boolean)
+- Default value: false
+      - Default: `false`
+    - **neat** (`boolean`) - NEAT (Boolean)
+- Default value: false
+      - Default: `false`
+    - **web_auth** (`boolean`) - Web Auth (Boolean)
+- Default value: false
+      - Default: `false`
+    - **mac_sec_policy** (`string`) - MAC Sec Policy (String)
+- Allowed values: MUST_SECURE, MUST_NOT_SECURE, SHOULD_SECURE
+      - Allowed: `MUST_SECURE`, `MUST_NOT_SECURE`, `SHOULD_SECURE`
+    - **reauthentication_connectivity** (`string`) - Reauthentication Connectivity (String)
+- Allowed values: DEFAULT, RADIUS_REQUEST
+      - Allowed: `DEFAULT`, `RADIUS_REQUEST`
+    - **reauthentication_timer** (`integer`) - Reauthentication Timer (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+      - Range: 1 - 65535
+    - **advanced_attributes** (`array`) - Advanced Attributes (List - Object)
+
+Elements:
+- name (required)
+- value
+- dictionary_value
+      - **name** (`string`) **(required)** - Name (String)
+      - **value** (`string`) - Value (String)
+      - **dictionary_value** (`string`) - Dictionary Value (String)
+  - **conditions** (`array`) - Conditions (List - Object)
+
+Elements:
+- name
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator...
+    - **name** (`string`) - Name (String)
+      - Pattern: `^[\w\d_\-\. ]+$`
+    - **type** (`string`) **(required)** - Type (String)
+- Allowed values: LibraryConditionAttributes, LibraryConditionAndBlock, LibraryConditionOrBlock
+      - Allowed: `LibraryConditionAttributes`, `LibraryConditionAndBlock`, `LibraryConditionOrBlock`
+    - **is_negate** (`boolean`) - Is Negate (Boolean)
+- Default value: false
+      - Default: `false`
+    - **dictionary_name** (`string`) - Dictionary Name (String)
+    - **attribute_name** (`string`) - Attribute Name (String)
+    - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+      - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+    - **attribute_value** (`string`) - Attribute Value (String)
+    - **dictionary_value** (`string`) - Dictionary Value (String)
+    - **description** (`string`) - Description (String)
+    - **children** (`array`) - Children (List - Object)
+
+Elements:
+- name
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+-...
+      - **name** (`string`) - Name (String)
+        - Pattern: `^[\w\d_\-\. ]+$`
+      - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+        - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+      - **is_negate** (`boolean`) - Is Negate (Boolean)
+      - **dictionary_name** (`string`) - Dictionary Name (String)
+      - **attribute_name** (`string`) - Attribute Name (String)
+      - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+        - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+      - **attribute_value** (`string`) - Attribute Value (String)
+      - **dictionary_value** (`string`) - Dictionary Value (String)
+      - **description** (`string`) - Description (String)
+      - **children** (`array`) - Children (List - Object)
+
+Elements:
+- name
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+-...
+        - **name** (`string`) - Name (String)
+          - Pattern: `^[\w\d_\-\. ]+$`
+        - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+          - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+        - **is_negate** (`boolean`) - Is Negate (Boolean)
+        - **dictionary_name** (`string`) - Dictionary Name (String)
+        - **attribute_name** (`string`) - Attribute Name (String)
+        - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+          - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+        - **attribute_value** (`string`) - Attribute Value (String)
+        - **dictionary_value** (`string`) - Dictionary Value (String)
+        - **description** (`string`) - Description (String)
+        - **children** (`array`) - Children (List - Object)
+
+Elements:
+- name
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+-...
+          - **name** (`string`) - Name (String)
+            - Pattern: `^[\w\d_\-\. ]+$`
+          - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+            - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+          - **is_negate** (`boolean`) - Is Negate (Boolean)
+          - **dictionary_name** (`string`) - Dictionary Name (String)
+          - **attribute_name** (`string`) - Attribute Name (String)
+          - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+            - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+          - **attribute_value** (`string`) - Attribute Value (String)
+          - **dictionary_value** (`string`) - Dictionary Value (String)
+          - **description** (`string`) - Description (String)
+          - **children** (`array`) - Children (List - Object)
+
+Elements:
+- name
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+-...
+            - **name** (`string`) - Name (String)
+              - Pattern: `^[\w\d_\-\. ]+$`
+            - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+              - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+            - **is_negate** (`boolean`) - Is Negate (Boolean)
+            - **dictionary_name** (`string`) - Dictionary Name (String)
+            - **attribute_name** (`string`) - Attribute Name (String)
+            - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+              - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+            - **attribute_value** (`string`) - Attribute Value (String)
+            - **dictionary_value** (`string`) - Dictionary Value (String)
+            - **description** (`string`) - Description (String)
+            - **children** (`array`) - Children (List - Object)
+
+Elements:
+- name
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+-...
+  - **allowed_protocols** (`array`) - Allowed Protocols (List - Object)
+
+Elements:
+- name (required)
+- description
+- process_host_lookup
+- allow_pap_ascii
+- a...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[\w\d\_\-\. ]+$`
+    - **description** (`string`) - Description (String)
+    - **process_host_lookup** (`boolean`) - Process Host Lookup (Boolean)
+- Default value: true
+      - Default: `true`
+    - **allow_pap_ascii** (`boolean`) - Allow PAP ASCII (Boolean)
+- Default value: true
+      - Default: `true`
+    - **allow_chap** (`boolean`) - Allow CHAP (Boolean)
+- Default value: false
+      - Default: `false`
+    - **allow_ms_chap_v1** (`boolean`) - Allow MS CHAP V1 (Boolean)
+- Default value: false
+      - Default: `false`
+    - **allow_ms_chap_v2** (`boolean`) - Allow MS CHAP V2 (Boolean)
+- Default value: false
+      - Default: `false`
+    - **allow_eap_md5** (`boolean`) - Allow EAP MD5 (Boolean)
+- Default value: true
+      - Default: `true`
+    - **allow_leap** (`boolean`) - Allow LEAP (Boolean)
+- Default value: false
+      - Default: `false`
+    - **allow_eap_tls** (`boolean`) - Allow EAP TLS (Boolean)
+- Default value: true
+      - Default: `true`
+    - **allow_eap_ttls** (`boolean`) - Allow EAP TTLS (Boolean)
+- Default value: true
+      - Default: `true`
+    - **allow_eap_fast** (`boolean`) - Allow EAP Fast (Boolean)
+- Default value: true
+      - Default: `true`
+    - **allow_peap** (`boolean`) - Allow PEAP (Boolean)
+- Default value: true
+      - Default: `true`
+    - **allow_teap** (`boolean`) - Allow TEAP (Boolean)
+- Default value: true
+      - Default: `true`
+    - **allow_preferred_eap_protocol** (`boolean`) - Allow Preferred EAP Protocol (Boolean)
+- Default value: false
+      - Default: `false`
+    - **preferred_eap_protocol** (`string`) - Preferred EAP Protocol (String)
+- Allowed values: EAP_FAST, PEAP, LEAP, EAP_MD5, EAP_TLS, EAP_TTLS, TEAP
+      - Allowed: `EAP_FAST`, `PEAP`, `LEAP`, `EAP_MD5`, `EAP_TLS`, `EAP_TTLS`, `TEAP`
+    - **eap_tls_l_bit** (`boolean`) - EAP TLS L Bit (Boolean)
+- Default value: false
+      - Default: `false`
+    - **allow_weak_ciphers_for_eap** (`boolean`) - Allow Weak Ciphers For EAP (Boolean)
+- Default value: false
+      - Default: `false`
+    - **require_message_auth** (`boolean`) - Require Message Auth (Boolean)
+- Default value: false
+      - Default: `false`
+    - **five_g** (`boolean`) - Five G (Boolean)
+- Default value: false
+      - Default: `false`
+    - **teap** (`object`) - TEAP (Object)
+
+Elements:
+- eap_ms_chap_v2
+- eap_ms_chap_v2_pwd_change
+- eap_ms_chap_v2_pwd_change_retries
+- eap_tls
+- ea...
+      - **eap_ms_chap_v2** (`boolean`) - EAP MS CHAP V2 (Boolean)
+- Default value: true
+        - Default: `true`
+      - **eap_ms_chap_v2_pwd_change** (`boolean`) - EAP MS CHAP V2 Pwd Change (Boolean)
+- Default value: true
+        - Default: `true`
+      - **eap_ms_chap_v2_pwd_change_retries** (`integer`) - EAP MS CHAP V2 Pwd Change Retries (Integer)
+- Default value: 3
+- Maximum value: 3
+        - Default: `3` | Range: .. - 3
+      - **eap_tls** (`boolean`) - EAP TLS (Boolean)
+- Default value: true
+        - Default: `true`
+      - **eap_tls_auth_of_expired_certs** (`boolean`) - EAP TLS Auth Of Expired Certs (Boolean)
+- Default value: false
+        - Default: `false`
+      - **accept_client_cert_during_tunnel_est** (`boolean`) - Accept Client Cert During Tunnel Est (Boolean)
+- Default value: true
+        - Default: `true`
+      - **enable_eap_chaining** (`boolean`) - Enable EAP Chaining (Boolean)
+- Default value: false
+        - Default: `false`
+      - **allow_downgrade_msk** (`boolean`) - Allow Downgrade Msk (Boolean)
+- Default value: true
+        - Default: `true`
+      - **request_basic_pwd_auth** (`boolean`) - Request Basic Pwd Auth (Boolean)
+- Default value: false
+        - Default: `false`
+    - **eap_ttls** (`object`) - EAP TTLS (Object)
+
+Elements:
+- pap_ascii
+- chap
+- ms_chap_v1
+- ms_chap_v2
+- eap_md5
+- eap_ms_chap_v2
+- eap_ms_chap_v2_pw...
+      - **pap_ascii** (`boolean`) - PAP ASCII (Boolean)
+- Default value: true
+        - Default: `true`
+      - **chap** (`boolean`) - CHAP (Boolean)
+- Default value: true
+        - Default: `true`
+      - **ms_chap_v1** (`boolean`) - MS CHAP V1 (Boolean)
+- Default value: true
+        - Default: `true`
+      - **ms_chap_v2** (`boolean`) - MS CHAP V2 (Boolean)
+- Default value: true
+        - Default: `true`
+      - **eap_md5** (`boolean`) - EAP MD5 (Boolean)
+- Default value: true
+        - Default: `true`
+      - **eap_ms_chap_v2** (`boolean`) - EAP MS CHAP V2 (Boolean)
+- Default value: true
+        - Default: `true`
+      - **eap_ms_chap_v2_pwd_change** (`boolean`) - EAP MS CHAP V2 Pwd Change (Boolean)
+- Default value: true
+        - Default: `true`
+      - **eap_ms_chap_v2_pwd_change_retries** (`integer`) - EAP MS CHAP V2 Pwd Change Retries (Integer)
+- Default value: 1
+- Maximum value: 3
+        - Default: `1` | Range: .. - 3
+    - **eap_tls** (`object`) - EAP TLS (Object)
+
+Elements:
+- auth_of_expired_certs
+- enable_stateless_session_resume
+- session_ticket_ttl
+- session_tic...
+      - **auth_of_expired_certs** (`boolean`) - Auth Of Expired Certs (Boolean)
+- Default value: false
+        - Default: `false`
+      - **enable_stateless_session_resume** (`boolean`) - Enable Stateless Session Resume (Boolean)
+- Default value: false
+        - Default: `false`
+      - **session_ticket_ttl** (`integer`) - Session Ticket TTL (Integer)
+- Minimum value: 1
+        - Range: 1 - ..
+      - **session_ticket_ttl_unit** (`string`) - Session Ticket TTL Unit (String)
+- Allowed values: SECONDS, MINUTES, HOURS, DAYS, WEEKS
+        - Allowed: `SECONDS`, `MINUTES`, `HOURS`, `DAYS`, `WEEKS`
+      - **session_ticket_percentage** (`integer`) - Session Ticket Percentage (Integer)
+- Minimum value: 1
+- Maximum value: 100
+        - Range: 1 - 100
+    - **eap_fast** (`object`) - EAP Fast (Object)
+
+Elements:
+- eap_ms_chap_v2
+- eap_ms_chap_v2_pwd_change
+- eap_ms_chap_v2_pwd_change_retries
+- eap_gtc
+...
+      - **eap_ms_chap_v2** (`boolean`) - EAP MS CHAP V2 (Boolean)
+- Default value: true
+        - Default: `true`
+      - **eap_ms_chap_v2_pwd_change** (`boolean`) - EAP MS CHAP V2 Pwd Change (Boolean)
+- Default value: true
+        - Default: `true`
+      - **eap_ms_chap_v2_pwd_change_retries** (`integer`) - EAP MS CHAP V2 Pwd Change Retries (Integer)
+- Default value: 1
+- Maximum value: 3
+        - Default: `1` | Range: .. - 3
+      - **eap_gtc** (`boolean`) - EAP GTC (Boolean)
+- Default value: true
+        - Default: `true`
+      - **eap_gtc_pwd_change** (`boolean`) - EAP GTC Pwd Change (Boolean)
+- Default value: true
+        - Default: `true`
+      - **eap_gtc_pwd_change_retries** (`integer`) - EAP GTC Pwd Change Retries (Integer)
+- Default value: 1
+- Maximum value: 3
+        - Default: `1` | Range: .. - 3
+      - **eap_tls** (`boolean`) - EAP TLS (Boolean)
+- Default value: true
+        - Default: `true`
+      - **eap_tls_auth_of_expired_certs** (`boolean`) - EAP TLS Auth Of Expired Certs (Boolean)
+- Default value: false
+        - Default: `false`
+      - **use_pacs** (`boolean`) - Use PACs (Boolean)
+- Default value: true
+        - Default: `true`
+      - **use_pacs_tunnel_pac_ttl** (`integer`) - Use PACs Tunnel PAC TTL (Integer)
+- Default value: 90
+- Minimum value: 1
+- Maximum value: 10000
+        - Default: `90` | Range: 1 - 10000
+      - **use_pacs_tunnel_pac_ttl_units** (`string`) - Use PACs Tunnel PAC TTL Units (String)
+- Default value: DAYS
+- Allowed values: SECONDS, MINUTES, HOURS, DAYS, WEEKS
+        - Allowed: `SECONDS`, `MINUTES`, `HOURS`, `DAYS`, `WEEKS` | Default: `DAYS`
+      - **use_pacs_use_proactive_pac_update_precentage** (`integer`) - Use PACs Use Proactive PAC Update Precentage (Integer)
+- Default value: 10
+- Minimum value: 1
+- Maximum value: 100
+        - Default: `10` | Range: 1 - 100
+      - **use_pacs_allow_anonym_provisioning** (`boolean`) - Use PACs Allow Anonym Provisioning (Boolean)
+- Default value: false
+        - Default: `false`
+      - **use_pacs_allow_authen_provisioning** (`boolean`) - Use PACs Allow Authen Provisioning (Boolean)
+- Default value: false
+        - Default: `false`
+      - **use_pacs_accept_client_cert** (`boolean`) - Use PACs Accept Client Cert (Boolean)
+- Default value: false
+        - Default: `false`
+      - **use_pacs_server_returns** (`boolean`) - Use PACs Server Returns (Boolean)
+- Default value: false
+        - Default: `false`
+      - **use_pacs_allow_machine_authentication** (`boolean`) - Use PACs Allow Machine Authentication (Boolean)
+- Default value: false
+        - Default: `false`
+      - **use_pacs_machine_pac_ttl** (`integer`) - Use PACs Machine PAC TTL (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 10000
+        - Default: `1` | Range: 1 - 10000
+      - **use_pacs_machine_pac_ttl_units** (`string`) - Use PACs Machine PAC TTL Units (String)
+- Default value: WEEKS
+- Allowed values: SECONDS, MINUTES, HOURS, DAYS, WEEKS
+        - Allowed: `SECONDS`, `MINUTES`, `HOURS`, `DAYS`, `WEEKS` | Default: `WEEKS`
+      - **use_pacs_stateless_session_resume** (`boolean`) - Use PACs Stateless Session Resume (Boolean)
+- Default value: false
+        - Default: `false`
+      - **enable_eap_chaining** (`boolean`) - Enable EAP Chaining (Boolean)
+- Default value: false
+        - Default: `false`
+    - **peap** (`object`) - PEAP (Object)
+
+Elements:
+- eap_ms_chap_v2
+- eap_ms_chap_v2_pwd_change
+- eap_ms_chap_v2_pwd_change_retries
+- eap_gtc
+- ea...
+      - **eap_ms_chap_v2** (`boolean`) - EAP MS CHAP V2 (Boolean)
+- Default value: true
+        - Default: `true`
+      - **eap_ms_chap_v2_pwd_change** (`boolean`) - EAP MS CHAP V2 Pwd Change (Boolean)
+- Default value: true
+        - Default: `true`
+      - **eap_ms_chap_v2_pwd_change_retries** (`integer`) - EAP MS CHAP V2 Pwd Change Retries (Integer)
+- Default value: 1
+- Maximum value: 3
+        - Default: `1` | Range: .. - 3
+      - **eap_gtc** (`boolean`) - EAP GTC (Boolean)
+- Default value: false
+        - Default: `false`
+      - **eap_gtc_pwd_change** (`boolean`) - EAP GTC Pwd Change (Boolean)
+- Default value: false
+        - Default: `false`
+      - **eap_gtc_pwd_change_retries** (`integer`) - EAP GTC Pwd Change Retries (Integer)
+- Default value: 1
+- Maximum value: 3
+        - Default: `1` | Range: .. - 3
+      - **eap_tls** (`boolean`) - EAP TLS (Boolean)
+- Default value: true
+        - Default: `true`
+      - **eap_tls_auth_of_expired_certs** (`boolean`) - EAP TLS Auth Of Expired Certs (Boolean)
+- Default value: false
+        - Default: `false`
+      - **require_cryptobinding** (`boolean`) - Require Cryptobinding (Boolean)
+- Default value: false
+        - Default: `false`
+      - **peap_v0** (`boolean`) - PEAP V0 (Boolean)
+- Default value: false
+        - Default: `false`
+  - **downloadable_acls** (`array`) - Downloadable ACLs (List - Object)
+
+Elements:
+- name (required)
+- description
+- dacl_type
+- dacl_content (required)
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[\w\d_\-\. ]+$`
+    - **description** (`string`) - Description (String)
+    - **dacl_type** (`string`) - dACL Type (String)
+- Default value: IPV4
+- Allowed values: IPV4, IPV6, IP_AGNOSTIC
+      - Allowed: `IPV4`, `IPV6`, `IP_AGNOSTIC` | Default: `IPV4`
+    - **dacl_content** (`string`) **(required)** - dACL Content (String)
+  - **dictionaries** (`array`) - Dictionaries (List - Object)
+
+Elements:
+- name (required)
+- description
+- version (required)
+- attribute_type
+- attribut...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[\w\d_\-\. ]+$`
+    - **description** (`string`) - Description (String)
+    - **version** (`string`) **(required)** - Version (String)
+    - **attribute_type** (`string`) - Attribute Type (String)
+- Default value: ENTITY_ATTR
+- Allowed values: ENTITY_ATTR, MSG_ATTR, PIP_ATTR
+      - Allowed: `ENTITY_ATTR`, `MSG_ATTR`, `PIP_ATTR` | Default: `ENTITY_ATTR`
+    - **attributes** (`array`) - Attributes (List - Object)
+
+Elements:
+- name (required)
+- description
+- data_type (required)
+- direction_type
+- internal...
+      - **name** (`string`) **(required)** - Name (String)
+      - **description** (`string`) - Description (String)
+      - **data_type** (`string`) **(required)** - Data Type (String)
+- Allowed values: BOOLEAN, DATE, FLOAT, INT, IP, IPV4, IPV6, IPV6PREFIX, LONG, OCTET_STRING, STRING, ...
+        - Allowed: `BOOLEAN`, `DATE`, `FLOAT`, `INT`, `IP`, `IPV4`, `IPV6`, `IPV6PREFIX`, `LONG`, `OCTET_STRING`, `STRING`, `UNIT32`, `UINT64`
+      - **direction_type** (`string`) - Direction Type (String)
+- Default value: BOTH
+- Allowed values: BOTH, IN, NONE, OUT
+        - Allowed: `BOTH`, `IN`, `NONE`, `OUT` | Default: `BOTH`
+      - **internal_name** (`string`) - Internal Name (String)
+  - **time_date_conditions** (`array`) - Time Date Conditions (List - Object)
+
+Elements:
+- name (required)
+- description
+- is_negate
+- week_days
+- week_days_exce...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[\w\d_\-\. ]+$`
+    - **description** (`string`) - Description (String)
+    - **is_negate** (`boolean`) - Is Negate (Boolean)
+    - **week_days** (`array`) - Week Days (List - String)
+    - **week_days_exception** (`array`) - Week Days Exception (List - String)
+    - **start_date** (`string`) - Start Date (String)
+    - **end_date** (`string`) - End Date (String)
+    - **exception_start_date** (`string`) - Exception Start Date (String)
+    - **exception_end_date** (`string`) - Exception End Date (String)
+    - **start_time** (`string`) - Start Time (String)
+    - **end_time** (`string`) - End Time (String)
+    - **exception_start_time** (`string`) - Exception Start Time (String)
+    - **exception_end_time** (`string`) - Exception End Time (String)
+- **policy_sets** (`array`) - Policy Sets (List - Object)
+
+Elements:
+- name (required)
+- description
+- state
+- condition
+- is_proxy
+- service_name (re...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[\w\d\_\-\. ]+$`
+  - **description** (`string`) - Description (String)
+  - **state** (`string`) - State (String)
+- Default value: enabled
+- Allowed values: enabled, disabled, monitor
+    - Allowed: `enabled`, `disabled`, `monitor` | Default: `enabled`
+  - **condition** (`object`) - Condition (Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attribute_va...
+    - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+      - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+    - **is_negate** (`boolean`) - Is Negate (Boolean)
+- Default value: false
+      - Default: `false`
+    - **dictionary_name** (`string`) - Dictionary Name (String)
+    - **attribute_name** (`string`) - Attribute Name (String)
+    - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+      - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+    - **attribute_value** (`string`) - Attribute Value (String)
+    - **dictionary_value** (`string`) - Dictionary Value (String)
+    - **name** (`string`) - Name (String)
+    - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+      - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+        - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+      - **is_negate** (`boolean`) - Is Negate (Boolean)
+      - **dictionary_name** (`string`) - Dictionary Name (String)
+      - **attribute_name** (`string`) - Attribute Name (String)
+      - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+        - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+      - **attribute_value** (`string`) - Attribute Value (String)
+      - **dictionary_value** (`string`) - Dictionary Value (String)
+      - **name** (`string`) - Name (String)
+      - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+        - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+          - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+        - **is_negate** (`boolean`) - Is Negate (Boolean)
+        - **dictionary_name** (`string`) - Dictionary Name (String)
+        - **attribute_name** (`string`) - Attribute Name (String)
+        - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+          - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+        - **attribute_value** (`string`) - Attribute Value (String)
+        - **dictionary_value** (`string`) - Dictionary Value (String)
+        - **name** (`string`) - Name (String)
+        - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+          - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+            - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+          - **is_negate** (`boolean`) - Is Negate (Boolean)
+          - **dictionary_name** (`string`) - Dictionary Name (String)
+          - **attribute_name** (`string`) - Attribute Name (String)
+          - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+            - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+          - **attribute_value** (`string`) - Attribute Value (String)
+          - **dictionary_value** (`string`) - Dictionary Value (String)
+          - **name** (`string`) - Name (String)
+          - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+            - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+              - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+            - **is_negate** (`boolean`) - Is Negate (Boolean)
+            - **dictionary_name** (`string`) - Dictionary Name (String)
+            - **attribute_name** (`string`) - Attribute Name (String)
+            - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+              - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+            - **attribute_value** (`string`) - Attribute Value (String)
+            - **dictionary_value** (`string`) - Dictionary Value (String)
+            - **name** (`string`) - Name (String)
+            - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+  - **is_proxy** (`boolean`) - Is Proxy (Boolean)
+- Default value: false
+    - Default: `false`
+  - **service_name** (`string`) **(required)** - Service Name (String)
+  - **authentication_rules** (`array`) - Authentication Rules (List - Object)
+
+Elements:
+- name (required)
+- state
+- condition
+- identity_source_name
+- if_auth_f...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[\w\d\_\-\. \(\)]+$`
+    - **state** (`string`) - State (String)
+- Default value: enabled
+- Allowed values: enabled, disabled, monitor
+      - Allowed: `enabled`, `disabled`, `monitor` | Default: `enabled`
+    - **condition** (`object`) - Condition (Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attribute_va...
+      - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+        - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+      - **is_negate** (`boolean`) - Is Negate (Boolean)
+- Default value: false
+        - Default: `false`
+      - **dictionary_name** (`string`) - Dictionary Name (String)
+      - **attribute_name** (`string`) - Attribute Name (String)
+      - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+        - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+      - **attribute_value** (`string`) - Attribute Value (String)
+      - **dictionary_value** (`string`) - Dictionary Value (String)
+      - **name** (`string`) - Name (String)
+      - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+        - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+          - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+        - **is_negate** (`boolean`) - Is Negate (Boolean)
+        - **dictionary_name** (`string`) - Dictionary Name (String)
+        - **attribute_name** (`string`) - Attribute Name (String)
+        - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+          - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+        - **attribute_value** (`string`) - Attribute Value (String)
+        - **dictionary_value** (`string`) - Dictionary Value (String)
+        - **name** (`string`) - Name (String)
+        - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+          - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+            - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+          - **is_negate** (`boolean`) - Is Negate (Boolean)
+          - **dictionary_name** (`string`) - Dictionary Name (String)
+          - **attribute_name** (`string`) - Attribute Name (String)
+          - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+            - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+          - **attribute_value** (`string`) - Attribute Value (String)
+          - **dictionary_value** (`string`) - Dictionary Value (String)
+          - **name** (`string`) - Name (String)
+          - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+            - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+              - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+            - **is_negate** (`boolean`) - Is Negate (Boolean)
+            - **dictionary_name** (`string`) - Dictionary Name (String)
+            - **attribute_name** (`string`) - Attribute Name (String)
+            - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+              - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+            - **attribute_value** (`string`) - Attribute Value (String)
+            - **dictionary_value** (`string`) - Dictionary Value (String)
+            - **name** (`string`) - Name (String)
+            - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+    - **identity_source_name** (`string`) - Identity Source Name (String)
+    - **if_auth_fail** (`string`) - If Auth Fail (String)
+- Default value: REJECT
+- Allowed values: REJECT, CONTINUE, DROP
+      - Allowed: `REJECT`, `CONTINUE`, `DROP` | Default: `REJECT`
+    - **if_user_not_found** (`string`) - If User Not Found (String)
+- Default value: REJECT
+- Allowed values: REJECT, CONTINUE, DROP
+      - Allowed: `REJECT`, `CONTINUE`, `DROP` | Default: `REJECT`
+    - **if_process_fail** (`string`) - If Process Fail (String)
+- Default value: DROP
+- Allowed values: REJECT, CONTINUE, DROP
+      - Allowed: `REJECT`, `CONTINUE`, `DROP` | Default: `DROP`
+  - **authorization_rules** (`array`) - Authorization Rules (List - Object)
+
+Elements:
+- name (required)
+- state
+- condition
+- profiles
+- security_group
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[\w\d\_\-\. \(\)]+$`
+    - **state** (`string`) - State (String)
+- Default value: enabled
+- Allowed values: enabled, disabled
+      - Allowed: `enabled`, `disabled` | Default: `enabled`
+    - **condition** (`object`) - Condition (Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attribute_va...
+      - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+        - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+      - **is_negate** (`boolean`) - Is Negate (Boolean)
+- Default value: false
+        - Default: `false`
+      - **dictionary_name** (`string`) - Dictionary Name (String)
+      - **attribute_name** (`string`) - Attribute Name (String)
+      - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+        - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+      - **attribute_value** (`string`) - Attribute Value (String)
+      - **dictionary_value** (`string`) - Dictionary Value (String)
+      - **name** (`string`) - Name (String)
+      - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+        - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+          - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+        - **is_negate** (`boolean`) - Is Negate (Boolean)
+        - **dictionary_name** (`string`) - Dictionary Name (String)
+        - **attribute_name** (`string`) - Attribute Name (String)
+        - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+          - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+        - **attribute_value** (`string`) - Attribute Value (String)
+        - **dictionary_value** (`string`) - Dictionary Value (String)
+        - **name** (`string`) - Name (String)
+        - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+          - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+            - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+          - **is_negate** (`boolean`) - Is Negate (Boolean)
+          - **dictionary_name** (`string`) - Dictionary Name (String)
+          - **attribute_name** (`string`) - Attribute Name (String)
+          - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+            - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+          - **attribute_value** (`string`) - Attribute Value (String)
+          - **dictionary_value** (`string`) - Dictionary Value (String)
+          - **name** (`string`) - Name (String)
+          - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+            - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+              - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+            - **is_negate** (`boolean`) - Is Negate (Boolean)
+            - **dictionary_name** (`string`) - Dictionary Name (String)
+            - **attribute_name** (`string`) - Attribute Name (String)
+            - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+              - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+            - **attribute_value** (`string`) - Attribute Value (String)
+            - **dictionary_value** (`string`) - Dictionary Value (String)
+            - **name** (`string`) - Name (String)
+            - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+    - **profiles** (`array`) - Profiles (List - String)
+    - **security_group** (`string`) - Security Group (String)
+  - **authorization_exception_rules** (`array`) - Authorization Exception Rules (List - Object)
+
+Elements:
+- name (required)
+- state
+- condition
+- profiles
+- security_gro...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[\w\d\_\-\. \(\)]+$`
+    - **state** (`string`) - State (String)
+- Default value: enabled
+- Allowed values: enabled, disabled
+      - Allowed: `enabled`, `disabled` | Default: `enabled`
+    - **condition** (`object`) - Condition (Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attribute_va...
+      - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+        - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+      - **is_negate** (`boolean`) - Is Negate (Boolean)
+- Default value: false
+        - Default: `false`
+      - **dictionary_name** (`string`) - Dictionary Name (String)
+      - **attribute_name** (`string`) - Attribute Name (String)
+      - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+        - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+      - **attribute_value** (`string`) - Attribute Value (String)
+      - **dictionary_value** (`string`) - Dictionary Value (String)
+      - **name** (`string`) - Name (String)
+      - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+        - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+          - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+        - **is_negate** (`boolean`) - Is Negate (Boolean)
+        - **dictionary_name** (`string`) - Dictionary Name (String)
+        - **attribute_name** (`string`) - Attribute Name (String)
+        - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+          - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+        - **attribute_value** (`string`) - Attribute Value (String)
+        - **dictionary_value** (`string`) - Dictionary Value (String)
+        - **name** (`string`) - Name (String)
+        - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+          - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+            - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+          - **is_negate** (`boolean`) - Is Negate (Boolean)
+          - **dictionary_name** (`string`) - Dictionary Name (String)
+          - **attribute_name** (`string`) - Attribute Name (String)
+          - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+            - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+          - **attribute_value** (`string`) - Attribute Value (String)
+          - **dictionary_value** (`string`) - Dictionary Value (String)
+          - **name** (`string`) - Name (String)
+          - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+            - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+              - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+            - **is_negate** (`boolean`) - Is Negate (Boolean)
+            - **dictionary_name** (`string`) - Dictionary Name (String)
+            - **attribute_name** (`string`) - Attribute Name (String)
+            - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+              - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+            - **attribute_value** (`string`) - Attribute Value (String)
+            - **dictionary_value** (`string`) - Dictionary Value (String)
+            - **name** (`string`) - Name (String)
+            - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+    - **profiles** (`array`) - Profiles (List - String)
+    - **security_group** (`string`) - Security Group (String)
+- **authorization_global_exception_rules** (`array`) - Authorization Global Exception Rules (List - Object)
+
+Elements:
+- name (required)
+- state
+- condition
+- profiles
+- secur...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[\w\d\_\-\. \(\)]+$`
+  - **state** (`string`) - State (String)
+- Default value: enabled
+- Allowed values: enabled, disabled
+    - Allowed: `enabled`, `disabled` | Default: `enabled`
+  - **condition** (`object`) - Condition (Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attribute_va...
+    - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+      - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+    - **is_negate** (`boolean`) - Is Negate (Boolean)
+- Default value: false
+      - Default: `false`
+    - **dictionary_name** (`string`) - Dictionary Name (String)
+    - **attribute_name** (`string`) - Attribute Name (String)
+    - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+      - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+    - **attribute_value** (`string`) - Attribute Value (String)
+    - **dictionary_value** (`string`) - Dictionary Value (String)
+    - **name** (`string`) - Name (String)
+    - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+      - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+        - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+      - **is_negate** (`boolean`) - Is Negate (Boolean)
+      - **dictionary_name** (`string`) - Dictionary Name (String)
+      - **attribute_name** (`string`) - Attribute Name (String)
+      - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+        - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+      - **attribute_value** (`string`) - Attribute Value (String)
+      - **dictionary_value** (`string`) - Dictionary Value (String)
+      - **name** (`string`) - Name (String)
+      - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+        - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+          - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+        - **is_negate** (`boolean`) - Is Negate (Boolean)
+        - **dictionary_name** (`string`) - Dictionary Name (String)
+        - **attribute_name** (`string`) - Attribute Name (String)
+        - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+          - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+        - **attribute_value** (`string`) - Attribute Value (String)
+        - **dictionary_value** (`string`) - Dictionary Value (String)
+        - **name** (`string`) - Name (String)
+        - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+          - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+            - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+          - **is_negate** (`boolean`) - Is Negate (Boolean)
+          - **dictionary_name** (`string`) - Dictionary Name (String)
+          - **attribute_name** (`string`) - Attribute Name (String)
+          - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+            - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+          - **attribute_value** (`string`) - Attribute Value (String)
+          - **dictionary_value** (`string`) - Dictionary Value (String)
+          - **name** (`string`) - Name (String)
+          - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+            - **type** (`string`) **(required)** - Type (String)
+- Allowed values: ConditionReference, ConditionAttributes, ConditionAndBlock, ConditionOrBlock
+              - Allowed: `ConditionReference`, `ConditionAttributes`, `ConditionAndBlock`, `ConditionOrBlock`
+            - **is_negate** (`boolean`) - Is Negate (Boolean)
+            - **dictionary_name** (`string`) - Dictionary Name (String)
+            - **attribute_name** (`string`) - Attribute Name (String)
+            - **operator** (`string`) - Operator (String)
+- Allowed values: contains, endsWith, equals, greaterOrEquals, greaterThan, in, ipEquals, ipGreaterTha...
+              - Allowed: `contains`, `endsWith`, `equals`, `greaterOrEquals`, `greaterThan`, `in`, `ipEquals`, `ipGreaterThan`, `ipLessThan`, `ipNotEquals`, `lessOrEquals`, `lessThan`, `matches`, `notContains`, `notEndsWith`, `... +14 more`
+            - **attribute_value** (`string`) - Attribute Value (String)
+            - **dictionary_value** (`string`) - Dictionary Value (String)
+            - **name** (`string`) - Name (String)
+            - **children** (`array`) - Children (List - Object)
+
+Elements:
+- type (required)
+- is_negate
+- dictionary_name
+- attribute_name
+- operator
+- attrib...
+  - **profiles** (`array`) - Profiles (List - String)
+  - **security_group** (`string`) - Security Group (String)

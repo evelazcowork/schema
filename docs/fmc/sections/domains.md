@@ -1,0 +1,4499 @@
+# FMC: domains
+
+Domains (List - Object)
+
+Elements:
+- name (required)
+- devices
+- policies
+- objects
+- vpns
+- integrations
+
+## Attributes
+
+- **name** (`string`) **(required)** - Name (String)
+- **devices** (`object`) - Devices (Object)
+
+Elements:
+- clusters
+- devices
+- ha_pairs
+- chassis
+- ftd_platform_settings
+  - **clusters** (`array`) - Clusters (List - Object)
+
+Elements:
+- name (required)
+- cluster_key (required)
+- control_node_device (required)
+- contro...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+ -]{1,64}$`
+    - **cluster_key** (`string`) **(required)** - Cluster Key (String)
+    - **control_node_device** (`string`) **(required)** - Control Node Device (String)
+    - **control_node_interface_name** (`string`) **(required)** - Control Node Interface Name (String)
+    - **control_node_priority** (`integer`) **(required)** - Control Node Priority (Integer)
+- Minimum value: 1
+- Maximum value: 255
+      - Range: 1 - 255
+    - **control_node_ccl_ipv4_address** (`string`) **(required)** - Control Node Ccl Ipv4 Address (String)
+- IPv4 or IPv6 address
+    - **control_node_ccl_prefix** (`string`) **(required)** - Control Node Ccl Prefix (String)
+- IPv4 or IPv6 address
+    - **control_node_vni_prefix** (`string`) - Control Node Vni Prefix (String)
+- IPv4 or IPv6 address
+    - **data_nodes** (`array`) - Data Nodes (List - Object)
+
+Elements:
+- device (required)
+- ccl_ipv4_address (required)
+- priority (required)
+      - **device** (`string`) **(required)** - Device (String)
+        - Pattern: `^[a-zA-Z0-9_.+ -]{1,64}$`
+      - **ccl_ipv4_address** (`string`) **(required)** - Ccl Ipv4 Address (String)
+- IPv4 or IPv6 address
+      - **priority** (`integer`) **(required)** - Priority (Integer)
+- Minimum value: 1
+- Maximum value: 255
+        - Range: 1 - 255
+  - **devices** (`array`) - Devices (List - Object)
+
+Elements:
+- name (required)
+- host
+- registration_key
+- access_control_policy
+- nat_policy
+- he...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+ -]{1,64}$`
+    - **host** (`string`) - Host (String)
+    - **registration_key** (`string`) - Registration Key (String)
+    - **access_control_policy** (`string`) - Access Control Policy (String)
+    - **nat_policy** (`string`) - Nat Policy (String)
+    - **health_policy** (`string`) - Health Policy (String)
+    - **platform_settings** (`string`) - Platform Settings (String)
+    - **remote_access_vpn** (`string`) - Remote Access VPN (String)
+    - **licenses** (`array`) - Licenses (List - String)
+    - **nat_id** (`string`) - Nat ID (String)
+    - **performance_tier** (`string`) - Performance Tier (String)
+- Allowed values: FTDv, FTDv5, FTDv10, FTDv20, FTDv30, FTDv50, FTDv100, Legacy
+      - Allowed: `FTDv`, `FTDv5`, `FTDv10`, `FTDv20`, `FTDv30`, `FTDv50`, `FTDv100`, `Legacy`
+    - **prohibit_packet_transfer** (`boolean`) - Prohibit Packet Transfer (Boolean)
+- Default value: true
+      - Default: `true`
+    - **snort_engine** (`string`) - Snort Engine (String)
+- Default value: SNORT3
+- Allowed values: SNORT2, SNORT3
+      - Allowed: `SNORT2`, `SNORT3` | Default: `SNORT3`
+    - **deploy** (`boolean`) - Deploy (Boolean)
+    - **object_group_search** (`boolean`) - Object Group Search (Boolean)
+- Default value: true
+      - Default: `true`
+    - **vrfs** (`array`) - VRFs (List - Object)
+
+Elements:
+- name (required)
+- description
+- bgp
+- physical_interfaces
+- etherchannel_interfaces
+- ...
+      - **name** (`string`) **(required)** - Name (String)
+        - Pattern: `^[a-zA-Z0-9_.+ -]{1,64}$`
+      - **description** (`string`) - Description (String)
+- Maximum length: 255
+        - Length: 0 - 255
+      - **bgp** (`object`) - BGP (Object)
+
+Elements:
+- ipv4_aggregate_addresses
+- ipv4_auto_summary
+- ipv4_redistribute_ibgp_into_igp
+- ipv4_suppress...
+        - **ipv4_aggregate_addresses** (`array`) - Ipv4 Aggregate Addresses (List - Object)
+
+Elements:
+- advertise_map
+- attribute_map
+- filter
+- generate_as
+- network
+- s...
+          - **advertise_map** (`string`) - Advertise Map (String)
+          - **attribute_map** (`string`) - Attribute Map (String)
+          - **filter** (`boolean`) - Filter (Boolean)
+          - **generate_as** (`boolean`) - Generate AS (Boolean)
+          - **network** (`string`) - Network (String)
+          - **suppress_map** (`string`) - Suppress Map (String)
+        - **ipv4_auto_summary** (`boolean`) - Ipv4 Auto Summary (Boolean)
+- Default value: false
+          - Default: `false`
+        - **ipv4_redistribute_ibgp_into_igp** (`boolean`) - Ipv4 Redistribute Ibgp Into Igp (Boolean)
+- Default value: false
+          - Default: `false`
+        - **ipv4_suppress_inactive_routes** (`boolean`) - Ipv4 Suppress Inactive Routes (Boolean)
+- Default value: true
+          - Default: `true`
+        - **ipv4_default_information_orginate** (`boolean`) - Ipv4 Default Information Orginate (Boolean)
+        - **ipv4_external_distance** (`integer`) - Ipv4 External Distance (Integer)
+- Default value: 20
+- Minimum value: 1
+- Maximum value: 255
+          - Default: `20` | Range: 1 - 255
+        - **ipv4_filterings** (`array`) - Ipv4 Filterings (List - Object)
+
+Elements:
+- access_list (required)
+- direction (required)
+- process_id
+- protocol
+          - **access_list** (`string`) **(required)** - Access List (String)
+          - **direction** (`string`) **(required)** - Direction (String)
+- Allowed values: incomingroutefilter, outgoingroutefilter
+            - Allowed: `incomingroutefilter`, `outgoingroutefilter`
+          - **process_id** (`string`) - Process ID (String)
+          - **protocol** (`string`) - Protocol (String)
+- Allowed values: CONNECTED, BGP, OSPF, RIP, STATIC
+            - Allowed: `CONNECTED`, `BGP`, `OSPF`, `RIP`, `STATIC`
+        - **ipv4_number_of_ebgp_paths** (`integer`) - Ipv4 Number Of Ebgp Paths (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 8
+          - Default: `1` | Range: 1 - 8
+        - **ipv4_number_of_ibgp_paths** (`integer`) - Ipv4 Number Of Ibgp Paths (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 8
+          - Default: `1` | Range: 1 - 8
+        - **ipv4_internal_distance** (`integer`) - Ipv4 Internal Distance (Integer)
+- Default value: 200
+- Minimum value: 1
+- Maximum value: 255
+          - Default: `200` | Range: 1 - 255
+        - **ipv4_learned_route_map** (`string`) - Ipv4 Learned Route Map (String)
+        - **ipv4_local_distance** (`integer`) - Ipv4 Local Distance (Integer)
+- Default value: 200
+- Minimum value: 1
+- Maximum value: 255
+          - Default: `200` | Range: 1 - 255
+        - **ipv4_neighbors** (`array`) - Ipv4 Neighbors (List - Object)
+
+Elements:
+- enable_address
+- address
+- authentication_password
+- bfd_fallover
+- customiz...
+          - **enable_address** (`boolean`) - Enable Address (Boolean)
+          - **address** (`string`) - Address (String)
+- IPv4 or IPv6 address
+          - **authentication_password** (`string`) - Authentication Password (String)
+          - **bfd_fallover** (`string`) - BFD Fallover (String)
+- Allowed values: SINGLE_HOP, MULTI_HOP, AUTO_DETECT_HOP, NONE
+            - Allowed: `SINGLE_HOP`, `MULTI_HOP`, `AUTO_DETECT_HOP`, `NONE`
+          - **customized_accept_both_as** (`boolean`) - Customized Accept Both AS (Boolean)
+          - **customized_local_as_number** (`string`) - Customized Local AS Number (String)
+          - **customized_no_prepend** (`boolean`) - Customized No Prepend (Boolean)
+          - **customized_replace_as** (`boolean`) - Customized Replace AS (Boolean)
+          - **description** (`string`) - Description (String)
+          - **disable_connection_verification** (`boolean`) - Disable Connection Verification (Boolean)
+          - **filter_access_lists** (`array`) - Filter Access Lists (List - Object)
+
+Elements:
+- access_list (required)
+- update_direction (required)
+            - **access_list** (`string`) **(required)** - Access List (String)
+            - **update_direction** (`string`) **(required)** - Update Direction (String)
+- Allowed values: IN, OUT
+              - Allowed: `IN`, `OUT`
+          - **filter_as_paths** (`array`) - Filter AS Paths (List - Object)
+
+Elements:
+- as_path (required)
+- update_direction (required)
+            - **as_path** (`integer`) **(required)** - AS Path (Integer)
+            - **update_direction** (`string`) **(required)** - Update Direction (String)
+- Allowed values: IN, OUT
+              - Allowed: `IN`, `OUT`
+          - **filter_maximum_prefixes** (`integer`) - Filter Maximum Prefixes (Integer)
+- Minimum value: 1
+- Maximum value: 2147483647
+            - Range: 1 - 2147483647
+          - **filter_prefix_lists** (`array`) - Filter Prefix Lists (List - Object)
+
+Elements:
+- prefix_list (required)
+- update_direction (required)
+            - **prefix_list** (`string`) **(required)** - Prefix List (String)
+            - **update_direction** (`string`) **(required)** - Update Direction (String)
+- Allowed values: IN, OUT
+              - Allowed: `IN`, `OUT`
+          - **filter_restart_interval** (`integer`) - Filter Restart Interval (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+            - Range: 1 - 65535
+          - **filter_route_maps** (`array`) - Filter Route Maps (List - Object)
+
+Elements:
+- route_map (required)
+- update_direction (required)
+            - **route_map** (`string`) **(required)** - Route Map (String)
+            - **update_direction** (`string`) **(required)** - Update Direction (String)
+- Allowed values: IN, OUT
+              - Allowed: `IN`, `OUT`
+          - **filter_threshold_value** (`integer`) - Filter Threshold Value (Integer)
+- Minimum value: 1
+- Maximum value: 100
+            - Range: 1 - 100
+          - **filter_warning_only** (`boolean`) - Filter Warning Only (Boolean)
+          - **routes_generate_default_route_map** (`string`) - Routes Generate Default Route Map (String)
+          - **hold_time** (`integer`) - Hold Time (Integer)
+- Minimum value: 3
+- Maximum value: 65535
+            - Range: 3 - 65535
+          - **keepalive_interval** (`integer`) - Keepalive Interval (Integer)
+- Maximum value: 65535
+            - Range: .. - 65535
+          - **max_hop_count** (`integer`) - Max Hop Count (Integer)
+- Minimum value: 1
+- Maximum value: 255
+            - Range: 1 - 255
+          - **minimum_hold_time** (`integer`) - Minimum Hold Time (Integer)
+- Minimum value: 3
+- Maximum value: 65535
+            - Range: 3 - 65535
+          - **next_hop_self** (`boolean`) - Next Hop Self (Boolean)
+          - **remote_as** (`string`) - Remote AS (String)
+          - **routes_advertise_maps** (`array`) - Routes Advertise Maps (List - Object)
+
+Elements:
+- advertise_map (required)
+- exist_nonexist_map (required)
+- use_exist_...
+            - **advertise_map** (`string`) **(required)** - Advertise Map (String)
+            - **exist_nonexist_map** (`string`) **(required)** - Exist Nonexist Map (String)
+            - **use_exist_map** (`boolean`) **(required)** - Use Exist Map (Boolean)
+          - **routes_advertisement_interval** (`integer`) - Routes Advertisement Interval (Integer)
+- Maximum value: 600
+            - Range: .. - 600
+          - **routes_remove_private_as** (`boolean`) - Routes Remove Private AS (Boolean)
+          - **send_community_attribute** (`boolean`) - Send Community Attribute (Boolean)
+          - **shutdown_administratively** (`boolean`) - Shutdown Administratively (Boolean)
+          - **tcp_path_mtu_discovery** (`boolean`) - Tcp Path MTU Discovery (Boolean)
+          - **tcp_transport_mode** (`boolean`) - Tcp Transport Mode (Boolean)
+          - **version** (`integer`) - Version (Integer)
+- Allowed values: 0, 4
+            - Allowed: `0`, `4`
+          - **weight** (`integer`) - Weight (Integer)
+- Maximum value: 65535
+            - Range: .. - 65535
+          - **update_source_interface** (`string`) - Update Source Interface (String)
+        - **ipv4_networks** (`array`) - Ipv4 Networks (List - Object)
+
+Elements:
+- network
+- route_map
+          - **network** (`string`) - Network (String)
+          - **route_map** (`string`) - Route Map (String)
+        - **ipv4_redistributions** (`array`) - Ipv4 Redistributions (List - Object)
+
+Elements:
+- match_external1
+- match_external2
+- match_internal
+- match_nssa_extern...
+          - **match_external1** (`boolean`) - Match External1 (Boolean)
+          - **match_external2** (`boolean`) - Match External2 (Boolean)
+          - **match_internal** (`boolean`) - Match Internal (Boolean)
+          - **match_nssa_external1** (`boolean`) - Match Nssa External1 (Boolean)
+          - **match_nssa_external2** (`boolean`) - Match Nssa External2 (Boolean)
+          - **metric** (`integer`) - Metric (Integer)
+- Maximum value: 4294967295
+            - Range: .. - 4294967295
+          - **process_id** (`string`) - Process ID (String)
+          - **route_map** (`string`) - Route Map (String)
+          - **source_protocol** (`string`) **(required)** - Source Protocol (String)
+- Allowed values: RedistributeConnected, RedistributeStatic, RedistributeOSPF, RedistributeEIGR...
+            - Allowed: `RedistributeConnected`, `RedistributeStatic`, `RedistributeOSPF`, `RedistributeEIGRP`
+        - **ipv4_route_injections** (`array`) - Ipv4 Route Injections (List - Object)
+
+Elements:
+- exist_route_map
+- inject_route_map
+- inherit_attributes
+          - **exist_route_map** (`string`) - Exist Route Map (String)
+          - **inject_route_map** (`string`) - Inject Route Map (String)
+          - **inherit_attributes** (`boolean`) - Inherit Attributes (Boolean)
+        - **ipv4_synchronization** (`boolean`) - Ipv4 Synchronization (Boolean)
+- Default value: false
+          - Default: `false`
+      - **physical_interfaces** (`array`) - Physical Interfaces (List - Object)
+
+Elements:
+- name (required)
+- mode
+- active_mac_address
+- allow_full_fragment_reass...
+        - **name** (`string`) **(required)** - Name (String)
+        - **mode** (`string`) - Mode (String)
+- Default value: NONE
+- Allowed values: INLINE, PASSIVE, TAP, ERSPAN, NONE, SWITCHPORT
+          - Allowed: `INLINE`, `PASSIVE`, `TAP`, `ERSPAN`, `NONE`, `SWITCHPORT` | Default: `NONE`
+        - **active_mac_address** (`string`) - Active MAC Address (String)
+- Maximum length: 17
+          - Length: 0 - 17
+        - **allow_full_fragment_reassembly** (`boolean`) - Allow Full Fragment Reassembly (Boolean)
+        - **arp_table_entries** (`array`) - ARP Table Entries (List - Object)
+
+Elements:
+- enabled (required)
+- ip_address (required)
+- mac_address (required)
+          - **enabled** (`boolean`) **(required)** - Enabled (Boolean)
+- Default value: true
+            - Default: `true`
+          - **ip_address** (`string`) **(required)** - IP Address (String)
+- IPv4 or IPv6 address
+          - **mac_address** (`string`) **(required)** - MAC Address (String)
+- Maximum length: 17
+            - Length: 0 - 17
+        - **auto_negotiation** (`boolean`) - Auto Negotiation (Boolean)
+        - **description** (`string`) - Description (String)
+- Maximum length: 255
+          - Length: 0 - 255
+        - **duplex** (`string`) - Duplex (String)
+- Allowed values: AUTO, FULL, HALF
+          - Allowed: `AUTO`, `FULL`, `HALF`
+        - **anti_spoofing** (`boolean`) - Anti Spoofing (Boolean)
+        - **sgt_propagate** (`boolean`) - SGT Propagate (Boolean)
+- Default value: false
+          - Default: `false`
+        - **enabled** (`boolean`) - Enabled (Boolean)
+- Default value: true
+          - Default: `true`
+        - **fec_mode** (`string`) - FEC Mode (String)
+- Allowed values: AUTO, CL108RS, CL74FC, CL91RS, DISABLE
+          - Allowed: `AUTO`, `CL108RS`, `CL74FC`, `CL91RS`, `DISABLE`
+        - **flow_control_send** (`boolean`) - Flow Control Send (Boolean)
+- Default value: false
+          - Default: `false`
+        - **ip_based_monitoring** (`boolean`) - IP Based Monitoring (Boolean)
+        - **ip_based_monitoring_next_hop** (`string`) - IP Based Monitoring Next Hop (String)
+- IPv4 or IPv6 address
+        - **ip_based_monitoring_type** (`string`) - IP Based Monitoring Type (String)
+- Allowed values: AUTO, PEER_IPV4, PEER_IPV6, AUTO4, AUTO6
+          - Allowed: `AUTO`, `PEER_IPV4`, `PEER_IPV6`, `AUTO4`, `AUTO6`
+        - **ipv4_address_pool** (`string`) - Ipv4 Address Pool (String)
+        - **ipv4_dhcp_obtain_default_route** (`boolean`) - Ipv4 DHCP Obtain Default Route (Boolean)
+        - **ipv4_dhcp_default_route_metric** (`integer`) - Ipv4 DHCP Default Route Metric (Integer)
+- Minimum value: 1
+- Maximum value: 255
+          - Range: 1 - 255
+        - **ipv4_pppoe_authentication** (`string`) - Ipv4 Pppoe Authentication (String)
+- Allowed values: PAP, CHAP, MSCHAP
+          - Allowed: `PAP`, `CHAP`, `MSCHAP`
+        - **ipv4_pppoe_password** (`string`) - Ipv4 Pppoe Password (String)
+        - **ipv4_pppoe_route_metric** (`integer`) - Ipv4 Pppoe Route Metric (Integer)
+- Minimum value: 1
+- Maximum value: 255
+          - Range: 1 - 255
+        - **ipv4_pppoe_route_settings** (`boolean`) - Ipv4 Pppoe Route Settings (Boolean)
+        - **ipv4_pppoe_store_credentials_in_flash** (`boolean`) - Ipv4 Pppoe Store Credentials In Flash (Boolean)
+        - **ipv4_pppoe_user** (`string`) - Ipv4 Pppoe User (String)
+        - **ipv4_pppoe_vpdn_group_name** (`string`) - Ipv4 Pppoe Vpdn Group Name (String)
+        - **ipv4_static_address** (`string`) - Ipv4 Static Address (String)
+- IPv4 or IPv6 address
+        - **ipv4_static_netmask** (`integer`) - Ipv4 Static Netmask (Integer)
+- Minimum value: 1
+- Maximum value: 31
+          - Range: 1 - 31
+        - **ipv6_addresses** (`array`) - IPv6 Addresses (List - Object)
+
+Elements:
+- address (required)
+- enforce_eui
+- prefix (required)
+          - **address** (`string`) **(required)** - Address (String)
+          - **enforce_eui** (`boolean`) - Enforce Eui (Boolean)
+          - **prefix** (`string`) **(required)** - Prefix (String)
+        - **ipv6_dad_attempts** (`integer`) - IPv6 Dad Attempts (Integer)
+- Maximum value: 600
+          - Range: .. - 600
+        - **ipv6_dhcp_obtain_default_route** (`boolean`) - IPv6 DHCP Obtain Default Route (Boolean)
+        - **ipv6_dhcp** (`boolean`) - IPv6 DHCP (Boolean)
+        - **ipv6_dhcp_client_pd_hint_prefixes** (`string`) - IPv6 DHCP Client Pd Hint Prefixes (String)
+        - **ipv6_dhcp_client_pd_prefix_name** (`string`) - IPv6 DHCP Client Pd Prefix Name (String)
+        - **ipv6** (`boolean`) - IPv6 (Boolean)
+        - **ipv6_auto_config** (`boolean`) - IPv6 Auto Config (Boolean)
+        - **ipv6_dad** (`boolean`) - IPv6 Dad (Boolean)
+        - **ipv6_dhcp_address_config** (`boolean`) - IPv6 DHCP Address Config (Boolean)
+        - **ipv6_enable_dhcp_nonaddress_config** (`boolean`) - IPv6 Enable DHCP Nonaddress Config (Boolean)
+        - **ipv6_ra** (`boolean`) - IPv6 RA (Boolean)
+        - **ipv6_enforce_eui** (`boolean`) - IPv6 Enforce Eui (Boolean)
+        - **ipv6_link_local_address** (`string`) - IPv6 Link Local Address (String)
+        - **ipv6_ns_interval** (`integer`) - IPv6 Ns Interval (Integer)
+- Minimum value: 1000
+- Maximum value: 3600000
+          - Range: 1000 - 3600000
+        - **ipv6_prefixes** (`array`) - IPv6 Prefixes (List - Object)
+
+Elements:
+- address (required)
+- default (required)
+          - **address** (`string`) **(required)** - Address (String)
+          - **default** (`boolean`) **(required)** - Default (Boolean)
+        - **ipv6_ra_interval** (`integer`) - IPv6 RA Interval (Integer)
+- Minimum value: 3
+- Maximum value: 1800
+          - Range: 3 - 1800
+        - **ipv6_ra_life_time** (`integer`) - IPv6 RA Life Time (Integer)
+- Maximum value: 9000
+          - Range: .. - 9000
+        - **ipv6_reachable_time** (`integer`) - IPv6 Reachable Time (Integer)
+- Minimum value: 1000
+- Maximum value: 3600000
+          - Range: 1000 - 3600000
+        - **lldp_receive** (`boolean`) - LLDP Receive (Boolean)
+        - **lldp_transmit** (`boolean`) - LLDP Transmit (Boolean)
+        - **logical_name** (`string`) - Logical Name (String)
+          - Pattern: `^[a-zA-Z0-9_.+-]{1,64}$`
+        - **management_access** (`boolean`) - Management Access (Boolean)
+        - **management_access_network_objects** (`array`) - Management Access Network Objects (List - String)
+        - **management_only** (`boolean`) - Management Only (Boolean)
+        - **mtu** (`integer`) - MTU (Integer)
+- Default value: 1500
+- Minimum value: 64
+- Maximum value: 9000
+          - Default: `1500` | Range: 64 - 9000
+        - **nve_only** (`boolean`) - Nve Only (Boolean)
+- Default value: false
+          - Default: `false`
+        - **override_default_fragment_setting_chain** (`integer`) - Override Default Fragment Setting Chain (Integer)
+- Minimum value: 1
+- Maximum value: 8200
+          - Range: 1 - 8200
+        - **override_default_fragment_setting_size** (`integer`) - Override Default Fragment Setting Size (Integer)
+- Minimum value: 1
+- Maximum value: 30000
+          - Range: 1 - 30000
+        - **override_default_fragment_setting_timeout** (`integer`) - Override Default Fragment Setting Timeout (Integer)
+- Minimum value: 1
+- Maximum value: 30
+          - Range: 1 - 30
+        - **priority** (`integer`) - Priority (Integer)
+- Maximum value: 65535
+          - Range: .. - 65535
+        - **security_zone** (`string`) - Security Zone (String)
+        - **speed** (`string`) - Speed (String)
+- Allowed values: AUTO, TEN, HUNDRED, THOUSAND, TEN_THOUSAND, TWENTY_FIVE_THOUSAND, FORTY_THOUSAND, HUNDR...
+          - Allowed: `AUTO`, `TEN`, `HUNDRED`, `THOUSAND`, `TEN_THOUSAND`, `TWENTY_FIVE_THOUSAND`, `FORTY_THOUSAND`, `HUNDRED_THOUSAND`, `TWO_HUNDRED_THOUSAND`, `DETECT_SFP`
+        - **standby_mac_address** (`string`) - Standby MAC Address (String)
+        - **monitor_interface** (`boolean`) - Monitor Interface (Boolean)
+        - **ipv4_standby_address** (`string`) - Ipv4 Standby Address (String)
+- IPv4 or IPv6 address
+        - **ha_active_mac_address** (`string`) - Ha Active MAC Address (String)
+        - **ha_standby_mac_address** (`string`) - Ha Standby MAC Address (String)
+      - **etherchannel_interfaces** (`array`) - Etherchannel Interfaces (List - Object)
+
+Elements:
+- name (required)
+- mode
+- active_mac_address
+- allow_full_fragment_r...
+        - **name** (`string`) **(required)** - Name (String)
+- Maximum length: 255
+          - Length: 0 - 255
+        - **mode** (`string`) - Mode (String)
+- Default value: NONE
+- Allowed values: INLINE, PASSIVE, TAP, ERSPAN, NONE, SWITCHPORT
+          - Allowed: `INLINE`, `PASSIVE`, `TAP`, `ERSPAN`, `NONE`, `SWITCHPORT` | Default: `NONE`
+        - **active_mac_address** (`string`) - Active MAC Address (String)
+- Maximum length: 17
+          - Length: 0 - 17
+        - **allow_full_fragment_reassembly** (`boolean`) - Allow Full Fragment Reassembly (Boolean)
+        - **arp_table_entries** (`array`) - ARP Table Entries (List - Object)
+
+Elements:
+- enabled (required)
+- ip_address (required)
+- mac_address (required)
+          - **enabled** (`boolean`) **(required)** - Enabled (Boolean)
+          - **ip_address** (`string`) **(required)** - IP Address (String)
+- IPv4 or IPv6 address
+          - **mac_address** (`string`) **(required)** - MAC Address (String)
+- Maximum length: 17
+            - Length: 0 - 17
+        - **auto_negotiation** (`boolean`) - Auto Negotiation (Boolean)
+        - **description** (`string`) - Description (String)
+- Maximum length: 255
+          - Length: 0 - 255
+        - **duplex** (`string`) - Duplex (String)
+- Allowed values: AUTO, FULL, HALF
+          - Allowed: `AUTO`, `FULL`, `HALF`
+        - **anti_spoofing** (`boolean`) - Anti Spoofing (Boolean)
+        - **sgt_propagate** (`boolean`) - SGT Propagate (Boolean)
+        - **enabled** (`boolean`) - Enabled (Boolean)
+        - **fec_mode** (`string`) - FEC Mode (String)
+- Allowed values: AUTO, CL108RS, CL74FC, CL91RS, DISABLE
+          - Allowed: `AUTO`, `CL108RS`, `CL74FC`, `CL91RS`, `DISABLE`
+        - **flow_control_send** (`boolean`) - Flow Control Send (Boolean)
+        - **ip_based_monitoring** (`boolean`) - IP Based Monitoring (Boolean)
+        - **ip_based_monitoring_next_hop** (`string`) - IP Based Monitoring Next Hop (String)
+- IPv4 or IPv6 address
+        - **ip_based_monitoring_type** (`string`) - IP Based Monitoring Type (String)
+- Allowed values: AUTO, PEER_IPV4, PEER_IPV6, AUTO4, AUTO6
+          - Allowed: `AUTO`, `PEER_IPV4`, `PEER_IPV6`, `AUTO4`, `AUTO6`
+        - **ipv4_address_pool** (`string`) - Ipv4 Address Pool (String)
+        - **ipv4_dhcp_obtain_default_route** (`boolean`) - Ipv4 DHCP Obtain Default Route (Boolean)
+        - **ipv4_dhcp_default_route_metric** (`integer`) - Ipv4 DHCP Default Route Metric (Integer)
+- Minimum value: 1
+- Maximum value: 255
+          - Range: 1 - 255
+        - **ipv4_pppoe_authentication** (`string`) - Ipv4 Pppoe Authentication (String)
+- Allowed values: PAP, CHAP, MSCHAP
+          - Allowed: `PAP`, `CHAP`, `MSCHAP`
+        - **ipv4_pppoe_password** (`string`) - Ipv4 Pppoe Password (String)
+        - **ipv4_pppoe_route_metric** (`integer`) - Ipv4 Pppoe Route Metric (Integer)
+- Minimum value: 1
+- Maximum value: 255
+          - Range: 1 - 255
+        - **ipv4_pppoe_route_settings** (`boolean`) - Ipv4 Pppoe Route Settings (Boolean)
+        - **ipv4_pppoe_store_credentials_in_flash** (`boolean`) - Ipv4 Pppoe Store Credentials In Flash (Boolean)
+        - **ipv4_pppoe_user** (`string`) - Ipv4 Pppoe User (String)
+        - **ipv4_pppoe_vpdn_group_name** (`string`) - Ipv4 Pppoe Vpdn Group Name (String)
+        - **ipv4_static_address** (`string`) - Ipv4 Static Address (String)
+- IPv4 or IPv6 address
+        - **ipv4_static_netmask** (`integer`) - Ipv4 Static Netmask (Integer)
+- Minimum value: 1
+- Maximum value: 31
+          - Range: 1 - 31
+        - **ipv6_addresses** (`array`) - IPv6 Addresses (List - Object)
+
+Elements:
+- address (required)
+- enforce_eui
+- prefix (required)
+          - **address** (`string`) **(required)** - Address (String)
+          - **enforce_eui** (`boolean`) - Enforce Eui (Boolean)
+          - **prefix** (`string`) **(required)** - Prefix (String)
+        - **ipv6_dad_attempts** (`integer`) - IPv6 Dad Attempts (Integer)
+- Maximum value: 600
+          - Range: .. - 600
+        - **ipv6_dhcp_obtain_default_route** (`boolean`) - IPv6 DHCP Obtain Default Route (Boolean)
+        - **ipv6_dhcp** (`boolean`) - IPv6 DHCP (Boolean)
+        - **ipv6_dhcp_client_pd_hint_prefixes** (`string`) - IPv6 DHCP Client Pd Hint Prefixes (String)
+        - **ipv6_dhcp_client_pd_prefix_name** (`string`) - IPv6 DHCP Client Pd Prefix Name (String)
+        - **ipv6** (`boolean`) - IPv6 (Boolean)
+        - **ipv6_auto_config** (`boolean`) - IPv6 Auto Config (Boolean)
+        - **ipv6_dad** (`boolean`) - IPv6 Dad (Boolean)
+        - **ipv6_dhcp_address_config** (`boolean`) - IPv6 DHCP Address Config (Boolean)
+        - **ipv6_dhcp_nonaddress_config** (`boolean`) - IPv6 DHCP Nonaddress Config (Boolean)
+        - **ipv6_ra** (`boolean`) - IPv6 RA (Boolean)
+        - **ipv6_enforce_eui** (`boolean`) - IPv6 Enforce Eui (Boolean)
+        - **ipv6_link_local_address** (`string`) - IPv6 Link Local Address (String)
+        - **ipv6_ns_interval** (`integer`) - IPv6 Ns Interval (Integer)
+- Minimum value: 1000
+- Maximum value: 3600000
+          - Range: 1000 - 3600000
+        - **ipv6_prefixes** (`array`) - IPv6 Prefixes (List - Object)
+
+Elements:
+- address (required)
+- default (required)
+          - **address** (`string`) **(required)** - Address (String)
+          - **default** (`boolean`) **(required)** - Default (Boolean)
+        - **ipv6_ra_interval** (`integer`) - IPv6 RA Interval (Integer)
+- Minimum value: 3
+- Maximum value: 1800
+          - Range: 3 - 1800
+        - **ipv6_ra_life_time** (`integer`) - IPv6 RA Life Time (Integer)
+- Maximum value: 9000
+          - Range: .. - 9000
+        - **ipv6_reachable_time** (`integer`) - IPv6 Reachable Time (Integer)
+- Minimum value: 1000
+- Maximum value: 3600000
+          - Range: 1000 - 3600000
+        - **lldp_receive** (`boolean`) - LLDP Receive (Boolean)
+        - **lldp_transmit** (`boolean`) - LLDP Transmit (Boolean)
+        - **logical_name** (`string`) - Logical Name (String)
+          - Pattern: `^[a-zA-Z0-9_.+-]{1,64}$`
+        - **management_access** (`boolean`) - Management Access (Boolean)
+        - **management_access_network_objects** (`array`) - Management Access Network Objects (List - String)
+        - **management_only** (`boolean`) - Management Only (Boolean)
+        - **mtu** (`integer`) - MTU (Integer)
+- Minimum value: 64
+- Maximum value: 9000
+          - Range: 64 - 9000
+        - **nve_only** (`boolean`) - Nve Only (Boolean)
+        - **override_default_fragment_setting_chain** (`integer`) - Override Default Fragment Setting Chain (Integer)
+- Minimum value: 1
+- Maximum value: 8200
+          - Range: 1 - 8200
+        - **override_default_fragment_setting_size** (`integer`) - Override Default Fragment Setting Size (Integer)
+- Minimum value: 1
+- Maximum value: 30000
+          - Range: 1 - 30000
+        - **override_default_fragment_setting_timeout** (`integer`) - Override Default Fragment Setting Timeout (Integer)
+- Minimum value: 1
+- Maximum value: 30
+          - Range: 1 - 30
+        - **priority** (`integer`) - Priority (Integer)
+- Maximum value: 65535
+          - Range: .. - 65535
+        - **security_zone** (`string`) - Security Zone (String)
+        - **selected_interfaces** (`array`) - Selected Interfaces (List - String)
+        - **speed** (`string`) - Speed (String)
+- Allowed values: AUTO, TEN, HUNDRED, THOUSAND, TEN_THOUSAND, TWENTY_FIVE_THOUSAND, FORTY_THOUSAND, HUNDR...
+          - Allowed: `AUTO`, `TEN`, `HUNDRED`, `THOUSAND`, `TEN_THOUSAND`, `TWENTY_FIVE_THOUSAND`, `FORTY_THOUSAND`, `HUNDRED_THOUSAND`, `TWO_HUNDRED_THOUSAND`, `DETECT_SFP`
+        - **standby_mac_address** (`string`) - Standby MAC Address (String)
+        - **monitor_interface** (`boolean`) - Monitor Interface (Boolean)
+        - **ipv4_standby_address** (`string`) - Ipv4 Standby Address (String)
+- IPv4 or IPv6 address
+        - **ha_active_mac_address** (`string`) - Ha Active MAC Address (String)
+        - **ha_standby_mac_address** (`string`) - Ha Standby MAC Address (String)
+      - **sub_interfaces** (`array`) - Sub Interfaces (List - Object)
+
+Elements:
+- name (required)
+- mode
+- active_mac_address
+- allow_full_fragment_reassembly...
+        - **name** (`string`) **(required)** - Name (String)
+- Maximum length: 255
+          - Length: 0 - 255
+        - **mode** (`string`) - Mode (String)
+- Default value: NONE
+- Allowed values: INLINE, PASSIVE, TAP, ERSPAN, NONE, SWITCHPORT
+          - Allowed: `INLINE`, `PASSIVE`, `TAP`, `ERSPAN`, `NONE`, `SWITCHPORT` | Default: `NONE`
+        - **active_mac_address** (`string`) - Active MAC Address (String)
+- Maximum length: 17
+          - Length: 0 - 17
+        - **allow_full_fragment_reassembly** (`boolean`) - Allow Full Fragment Reassembly (Boolean)
+        - **arp_table_entries** (`array`) - ARP Table Entries (List - Object)
+
+Elements:
+- enabled (required)
+- ip_address (required)
+- mac_address (required)
+          - **enabled** (`boolean`) **(required)** - Enabled (Boolean)
+- Default value: true
+            - Default: `true`
+          - **ip_address** (`string`) **(required)** - IP Address (String)
+- IPv4 or IPv6 address
+          - **mac_address** (`string`) **(required)** - MAC Address (String)
+- Maximum length: 17
+            - Length: 0 - 17
+        - **description** (`string`) - Description (String)
+- Maximum length: 255
+          - Length: 0 - 255
+        - **anti_spoofing** (`boolean`) - Anti Spoofing (Boolean)
+        - **sgt_propagate** (`boolean`) - SGT Propagate (Boolean)
+- Default value: false
+          - Default: `false`
+        - **enabled** (`boolean`) - Enabled (Boolean)
+        - **ip_based_monitoring** (`boolean`) - IP Based Monitoring (Boolean)
+        - **ip_based_monitoring_next_hop** (`string`) - IP Based Monitoring Next Hop (String)
+- IPv4 or IPv6 address
+        - **ip_based_monitoring_type** (`string`) - IP Based Monitoring Type (String)
+- Allowed values: AUTO, PEER_IPV4, PEER_IPV6, AUTO4, AUTO6
+          - Allowed: `AUTO`, `PEER_IPV4`, `PEER_IPV6`, `AUTO4`, `AUTO6`
+        - **ipv4_dhcp_obtain_default_route** (`boolean`) - Ipv4 DHCP Obtain Default Route (Boolean)
+        - **ipv4_dhcp_default_route_metric** (`integer`) - Ipv4 DHCP Default Route Metric (Integer)
+- Minimum value: 1
+- Maximum value: 255
+          - Range: 1 - 255
+        - **ipv4_pppoe_authentication** (`string`) - Ipv4 Pppoe Authentication (String)
+- Allowed values: PAP, CHAP, MSCHAP
+          - Allowed: `PAP`, `CHAP`, `MSCHAP`
+        - **ipv4_pppoe_password** (`string`) - Ipv4 Pppoe Password (String)
+        - **ipv4_pppoe_route_metric** (`integer`) - Ipv4 Pppoe Route Metric (Integer)
+- Minimum value: 1
+- Maximum value: 255
+          - Range: 1 - 255
+        - **ipv4_pppoe_route_settings** (`boolean`) - Ipv4 Pppoe Route Settings (Boolean)
+        - **ipv4_pppoe_store_credentials_in_flash** (`boolean`) - Ipv4 Pppoe Store Credentials In Flash (Boolean)
+        - **ipv4_pppoe_user** (`string`) - Ipv4 Pppoe User (String)
+        - **ipv4_pppoe_vpdn_group_name** (`string`) - Ipv4 Pppoe Vpdn Group Name (String)
+        - **ipv4_static_address** (`string`) - Ipv4 Static Address (String)
+- IPv4 or IPv6 address
+        - **ipv4_static_netmask** (`integer`) - Ipv4 Static Netmask (Integer)
+- Minimum value: 1
+- Maximum value: 31
+          - Range: 1 - 31
+        - **ipv6_addresses** (`array`) - IPv6 Addresses (List - Object)
+
+Elements:
+- address (required)
+- enforce_eui
+- prefix (required)
+          - **address** (`string`) **(required)** - Address (String)
+          - **enforce_eui** (`boolean`) - Enforce Eui (Boolean)
+          - **prefix** (`string`) **(required)** - Prefix (String)
+        - **ipv6_dad_attempts** (`integer`) - IPv6 Dad Attempts (Integer)
+- Maximum value: 600
+          - Range: .. - 600
+        - **ipv6_dhcp_obtain_default_route** (`boolean`) - IPv6 DHCP Obtain Default Route (Boolean)
+        - **ipv6_dhcp** (`boolean`) - IPv6 DHCP (Boolean)
+        - **ipv6_dhcp_client_pd_hint_prefixes** (`string`) - IPv6 DHCP Client Pd Hint Prefixes (String)
+        - **ipv6_dhcp_client_pd_prefix_name** (`string`) - IPv6 DHCP Client Pd Prefix Name (String)
+        - **ipv6** (`boolean`) - IPv6 (Boolean)
+        - **ipv6_auto_config** (`boolean`) - IPv6 Auto Config (Boolean)
+        - **ipv6_dad** (`boolean`) - IPv6 Dad (Boolean)
+        - **ipv6_dhcp_address_config** (`boolean`) - IPv6 DHCP Address Config (Boolean)
+        - **ipv6_dhcp_nonaddress_config** (`boolean`) - IPv6 DHCP Nonaddress Config (Boolean)
+        - **ipv6_ra** (`boolean`) - IPv6 RA (Boolean)
+        - **ipv6_enforce_eui** (`boolean`) - IPv6 Enforce Eui (Boolean)
+        - **ipv6_link_local_address** (`string`) - IPv6 Link Local Address (String)
+        - **ipv6_ns_interval** (`integer`) - IPv6 Ns Interval (Integer)
+- Minimum value: 1000
+- Maximum value: 3600000
+          - Range: 1000 - 3600000
+        - **ipv6_prefixes** (`array`) - IPv6 Prefixes (List - Object)
+
+Elements:
+- address (required)
+- default (required)
+          - **address** (`string`) **(required)** - Address (String)
+          - **default** (`boolean`) **(required)** - Default (Boolean)
+        - **ipv6_ra_interval** (`integer`) - IPv6 RA Interval (Integer)
+- Minimum value: 3
+- Maximum value: 1800
+          - Range: 3 - 1800
+        - **ipv6_ra_life_time** (`integer`) - IPv6 RA Life Time (Integer)
+- Maximum value: 9000
+          - Range: .. - 9000
+        - **ipv6_reachable_time** (`integer`) - IPv6 Reachable Time (Integer)
+- Minimum value: 1000
+- Maximum value: 3600000
+          - Range: 1000 - 3600000
+        - **logical_name** (`string`) - Logical Name (String)
+          - Pattern: `^[a-zA-Z0-9_.+-]{1,64}$`
+        - **management_only** (`boolean`) - Management Only (Boolean)
+        - **mtu** (`integer`) - MTU (Integer)
+- Default value: 1500
+- Minimum value: 64
+- Maximum value: 9000
+          - Default: `1500` | Range: 64 - 9000
+        - **override_default_fragment_setting_chain** (`integer`) - Override Default Fragment Setting Chain (Integer)
+- Minimum value: 1
+- Maximum value: 8200
+          - Range: 1 - 8200
+        - **override_default_fragment_setting_size** (`integer`) - Override Default Fragment Setting Size (Integer)
+- Minimum value: 1
+- Maximum value: 30000
+          - Range: 1 - 30000
+        - **override_default_fragment_setting_timeout** (`integer`) - Override Default Fragment Setting Timeout (Integer)
+- Minimum value: 1
+- Maximum value: 30
+          - Range: 1 - 30
+        - **priority** (`integer`) - Priority (Integer)
+- Maximum value: 65535
+          - Range: .. - 65535
+        - **security_zone** (`string`) - Security Zone (String)
+        - **standby_mac_address** (`string`) - Standby MAC Address (String)
+        - **vlan** (`integer`) **(required)** - Vlan (Integer)
+- Minimum value: 1
+- Maximum value: 4094
+          - Range: 1 - 4094
+        - **monitor_interface** (`boolean`) - Monitor Interface (Boolean)
+        - **ipv4_standby_address** (`string`) - Ipv4 Standby Address (String)
+- IPv4 or IPv6 address
+        - **ha_active_mac_address** (`string`) - Ha Active MAC Address (String)
+        - **ha_standby_mac_address** (`string`) - Ha Standby MAC Address (String)
+      - **loopback_interfaces** (`array`) - Loopback Interfaces (List - Object)
+
+Elements:
+- id (required)
+- description
+- enabled
+- ipv4_static_address
+- ipv4_stat...
+        - **id** (`integer`) **(required)** - ID (Integer)
+- Minimum value: 1
+- Maximum value: 1024
+          - Range: 1 - 1024
+        - **description** (`string`) - Description (String)
+- Maximum length: 255
+          - Length: 0 - 255
+        - **enabled** (`boolean`) - Enabled (Boolean)
+- Default value: true
+          - Default: `true`
+        - **ipv4_static_address** (`string`) - Ipv4 Static Address (String)
+- IPv4 or IPv6 address
+        - **ipv4_static_netmask** (`integer`) - Ipv4 Static Netmask (Integer)
+- Minimum value: 1
+- Maximum value: 31
+          - Range: 1 - 31
+        - **ipv6_addresses** (`array`) - IPv6 Addresses (List - Object)
+
+Elements:
+- address (required)
+- prefix (required)
+          - **address** (`string`) **(required)** - Address (String)
+          - **prefix** (`string`) **(required)** - Prefix (String)
+        - **logical_name** (`string`) - Logical Name (String)
+          - Pattern: `^[a-zA-Z0-9_.+-]{1,64}$`
+      - **virtual_tunnel_interfaces** (`array`) - Virtual Tunnel Interfaces (List - Object)
+
+Elements:
+- logical_name (required)
+- id (required)
+- tunnel_mode (required)
+...
+        - **logical_name** (`string`) **(required)** - Logical Name (String)
+          - Pattern: `^[a-zA-Z0-9_.+-]{1,64}$`
+        - **id** (`integer`) **(required)** - ID (Integer)
+- Minimum value: 1
+- Maximum value: 10413
+          - Range: 1 - 10413
+        - **tunnel_mode** (`string`) **(required)** - Tunnel Mode (String)
+- Allowed values: ipv4, ipv6
+          - Allowed: `ipv4`, `ipv6`
+        - **tunnel_source_interface** (`string`) **(required)** - Tunnel Source Interface (String)
+        - **tunnel_type** (`string`) **(required)** - Tunnel Type (String)
+- Allowed values: STATIC, DYNAMIC
+          - Allowed: `STATIC`, `DYNAMIC`
+        - **borrow_ip_interface** (`string`) - Borrow IP Interface (String)
+        - **description** (`string`) - Description (String)
+- Maximum length: 255
+          - Length: 0 - 255
+        - **enabled** (`boolean`) - Enabled (Boolean)
+- Default value: true
+          - Default: `true`
+        - **http_based_application_monitoring** (`boolean`) - Http Based Application Monitoring (Boolean)
+- Default value: true
+          - Default: `true`
+        - **ip_based_monitoring_peer_ip** (`string`) - IP Based Monitoring Peer IP (String)
+        - **ipv4_static_address** (`string`) - Ipv4 Static Address (String)
+- IPv4 or IPv6 address
+        - **ipv4_static_netmask** (`integer`) - Ipv4 Static Netmask (Integer)
+- Minimum value: 1
+- Maximum value: 31
+          - Range: 1 - 31
+        - **ipv6_address** (`string`) - IPv6 Address (String)
+        - **ipv6_prefix** (`string`) - IPv6 Prefix (String)
+        - **priority** (`integer`) - Priority (Integer)
+- Maximum value: 65535
+          - Range: .. - 65535
+        - **security_zone** (`string`) - Security Zone (String)
+        - **tunnel_source_interface_ipv6_address** (`string`) - Tunnel Source Interface IPv6 Address (String)
+      - **ipv4_static_routes** (`array`) - Ipv4 Static Routes (List - Object)
+
+Elements:
+- name (required)
+- gateway
+- interface_logical_name (required)
+- metric
+-...
+        - **name** (`string`) **(required)** - Name (String)
+          - Pattern: `^[a-zA-Z0-9_.+-]{1,64}$`
+        - **gateway** (`object`) - Gateway (Object)
+
+Elements:
+- object
+- literal
+          - **object** (`string`) - Object (String)
+          - **literal** (`string`) - Literal (String)
+- IPv4 or IPv6 address
+        - **interface_logical_name** (`string`) **(required)** - Interface Logical Name (String)
+        - **metric** (`integer`) - Metric (Integer)
+- Minimum value: 1
+- Maximum value: 254
+          - Range: 1 - 254
+        - **selected_networks** (`array`) **(required)** - Selected Networks (List - String)
+        - **is_tunneled** (`boolean`) - Is Tunneled (Boolean)
+      - **ipv6_static_routes** (`array`) - IPv6 Static Routes (List - Object)
+
+Elements:
+- name (required)
+- gateway (required)
+- interface_logical_name (required)...
+        - **name** (`string`) **(required)** - Name (String)
+          - Pattern: `^[a-zA-Z0-9_.+-]{1,64}$`
+        - **gateway** (`object`) **(required)** - Gateway (Object)
+
+Elements:
+- object
+- literal
+          - **object** (`string`) - Object (String)
+          - **literal** (`string`) - Literal (String)
+        - **interface_logical_name** (`string`) **(required)** - Interface Logical Name (String)
+        - **metric** (`integer`) - Metric (Integer)
+- Minimum value: 1
+- Maximum value: 254
+          - Range: 1 - 254
+        - **selected_networks** (`array`) **(required)** - Selected Networks (List - String)
+        - **is_tunneled** (`boolean`) - Is Tunneled (Boolean)
+      - **bfds** (`array`) - Bfds (List - Object)
+
+Elements:
+- interface_logical_name
+- hop_type (required)
+- slow_timer
+- bfd_template (required)
+- ...
+        - **interface_logical_name** (`string`) - Interface Logical Name (String)
+          - Pattern: `^[a-zA-Z0-9_.+ -]{1,64}$`
+        - **hop_type** (`string`) **(required)** - Hop Type (String)
+- Allowed values: SINGLE_HOP, MULTI_HOP
+          - Allowed: `SINGLE_HOP`, `MULTI_HOP`
+        - **slow_timer** (`integer`) - Slow Timer (Integer)
+- Minimum value: 1000
+- Maximum value: 30000
+          - Range: 1000 - 30000
+        - **bfd_template** (`string`) **(required)** - BFD Template (String)
+        - **source_host_object** (`string`) - Source Host Object (String)
+        - **destination_host_object** (`string`) - Destination Host Object (String)
+    - **bgp_general_settings** (`object`) - BGP General Settings (Object)
+
+Elements:
+- as_number (required)
+- aggregate_timer
+- as_number_in_path_attribute
+- compar...
+      - **as_number** (`string`) **(required)** - AS Number (String)
+      - **aggregate_timer** (`integer`) - Aggregate Timer (Integer)
+- Default value: 30
+- Minimum value: 6
+- Maximum value: 60
+        - Default: `30` | Range: 6 - 60
+      - **as_number_in_path_attribute** (`integer`) - AS Number In Path Attribute (Integer)
+- Maximum value: 254
+        - Range: .. - 254
+      - **compare_med_from_different_neighbors** (`boolean`) - Compare Med From Different Neighbors (Boolean)
+- Default value: false
+        - Default: `false`
+      - **compare_router_id_in_path** (`boolean`) - Compare Router ID In Path (Boolean)
+- Default value: false
+        - Default: `false`
+      - **default_local_preference** (`integer`) - Default Local Preference (Integer)
+- Default value: 100
+- Maximum value: 4294967295
+        - Default: `100` | Range: .. - 4294967295
+      - **enforce_first_peer_as** (`boolean`) - Enforce First Peer AS (Boolean)
+- Default value: true
+        - Default: `true`
+      - **graceful_restart** (`boolean`) - Graceful Restart (Boolean)
+- Default value: false
+        - Default: `false`
+      - **graceful_restart_restart_time** (`integer`) - Graceful Restart Restart Time (Integer)
+- Default value: 120
+- Minimum value: 1
+- Maximum value: 3600
+        - Default: `120` | Range: 1 - 3600
+      - **graceful_restart_stale_path_time** (`integer`) - Graceful Restart Stale Path Time (Integer)
+- Default value: 360
+- Minimum value: 1
+- Maximum value: 3600
+        - Default: `360` | Range: 1 - 3600
+      - **hold_time** (`integer`) - Hold Time (Integer)
+- Default value: 180
+- Maximum value: 65535
+        - Default: `180` | Range: .. - 65535
+      - **keepalive_interval** (`integer`) - Keepalive Interval (Integer)
+- Default value: 60
+- Maximum value: 65535
+        - Default: `60` | Range: .. - 65535
+      - **log_neighbor_changes** (`boolean`) - Log Neighbor Changes (Boolean)
+- Default value: true
+        - Default: `true`
+      - **min_hold_time** (`integer`) - Min Hold Time (Integer)
+- Maximum value: 65535
+        - Range: .. - 65535
+      - **missing_med_as_best** (`boolean`) - Missing Med AS Best (Boolean)
+- Default value: false
+        - Default: `false`
+      - **next_hop_address_tracking** (`boolean`) - Next Hop Address Tracking (Boolean)
+- Default value: true
+        - Default: `true`
+      - **next_hop_delay_interval** (`integer`) - Next Hop Delay Interval (Integer)
+- Default value: 5
+- Maximum value: 100
+        - Default: `5` | Range: .. - 100
+      - **pick_best_med** (`boolean`) - Pick Best Med (Boolean)
+- Default value: false
+        - Default: `false`
+      - **reset_session_upon_failover** (`boolean`) - Reset Session Upon Failover (Boolean)
+- Default value: true
+        - Default: `true`
+      - **router_id** (`string`) - Router ID (String)
+- Default value: AUTOMATIC
+        - Default: `AUTOMATIC`
+      - **scanning_interval** (`integer`) - Scanning Interval (Integer)
+- Default value: 60
+- Minimum value: 5
+- Maximum value: 60
+        - Default: `60` | Range: 5 - 60
+      - **tcp_path_mtu_discovery** (`boolean`) - Tcp Path MTU Discovery (Boolean)
+- Default value: true
+        - Default: `true`
+      - **use_dot_notation** (`boolean`) - Use Dot Notation (Boolean)
+- Default value: false
+        - Default: `false`
+  - **ha_pairs** (`array`) - Ha Pairs (List - Object)
+
+Elements:
+- name (required)
+- primary_device (required)
+- secondary_device (required)
+- ha_lin...
+    - **name** (`string`) **(required)** - Name (String)
+    - **primary_device** (`string`) **(required)** - Primary Device (String)
+    - **secondary_device** (`string`) **(required)** - Secondary Device (String)
+    - **ha_link_logical_name** (`string`) **(required)** - Ha Link Logical Name (String)
+    - **ha_link_interface_name** (`string`) **(required)** - Ha Link Interface Name (String)
+    - **ha_link_primary_ip** (`string`) **(required)** - Ha Link Primary IP (String)
+- IPv4 or IPv6 address
+    - **ha_link_secondary_ip** (`string`) **(required)** - Ha Link Secondary IP (String)
+- IPv4 or IPv6 address
+    - **ha_link_netmask** (`string`) **(required)** - Ha Link Netmask (String)
+- IPv4 or IPv6 address
+    - **state_link_use_same_as_ha** (`boolean`) **(required)** - State Link Use Same AS Ha (Boolean)
+    - **action** (`string`) - Action (String)
+- Allowed values: SWITCH
+      - Allowed: `SWITCH`
+    - **encryption_enabled** (`boolean`) - Encryption Enabled (Boolean)
+- Default value: false
+      - Default: `false`
+    - **encryption_key** (`string`) - Encryption Key (String)
+    - **encryption_key_generation_scheme** (`string`) - Encryption Key Generation Scheme (String)
+- Allowed values: AUTO, CUSTOM
+      - Allowed: `AUTO`, `CUSTOM`
+    - **failed_interfaces_limit** (`integer`) - Failed Interfaces Limit (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 211
+      - Default: `1` | Range: 1 - 211
+    - **failed_interfaces_percent** (`integer`) - Failed Interfaces Percent (Integer)
+- Minimum value: 1
+- Maximum value: 100
+      - Range: 1 - 100
+    - **ha_link_use_ipv6** (`boolean`) - Ha Link Use IPv6 (Boolean)
+- Default value: false
+      - Default: `false`
+    - **interface_hold_time** (`integer`) - Interface Hold Time (Integer)
+- Minimum value: 25
+- Maximum value: 75
+      - Range: 25 - 75
+    - **interface_poll_time** (`integer`) - Interface Poll Time (Integer)
+- Minimum value: 1
+- Maximum value: 999
+      - Range: 1 - 999
+    - **interface_poll_time_unit** (`string`) - Interface Poll Time Unit (String)
+- Allowed values: SEC, MSEC
+      - Allowed: `SEC`, `MSEC`
+    - **peer_hold_time** (`integer`) - Peer Hold Time (Integer)
+- Minimum value: 3
+- Maximum value: 999
+      - Range: 3 - 999
+    - **peer_hold_time_unit** (`string`) - Peer Hold Time Unit (String)
+- Allowed values: SEC, MSEC
+      - Allowed: `SEC`, `MSEC`
+    - **peer_poll_time** (`integer`) - Peer Poll Time (Integer)
+- Minimum value: 1
+- Maximum value: 999
+      - Range: 1 - 999
+    - **peer_poll_time_unit** (`string`) - Peer Poll Time Unit (String)
+- Allowed values: SEC, MSEC
+      - Allowed: `SEC`, `MSEC`
+    - **state_link_interface_name** (`string`) - State Link Interface Name (String)
+    - **state_link_logical_name** (`string`) - State Link Logical Name (String)
+    - **state_link_netmask** (`string`) - State Link Netmask (String)
+    - **state_link_primary_ip** (`string`) - State Link Primary IP (String)
+- IPv4 or IPv6 address
+    - **state_link_secondary_ip** (`string`) - State Link Secondary IP (String)
+- IPv4 or IPv6 address
+    - **state_link_use_ipv6** (`boolean`) - State Link Use IPv6 (Boolean)
+- Default value: false
+      - Default: `false`
+  - **chassis** (`array`) - Chassis (List - Object)
+
+Elements:
+- name (required)
+- host
+- registration_key
+- nat_policy
+- deploy
+- physical_interfac...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+ -]{1,64}$`
+    - **host** (`string`) - Host (String)
+    - **registration_key** (`string`) - Registration Key (String)
+    - **nat_policy** (`string`) - Nat Policy (String)
+    - **deploy** (`boolean`) - Deploy (Boolean)
+    - **physical_interfaces** (`array`) - Physical Interfaces (List - Object)
+
+Elements:
+- name (required)
+- speed (required)
+- port_type (required)
+- admin_state...
+      - **name** (`string`) **(required)** - Name (String)
+      - **speed** (`string`) **(required)** - Speed (String)
+- Allowed values: AUTO, TEN_MBPS, HUNDRED_MBPS, ONE_GBPS, TEN_GBPS, TWENTY_FIVE_GBPS, FORTY_GBPS, HUNDRED...
+        - Allowed: `AUTO`, `TEN_MBPS`, `HUNDRED_MBPS`, `ONE_GBPS`, `TEN_GBPS`, `TWENTY_FIVE_GBPS`, `FORTY_GBPS`, `HUNDRED_GBPS`, `TWO_HUNDRED_GBPS`, `FOUR_HUNDRED_GBPS`, `DETECT_SFP`
+      - **port_type** (`string`) **(required)** - Port Type (String)
+- Allowed values: DATA, DATA_SHARING
+        - Allowed: `DATA`, `DATA_SHARING`
+      - **admin_state** (`string`) - Admin State (String)
+- Default value: ENABLED
+- Allowed values: ENABLED, DISABLED
+        - Allowed: `ENABLED`, `DISABLED` | Default: `ENABLED`
+      - **auto_negotiation** (`boolean`) - Auto Negotiation (Boolean)
+      - **duplex** (`string`) - Duplex (String)
+- Default value: FULL
+- Allowed values: AUTO, FULL, HALF
+        - Allowed: `AUTO`, `FULL`, `HALF` | Default: `FULL`
+      - **fec_mode** (`string`) - FEC Mode (String)
+- Default value: AUTO
+- Allowed values: AUTO, CL108RS, CL74FC, CL91RS, DISABLE
+        - Allowed: `AUTO`, `CL108RS`, `CL74FC`, `CL91RS`, `DISABLE` | Default: `AUTO`
+    - **sub_interfaces** (`array`) - Sub Interfaces (List - Object)
+
+Elements:
+- name (required)
+- port_type (required)
+- vlan (required)
+      - **name** (`string`) **(required)** - Name (String)
+      - **port_type** (`string`) **(required)** - Port Type (String)
+- Allowed values: DATA, DATA_SHARING
+        - Allowed: `DATA`, `DATA_SHARING`
+      - **vlan** (`integer`) **(required)** - Vlan (Integer)
+- Minimum value: 1
+- Maximum value: 4094
+        - Range: 1 - 4094
+    - **etherchannel_interfaces** (`array`) - Etherchannel Interfaces (List - Object)
+
+Elements:
+- name (required)
+- port_type (required)
+- speed (required)
+- admin_s...
+      - **name** (`string`) **(required)** - Name (String)
+      - **port_type** (`string`) **(required)** - Port Type (String)
+- Allowed values: DATA, DATA_SHARING
+        - Allowed: `DATA`, `DATA_SHARING`
+      - **speed** (`string`) **(required)** - Speed (String)
+- Allowed values: AUTO, TEN_MBPS, HUNDRED_MBPS, ONE_GBPS, TEN_GBPS, TWENTY_FIVE_GBPS, FORTY_GBPS, HUNDRED...
+        - Allowed: `AUTO`, `TEN_MBPS`, `HUNDRED_MBPS`, `ONE_GBPS`, `TEN_GBPS`, `TWENTY_FIVE_GBPS`, `FORTY_GBPS`, `HUNDRED_GBPS`, `TWO_HUNDRED_GBPS`, `FOUR_HUNDRED_GBPS`, `DETECT_SFP`
+      - **admin_state** (`string`) - Admin State (String)
+- Default value: ENABLED
+- Allowed values: ENABLED, DISABLED
+        - Allowed: `ENABLED`, `DISABLED` | Default: `ENABLED`
+      - **auto_negotiation** (`boolean`) - Auto Negotiation (Boolean)
+- Default value: true
+        - Default: `true`
+      - **duplex** (`string`) - Duplex (String)
+- Allowed values: AUTO, FULL, HALF
+        - Allowed: `AUTO`, `FULL`, `HALF`
+      - **lacp_mode** (`string`) - Lacp Mode (String)
+- Allowed values: ACTIVE, PASSIVE, ON
+        - Allowed: `ACTIVE`, `PASSIVE`, `ON`
+      - **lacp_rate** (`string`) - Lacp Rate (String)
+- Allowed values: DEFAULT, FAST, NORMAL
+        - Allowed: `DEFAULT`, `FAST`, `NORMAL`
+      - **selected_interfaces** (`array`) - Selected Interfaces (List - String)
+    - **logical_devices** (`array`) - Logical Devices (List - Object)
+
+Elements:
+- name (required)
+- ftd_version (required)
+- ipv4_address
+- ipv4_netmask
+- ip...
+      - **name** (`string`) **(required)** - Name (String)
+        - Pattern: `^[a-zA-Z0-9-]{1,64}$`
+      - **ftd_version** (`string`) **(required)** - Ftd Version (String)
+      - **ipv4_address** (`string`) - Ipv4 Address (String)
+- IPv4 or IPv6 address
+      - **ipv4_netmask** (`string`) - Ipv4 Netmask (String)
+- IPv4 or IPv6 address
+      - **ipv4_gateway** (`string`) - Ipv4 Gateway (String)
+- IPv4 or IPv6 address
+      - **ipv6_address** (`string`) - IPv6 Address (String)
+      - **ipv6_prefix** (`string`) - IPv6 Prefix (String)
+      - **ipv6_gateway** (`string`) - IPv6 Gateway (String)
+      - **search_domain** (`string`) - Search Domain (String)
+      - **fqdn** (`string`) - FQDN (String)
+      - **firewall_mode** (`string`) **(required)** - Firewall Mode (String)
+- Allowed values: ROUTED, TRANSPARENT
+        - Allowed: `ROUTED`, `TRANSPARENT`
+      - **dns_servers** (`array`) - DNS Servers (List - String)
+      - **device_password** (`string`) **(required)** - Device Password (String)
+      - **admin_state** (`string`) - Admin State (String)
+- Default value: ENABLED
+- Allowed values: ENABLED, DISABLED
+        - Allowed: `ENABLED`, `DISABLED` | Default: `ENABLED`
+      - **permit_expert_mode** (`boolean`) - Permit Expert Mode (Boolean)
+      - **resource_profile** (`string`) **(required)** - Resource Profile (String)
+      - **assigned_interfaces** (`array`) **(required)** - Assigned Interfaces (List - String)
+      - **access_control_policy** (`string`) **(required)** - Access Control Policy (String)
+      - **platform_settings** (`string`) - Platform Settings (String)
+      - **licenses** (`array`) **(required)** - Licenses (List - String)
+  - **ftd_platform_settings** (`array`) - Ftd Platform Settings (List - Object)
+
+Elements:
+- name (required)
+- description
+- banner
+- http_access
+- icmp_access
+- ...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+ -]{1,64}$`
+    - **description** (`string`) - Description (String)
+- Default value:  
+- Maximum length: 255
+      - Default: ` ` | Length: 0 - 255
+    - **banner** (`object`) - Banner (Object)
+
+Elements:
+- text (required)
+      - **text** (`string`) **(required)** - Text (String)
+    - **http_access** (`object`) - Http Access (Object)
+
+Elements:
+- server_enabled
+- server_port
+- configurations
+      - **server_enabled** (`boolean`) - Server Enabled (Boolean)
+- Default value: true
+        - Default: `true`
+      - **server_port** (`integer`) - Server Port (Integer)
+- Default value: 443
+- Minimum value: 1
+- Maximum value: 65535
+        - Default: `443` | Range: 1 - 65535
+      - **configurations** (`array`) - Configurations (List - Object)
+
+Elements:
+- source_network_object (required)
+- interface_literals
+- interface_objects
+        - **source_network_object** (`string`) **(required)** - Source Network Object (String)
+        - **interface_literals** (`array`) - Interface Literals (List - String)
+        - **interface_objects** (`array`) - Interface Objects (List - String)
+    - **icmp_access** (`object`) - Icmp Access (Object)
+
+Elements:
+- rate_limit
+- burst_size
+- configurations
+      - **rate_limit** (`integer`) - Rate Limit (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 100
+        - Default: `1` | Range: 1 - 100
+      - **burst_size** (`integer`) - Burst Size (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 10
+        - Default: `1` | Range: 1 - 10
+      - **configurations** (`array`) - Configurations (List - Object)
+
+Elements:
+- action (required)
+- icmp_service_object (required)
+- source_network_object (...
+        - **action** (`string`) **(required)** - Action (String)
+- Allowed values: Permit, Deny
+          - Allowed: `Permit`, `Deny`
+        - **icmp_service_object** (`string`) **(required)** - Icmp Service Object (String)
+        - **source_network_object** (`string`) **(required)** - Source Network Object (String)
+        - **interface_literals** (`array`) - Interface Literals (List - String)
+        - **interface_objects** (`array`) - Interface Objects (List - String)
+    - **ssh_accesses** (`array`) - SSH Accesses (List - Object)
+
+Elements:
+- source_network_object (required)
+- interface_literals
+- interface_objects
+      - **source_network_object** (`string`) **(required)** - Source Network Object (String)
+      - **interface_literals** (`array`) - Interface Literals (List - String)
+      - **interface_objects** (`array`) - Interface Objects (List - String)
+    - **snmp** (`object`) - SNMP (Object)
+
+Elements:
+- server_enabled (required)
+- server_port
+- read_community
+- system_administrator
+- location
+- ...
+      - **server_enabled** (`boolean`) **(required)** - Server Enabled (Boolean)
+- Default value: true
+        - Default: `true`
+      - **server_port** (`integer`) - Server Port (Integer)
+- Default value: 161
+- Minimum value: 1
+- Maximum value: 65535
+        - Default: `161` | Range: 1 - 65535
+      - **read_community** (`string`) - Read Community (String)
+- Maximum length: 32
+        - Length: 0 - 32
+      - **system_administrator** (`string`) - System Administrator (String)
+- Maximum length: 127
+        - Length: 0 - 127
+      - **location** (`string`) - Location (String)
+- Maximum length: 127
+        - Length: 0 - 127
+      - **management_hosts** (`array`) - Management Hosts (List - Object)
+
+Elements:
+- network_object (required)
+- snmp_version (required)
+- username
+- read_comm...
+        - **network_object** (`string`) **(required)** - Network Object (String)
+        - **snmp_version** (`string`) **(required)** - SNMP Version (String)
+- Allowed values: SNMPv1, SNMPv2c, SNMPv3
+          - Allowed: `SNMPv1`, `SNMPv2c`, `SNMPv3`
+        - **username** (`string`) - Username (String)
+        - **read_community** (`string`) - Read Community (String)
+        - **poll** (`boolean`) - Poll (Boolean)
+- Default value: true
+          - Default: `true`
+        - **trap** (`boolean`) - Trap (Boolean)
+- Default value: true
+          - Default: `true`
+        - **trap_port** (`integer`) - Trap Port (Integer)
+- Default value: 162
+- Minimum value: 1
+- Maximum value: 65535
+          - Default: `162` | Range: 1 - 65535
+        - **use_management_interface** (`boolean`) - Use Management Interface (Boolean)
+        - **interface_literals** (`array`) - Interface Literals (List - String)
+        - **interface_objects** (`array`) - Interface Objects (List - String)
+      - **snmpv3_users** (`array`) - Snmpv3 Users (List - Object)
+
+Elements:
+- security_level (required)
+- username (required)
+- password_type
+- authenticati...
+        - **security_level** (`string`) **(required)** - Security Level (String)
+- Allowed values: Auth, NoAuth, Priv
+          - Allowed: `Auth`, `NoAuth`, `Priv`
+        - **username** (`string`) **(required)** - Username (String)
+- Maximum length: 32
+          - Length: 0 - 32
+        - **password_type** (`string`) - Password Type (String)
+- Allowed values: Clear, Encrypted
+          - Allowed: `Clear`, `Encrypted`
+        - **authentication_algorithm** (`string`) - Authentication Algorithm (String)
+- Allowed values: SHA, SHA224, SHA256, SHA384
+          - Allowed: `SHA`, `SHA224`, `SHA256`, `SHA384`
+        - **authentication_password** (`string`) - Authentication Password (String)
+- Maximum length: 256
+          - Length: 0 - 256
+        - **encryption_algorithm** (`string`) - Encryption Algorithm (String)
+- Allowed values: AES128, AES192, AES256
+          - Allowed: `AES128`, `AES192`, `AES256`
+        - **encryption_password** (`string`) - Encryption Password (String)
+- Maximum length: 256
+          - Length: 0 - 256
+      - **traps** (`object`) - Traps (Object)
+
+Elements:
+- syslog
+- authentication
+- link_up
+- link_down
+- cold_start
+- warm_start
+- field_replacement_...
+        - **syslog** (`boolean`) - Syslog (Boolean)
+- Default value: false
+          - Default: `false`
+        - **authentication** (`boolean`) - Authentication (Boolean)
+- Default value: true
+          - Default: `true`
+        - **link_up** (`boolean`) - Link Up (Boolean)
+- Default value: true
+          - Default: `true`
+        - **link_down** (`boolean`) - Link Down (Boolean)
+- Default value: true
+          - Default: `true`
+        - **cold_start** (`boolean`) - Cold Start (Boolean)
+- Default value: true
+          - Default: `true`
+        - **warm_start** (`boolean`) - Warm Start (Boolean)
+- Default value: true
+          - Default: `true`
+        - **field_replacement_unit_insert** (`boolean`) - Field Replacement Unit Insert (Boolean)
+- Default value: false
+          - Default: `false`
+        - **field_replacement_unit_delete** (`boolean`) - Field Replacement Unit Delete (Boolean)
+- Default value: false
+          - Default: `false`
+        - **configuration_change** (`boolean`) - Configuration Change (Boolean)
+- Default value: false
+          - Default: `false`
+        - **connection_limit_reached** (`boolean`) - Connection Limit Reached (Boolean)
+- Default value: false
+          - Default: `false`
+        - **nat_packet_discard** (`boolean`) - Nat Packet Discard (Boolean)
+- Default value: false
+          - Default: `false`
+        - **cpu_rising** (`boolean`) - Cpu Rising (Boolean)
+- Default value: false
+          - Default: `false`
+        - **cpu_rising_threshold** (`integer`) - Cpu Rising Threshold (Integer)
+- Default value: 70
+- Minimum value: 10
+- Maximum value: 94
+          - Default: `70` | Range: 10 - 94
+        - **cpu_rising_interval** (`integer`) - Cpu Rising Interval (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 60
+          - Default: `1` | Range: 1 - 60
+        - **memory_rising** (`boolean`) - Memory Rising (Boolean)
+- Default value: false
+          - Default: `false`
+        - **memory_rising_threshold** (`integer`) - Memory Rising Threshold (Integer)
+- Default value: 70
+- Minimum value: 50
+- Maximum value: 695
+          - Default: `70` | Range: 50 - 695
+        - **failover_state** (`boolean`) - Failover State (Boolean)
+- Default value: false
+          - Default: `false`
+        - **cluster_state** (`boolean`) - Cluster State (Boolean)
+- Default value: false
+          - Default: `false`
+        - **peer_flap** (`boolean`) - Peer Flap (Boolean)
+- Default value: false
+          - Default: `false`
+    - **syslog** (`object`) - Syslog (Object)
+
+Elements:
+- logging_setup
+- logging_destinations
+- email_setup
+- event_lists
+- rate_limits
+- settings
+-...
+      - **logging_setup** (`object`) - Logging Setup (Object)
+
+Elements:
+- logging_enabled
+- logging_on_failover_standby_unit_enabled
+- emblem_format
+- send_de...
+        - **logging_enabled** (`boolean`) - Logging Enabled (Boolean)
+- Default value: false
+          - Default: `false`
+        - **logging_on_failover_standby_unit_enabled** (`boolean`) - Logging On Failover Standby Unit Enabled (Boolean)
+- Default value: false
+          - Default: `false`
+        - **emblem_format** (`boolean`) - Emblem Format (Boolean)
+- Default value: false
+          - Default: `false`
+        - **send_debug_messages_as_syslog** (`boolean`) - Send Debug Messages AS Syslog (Boolean)
+- Default value: false
+          - Default: `false`
+        - **internal_buffer_memory_size** (`integer`) - Internal Buffer Memory Size (Integer)
+- Default value: 4096
+- Minimum value: 4096
+- Maximum value: 52428800
+          - Default: `4096` | Range: 4096 - 52428800
+        - **fmc_logging_mode** (`string`) **(required)** - Fmc Logging Mode (String)
+- Default value: VPN
+- Allowed values: OFF, ALL, VPN
+          - Allowed: `OFF`, `ALL`, `VPN` | Default: `VPN`
+        - **fmc_logging_level** (`string`) - Fmc Logging Level (String)
+- Default value: ERR
+- Allowed values: EMERG, ALERT, CRIT, ERR, WARNING, NOTICE, INFO, DEBUG
+          - Allowed: `EMERG`, `ALERT`, `CRIT`, `ERR`, `WARNING`, `NOTICE`, `INFO`, `DEBUG` | Default: `ERR`
+        - **ftp_server_host** (`string`) - Ftp Server Host (String)
+        - **ftp_server_username** (`string`) - Ftp Server Username (String)
+        - **ftp_server_path** (`string`) - Ftp Server Path (String)
+        - **ftp_server_password** (`string`) - Ftp Server Password (String)
+        - **flash_enabled** (`boolean`) - Flash Enabled (Boolean)
+- Default value: false
+          - Default: `false`
+        - **flash_maximum_space** (`integer`) - Flash Maximum Space (Integer)
+- Default value: 3076
+- Minimum value: 4
+- Maximum value: 8044176
+          - Default: `3076` | Range: 4 - 8044176
+        - **flash_minimum_free_space** (`integer`) - Flash Minimum Free Space (Integer)
+- Default value: 1024
+- Maximum value: 8044176
+          - Default: `1024` | Range: .. - 8044176
+      - **logging_destinations** (`array`) - Logging Destinations (List - Object)
+
+Elements:
+- destination (required)
+- global_event_class_filter_criteria (required)...
+        - **destination** (`string`) **(required)** - Destination (String)
+- Allowed values: INTERNAL_BUFFER, CONSOLE, SYSLOG_SERVERS, SNMP_TRAP, EMAIL, SSH_SESSION
+          - Allowed: `INTERNAL_BUFFER`, `CONSOLE`, `SYSLOG_SERVERS`, `SNMP_TRAP`, `EMAIL`, `SSH_SESSION`
+        - **global_event_class_filter_criteria** (`string`) **(required)** - Global Event Class Filter Criteria (String)
+- Allowed values: SEVERITY, EVENT_LIST, DISABLE
+          - Allowed: `SEVERITY`, `EVENT_LIST`, `DISABLE`
+        - **global_event_class_filter_value** (`string`) - Global Event Class Filter Value (String)
+        - **event_class_filters** (`array`) - Event Class Filters (List - Object)
+
+Elements:
+- class (required)
+- severity (required)
+          - **class** (`string`) **(required)** - Class (String)
+- Allowed values: AUTH, BRIDGE, CA, CONFIG, CSD, DAP, EAPOUDP, EIGRP, HA, IDS, IP, IPAA, IPS, NP, OSPF, R...
+            - Allowed: `AUTH`, `BRIDGE`, `CA`, `CONFIG`, `CSD`, `DAP`, `EAPOUDP`, `EIGRP`, `HA`, `IDS`, `IP`, `IPAA`, `IPS`, `NP`, `OSPF`, `... +16 more`
+          - **severity** (`string`) **(required)** - Severity (String)
+- Allowed values: EMERG, ALERT, CRIT, ERR, WARNING, NOTICE, INFO, DEBUG
+            - Allowed: `EMERG`, `ALERT`, `CRIT`, `ERR`, `WARNING`, `NOTICE`, `INFO`, `DEBUG`
+      - **email_setup** (`object`) - Email Setup (Object)
+
+Elements:
+- source_email_address (required)
+- destinations
+        - **source_email_address** (`string`) **(required)** - Source Email Address (String)
+        - **destinations** (`array`) - Destinations (List - Object)
+
+Elements:
+- email_addresses (required)
+- logging_level (required)
+          - **email_addresses** (`array`) **(required)** - Email Addresses (List - String)
+          - **logging_level** (`string`) **(required)** - Logging Level (String)
+- Allowed values: EMERG, ALERT, CRIT, ERR, WARNING, NOTICE, INFO, DEBUG
+            - Allowed: `EMERG`, `ALERT`, `CRIT`, `ERR`, `WARNING`, `NOTICE`, `INFO`, `DEBUG`
+      - **event_lists** (`array`) - Event Lists (List - Object)
+
+Elements:
+- name (required)
+- event_classes
+- message_ids
+        - **name** (`string`) **(required)** - Name (String)
+          - Pattern: `^[a-zA-Z0-9_ -]{1,64}$`
+        - **event_classes** (`array`) - Event Classes (List - Object)
+
+Elements:
+- class (required)
+- severity (required)
+          - **class** (`string`) **(required)** - Class (String)
+- Allowed values: ACCESS_LIST, APPLICATION_FIREWALL, AUTH, BOTNET_TRAFFIC_FILTERING, BRIDGE, CA, CARD_MAN...
+            - Allowed: `ACCESS_LIST`, `APPLICATION_FIREWALL`, `AUTH`, `BOTNET_TRAFFIC_FILTERING`, `BRIDGE`, `CA`, `CARD_MANAGEMENT`, `CLUSTERING`, `CONFIG`, `CSD`, `CTS`, `DAP`, `EAPOUDP`, `EIGRP`, `EMAIL`, `... +43 more`
+          - **severity** (`string`) **(required)** - Severity (String)
+- Allowed values: EMERG, ALERT, CRIT, ERR, WARNING, NOTICE, INFO, DEBUG
+            - Allowed: `EMERG`, `ALERT`, `CRIT`, `ERR`, `WARNING`, `NOTICE`, `INFO`, `DEBUG`
+        - **message_ids** (`array`) - Message Ids (List - String)
+      - **rate_limits** (`array`) - Rate Limits (List - Object)
+
+Elements:
+- type (required)
+- value (required)
+- number_of_messages (required)
+- interval
+        - **type** (`string`) **(required)** - Type (String)
+- Allowed values: LOG_LEVEL, SYSLOG_ID
+          - Allowed: `LOG_LEVEL`, `SYSLOG_ID`
+        - **value** (`string`) **(required)** - Value (String)
+        - **number_of_messages** (`integer`) **(required)** - Number Of Messages (Integer)
+- Minimum value: 1
+- Maximum value: 2147483647
+          - Range: 1 - 2147483647
+        - **interval** (`integer`) - Interval (Integer)
+- Minimum value: 1
+- Maximum value: 2147483647
+          - Range: 1 - 2147483647
+      - **settings** (`object`) - Settings (Object)
+
+Elements:
+- facility (required)
+- timestamp_format (required)
+- device_id_source
+- device_id_user_def...
+        - **facility** (`string`) **(required)** - Facility (String)
+- Default value: LOCAL4
+- Allowed values: LOCAL0, LOCAL1, LOCAL2, LOCAL3, LOCAL4, LOCAL5, LOCAL6, LOCA...
+          - Allowed: `LOCAL0`, `LOCAL1`, `LOCAL2`, `LOCAL3`, `LOCAL4`, `LOCAL5`, `LOCAL6`, `LOCAL7` | Default: `LOCAL4`
+        - **timestamp_format** (`string`) **(required)** - Timestamp Format (String)
+- Allowed values: RFC_5424, LEGACY
+          - Allowed: `RFC_5424`, `LEGACY`
+        - **device_id_source** (`string`) - Device ID Source (String)
+- Allowed values: INTERFACE, USERDEFINEDID, HOSTNAME
+          - Allowed: `INTERFACE`, `USERDEFINEDID`, `HOSTNAME`
+        - **device_id_user_defined** (`string`) - Device ID User Defined (String)
+        - **device_id_interface** (`string`) - Device ID Interface (String)
+        - **all_syslog_messages_enabled** (`boolean`) - All Syslog Messages Enabled (Boolean)
+- Default value: false
+          - Default: `false`
+        - **all_syslog_messages_logging_level** (`string`) - All Syslog Messages Logging Level (String)
+- Allowed values: EMERG, ALERT, CRIT, ERR, WARNING, NOTICE, INFO, DEBUG
+          - Allowed: `EMERG`, `ALERT`, `CRIT`, `ERR`, `WARNING`, `NOTICE`, `INFO`, `DEBUG`
+        - **syslog_ids** (`array`) - Syslog Ids (List - Object)
+
+Elements:
+- syslog_id (required)
+- logging_level
+- enabled
+          - **syslog_id** (`string`) **(required)** - Syslog ID (String)
+          - **logging_level** (`string`) - Logging Level (String)
+- Allowed values: EMERG, ALERT, CRIT, ERR, WARNING, NOTICE, INFO, DEBUG, DEFAULT
+            - Allowed: `EMERG`, `ALERT`, `CRIT`, `ERR`, `WARNING`, `NOTICE`, `INFO`, `DEBUG`, `DEFAULT`
+          - **enabled** (`boolean`) - Enabled (Boolean)
+- Default value: true
+            - Default: `true`
+      - **servers** (`object`) - Servers (Object)
+
+Elements:
+- allow_user_traffic_when_tcp_syslog_server_is_down
+- message_queue_size
+- servers
+        - **allow_user_traffic_when_tcp_syslog_server_is_down** (`boolean`) - Allow User Traffic When Tcp Syslog Server Is Down (Boolean)
+- Default value: true
+          - Default: `true`
+        - **message_queue_size** (`integer`) - Message Queue Size (Integer)
+- Default value: 512
+- Maximum value: 8192
+          - Default: `512` | Range: .. - 8192
+        - **servers** (`array`) - Servers (List - Object)
+
+Elements:
+- network_object (required)
+- protocol
+- port
+- emblem_format
+- secure_syslog
+- use_m...
+          - **network_object** (`string`) **(required)** - Network Object (String)
+          - **protocol** (`string`) - Protocol (String)
+- Default value: TCP
+- Allowed values: UDP, TCP
+            - Allowed: `UDP`, `TCP` | Default: `TCP`
+          - **port** (`integer`) - Port (Integer)
+- Default value: 1470
+- Minimum value: 1
+- Maximum value: 65535
+            - Default: `1470` | Range: 1 - 65535
+          - **emblem_format** (`boolean`) - Emblem Format (Boolean)
+- Default value: false
+            - Default: `false`
+          - **secure_syslog** (`boolean`) - Secure Syslog (Boolean)
+- Default value: false
+            - Default: `false`
+          - **use_management_interface** (`boolean`) - Use Management Interface (Boolean)
+          - **interface_literals** (`array`) - Interface Literals (List - String)
+          - **interface_objects** (`array`) - Interface Objects (List - String)
+    - **time_synchronization** (`object`) - Time Synchronization (Object)
+
+Elements:
+- mode (required)
+- ntp_servers
+      - **mode** (`string`) **(required)** - Mode (String)
+- Allowed values: SYNC_VIA_MGMT_CENTER_NTP, SYNC_VIA_NTP_SERVER
+        - Allowed: `SYNC_VIA_MGMT_CENTER_NTP`, `SYNC_VIA_NTP_SERVER`
+      - **ntp_servers** (`array`) - NTP Servers (List - String)
+- **policies** (`object`) - Policies (Object)
+
+Elements:
+- access_control_policies
+- ftd_nat_policies
+- intrusion_policies
+- file_policies
+- prefilt...
+  - **access_control_policies** (`array`) - Access Control Policies (List - Object)
+
+Elements:
+- name (required)
+- description
+- default_action
+- base_intrusion_pol...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_ -\.]{1,}$`
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **default_action** (`string`) - Default Action (String)
+- Default value: BLOCK
+- Allowed values: BLOCK, TRUST, PERMIT, NETWORK_DISCOVERY, INHERIT_FROM_P...
+      - Allowed: `BLOCK`, `TRUST`, `PERMIT`, `NETWORK_DISCOVERY`, `INHERIT_FROM_PARENT` | Default: `BLOCK`
+    - **base_intrusion_policy** (`string`) - Base Intrusion Policy (String)
+    - **base_variable_set** (`string`) - Base Variable Set (String)
+    - **log_connection_begin** (`boolean`) - Log Connection Begin (Boolean)
+    - **log_connection_end** (`boolean`) - Log Connection End (Boolean)
+    - **send_events_to_fmc** (`boolean`) - Send Events To Fmc (Boolean)
+- Default value: false
+      - Default: `false`
+    - **send_syslog** (`boolean`) - Send Syslog (Boolean)
+- Default value: false
+      - Default: `false`
+    - **syslog_severity** (`string`) - Syslog Severity (String)
+- Allowed values: ALERT, CRIT, DEBUG, EMERG, ERR, INFO, NOTICE, WARNING
+      - Allowed: `ALERT`, `CRIT`, `DEBUG`, `EMERG`, `ERR`, `INFO`, `NOTICE`, `WARNING`
+    - **snmp_alert** (`string`) - SNMP Alert (String)
+    - **syslog_alert** (`string`) - Syslog Alert (String)
+    - **prefilter_policy** (`string`) - Prefilter Policy (String)
+    - **categories** (`array`) - Categories (List - Object)
+
+Elements:
+- name (required)
+- section
+      - **name** (`string`) **(required)** - Name (String)
+        - Pattern: `^[^|,.$#;{}=<>]{1,29}$`
+      - **section** (`string`) - Section (String)
+- Allowed values: mandatory, default
+        - Allowed: `mandatory`, `default`
+    - **access_rules** (`array`) - Access Rules (List - Object)
+
+Elements:
+- name (required)
+- action (required)
+- applications
+- application_filter_object...
+      - **name** (`string`) **(required)** - Name (String)
+- Minimum length: 1
+- Maximum length: 50
+        - Length: 1 - 50
+      - **action** (`string`) **(required)** - Action (String)
+- Allowed values: ALLOW, TRUST, BLOCK, MONITOR, BLOCK_RESET, BLOCK_INTERACTIVE, BLOCK_RESET_INTERACTIVE
+        - Allowed: `ALLOW`, `TRUST`, `BLOCK`, `MONITOR`, `BLOCK_RESET`, `BLOCK_INTERACTIVE`, `BLOCK_RESET_INTERACTIVE`
+      - **applications** (`array`) - Applications (List - String)
+      - **application_filter_objects** (`array`) - Application Filter Objects (List - String)
+      - **category** (`string`) - Category (String)
+        - Pattern: `^[^|,.$#;{}=<>]{1,29}$`
+      - **destination_dynamic_objects** (`array`) - Destination Dynamic Objects (List - String)
+      - **destination_geolocations** (`array`) - Destination Geolocations (List - String)
+      - **destination_network_literals** (`array`) - Destination Network Literals (List - String)
+      - **destination_network_objects** (`array`) - Destination Network Objects (List - String)
+      - **destination_port_literals** (`array`) - Destination Port Literals (List - Object)
+
+Elements:
+- protocol (required)
+- port
+- icmp_type
+- icmp_code
+        - **protocol** (`string`) **(required)** - Protocol (String)
+- Allowed values: ALL, ICMP, IGMP, TCP, UDP, RDP, GRE, ESP, AH, ETHERIP
+          - Allowed: `ALL`, `ICMP`, `IGMP`, `TCP`, `UDP`, `RDP`, `GRE`, `ESP`, `AH`, `ETHERIP`
+        - **port** (`object`) - Port (String, Integer)
+        - **icmp_type** (`object`) - Icmp Type (String, Integer)
+        - **icmp_code** (`integer`) - Icmp Code (Integer)
+- Maximum value: 16
+          - Range: .. - 16
+      - **destination_port_objects** (`array`) - Destination Port Objects (List - String)
+      - **destination_sgts** (`array`) - Destination SGTs (List - String)
+      - **destination_zones** (`array`) - Destination Zones (List - String)
+      - **enabled** (`boolean`) - Enabled (Boolean)
+- Default value: true
+        - Default: `true`
+      - **endpoint_device_types** (`array`) - Endpoint Device Types (List - String)
+      - **file_policy** (`string`) - File Policy (String)
+      - **intrusion_policy** (`string`) - Intrusion Policy (String)
+      - **log_connection_begin** (`boolean`) - Log Connection Begin (Boolean)
+      - **log_connection_end** (`boolean`) - Log Connection End (Boolean)
+      - **log_files** (`boolean`) - Log Files (Boolean)
+      - **section** (`string`) - Section (String)
+- Allowed values: mandatory, default
+        - Allowed: `mandatory`, `default`
+      - **send_events_to_fmc** (`boolean`) - Send Events To Fmc (Boolean)
+      - **send_syslog** (`boolean`) - Send Syslog (Boolean)
+- Default value: false
+        - Default: `false`
+      - **snmp_alert** (`string`) - SNMP Alert (String)
+      - **source_dynamic_objects** (`array`) - Source Dynamic Objects (List - String)
+      - **source_geolocations** (`array`) - Source Geolocations (List - String)
+      - **source_network_literals** (`array`) - Source Network Literals (List - String)
+      - **source_network_objects** (`array`) - Source Network Objects (List - String)
+      - **source_port_literals** (`array`) - Source Port Literals (List - Object)
+
+Elements:
+- protocol (required)
+- port
+        - **protocol** (`string`) **(required)** - Protocol (String)
+- Allowed values: TCP, UDP
+          - Allowed: `TCP`, `UDP`
+        - **port** (`object`) - Port (String, Integer)
+      - **source_port_objects** (`array`) - Source Port Objects (List - String)
+      - **source_sgts** (`array`) - Source SGTs (List - String)
+      - **source_zones** (`array`) - Source Zones (List - String)
+      - **syslog_alert** (`string`) - Syslog Alert (String)
+      - **syslog_severity** (`string`) - Syslog Severity (String)
+- Allowed values: ALERT, CRIT, DEBUG, EMERG, ERR, INFO, NOTICE, WARNING
+        - Allowed: `ALERT`, `CRIT`, `DEBUG`, `EMERG`, `ERR`, `INFO`, `NOTICE`, `WARNING`
+      - **url_objects** (`array`) - Url Objects (List - String)
+      - **url_literals** (`array`) - Url Literals (List - String)
+      - **variable_set** (`string`) - Variable Set (String)
+      - **time_range** (`string`) - Time Range (String)
+      - **vlan_tag_objects** (`array`) - Vlan Tag Objects (List - String)
+      - **vlan_tag_literals** (`array`) - Vlan Tag Literals (List - Object)
+
+Elements:
+- start_tag (required)
+- end_tag
+        - **start_tag** (`integer`) **(required)** - Start Tag (Integer)
+- Minimum value: 1
+- Maximum value: 4095
+          - Range: 1 - 4095
+        - **end_tag** (`integer`) - End Tag (Integer)
+- Minimum value: 1
+- Maximum value: 4095
+          - Range: 1 - 4095
+  - **ftd_nat_policies** (`array`) - Ftd Nat Policies (List - Object)
+
+Elements:
+- name (required)
+- description
+- auto_nat_rules
+- manual_nat_rules
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_ -.]{1,64}$`
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **auto_nat_rules** (`array`) - Auto Nat Rules (List - Object)
+
+Elements:
+- nat_type (required)
+- destination_interface
+- fall_through
+- ipv6
+- net_to_n...
+      - **nat_type** (`string`) **(required)** - Nat Type (String)
+- Allowed values: STATIC, DYNAMIC
+        - Allowed: `STATIC`, `DYNAMIC`
+      - **destination_interface** (`string`) - Destination Interface (String)
+      - **fall_through** (`boolean`) - Fall Through (Boolean)
+- Default value: false
+        - Default: `false`
+      - **ipv6** (`boolean`) - IPv6 (Boolean)
+- Default value: false
+        - Default: `false`
+      - **net_to_net** (`boolean`) - Net To Net (Boolean)
+- Default value: false
+        - Default: `false`
+      - **no_proxy_arp** (`boolean`) - No Proxy ARP (Boolean)
+- Default value: false
+        - Default: `false`
+      - **original_network** (`string`) **(required)** - Original Network (String)
+      - **original_port** (`integer`) - Original Port (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+        - Range: 1 - 65535
+      - **route_lookup** (`boolean`) - Route Lookup (Boolean)
+- Default value: false
+        - Default: `false`
+      - **protocol** (`string`) - Protocol (String)
+- Allowed values: TCP, UDP
+        - Allowed: `TCP`, `UDP`
+      - **source_interface** (`string`) - Source Interface (String)
+      - **translate_dns** (`boolean`) - Translate DNS (Boolean)
+- Default value: false
+        - Default: `false`
+      - **translated_network** (`string`) - Translated Network (String)
+      - **translated_network_is_destination_interface** (`boolean`) - Translated Network Is Destination Interface (Boolean)
+- Default value: true
+        - Default: `true`
+      - **translated_port** (`integer`) - Translated Port (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+        - Range: 1 - 65535
+      - **pat_block_allocation** (`boolean`) - Pat Block Allocation (Boolean)
+      - **pat_extended_table** (`boolean`) - Pat Extended Table (Boolean)
+      - **pat_flat_port_range** (`boolean`) - Pat Flat Port Range (Boolean)
+      - **pat_include_reserved_ports** (`boolean`) - Pat Include Reserved Ports (Boolean)
+      - **pat_round_robin_allocation** (`boolean`) - Pat Round Robin Allocation (Boolean)
+      - **pat_use_interface_address** (`boolean`) - Pat Use Interface Address (Boolean)
+      - **pat_address** (`string`) - Pat Address (String)
+    - **manual_nat_rules** (`array`) - Manual Nat Rules (List - Object)
+
+Elements:
+- nat_type (required)
+- section (required)
+- description
+- destination_inter...
+      - **nat_type** (`string`) **(required)** - Nat Type (String)
+- Allowed values: STATIC, DYNAMIC
+        - Allowed: `STATIC`, `DYNAMIC`
+      - **section** (`string`) **(required)** - Section (String)
+- Allowed values: after_auto, before_auto, AFTER_AUTO, BEFORE_AUTO
+        - Allowed: `after_auto`, `before_auto`, `AFTER_AUTO`, `BEFORE_AUTO`
+      - **description** (`string`) - Description (String)
+- Maximum length: 255
+        - Length: 0 - 255
+      - **destination_interface** (`string`) - Destination Interface (String)
+      - **enabled** (`boolean`) - Enabled (Boolean)
+- Default value: true
+        - Default: `true`
+      - **fall_through** (`boolean`) - Fall Through (Boolean)
+- Default value: false
+        - Default: `false`
+      - **interface_in_original_destination** (`boolean`) - Interface In Original Destination (Boolean)
+- Default value: false
+        - Default: `false`
+      - **interface_in_translated_source** (`boolean`) - Interface In Translated Source (Boolean)
+- Default value: true
+        - Default: `true`
+      - **ipv6** (`boolean`) - IPv6 (Boolean)
+- Default value: false
+        - Default: `false`
+      - **net_to_net** (`boolean`) - Net To Net (Boolean)
+- Default value: false
+        - Default: `false`
+      - **no_proxy_arp** (`boolean`) - No Proxy ARP (Boolean)
+- Default value: false
+        - Default: `false`
+      - **original_destination** (`string`) - Original Destination (String)
+      - **original_destination_port** (`string`) - Original Destination Port (String)
+      - **original_source** (`string`) - Original Source (String)
+      - **original_source_port** (`string`) - Original Source Port (String)
+      - **route_lookup** (`boolean`) - Route Lookup (Boolean)
+- Default value: false
+        - Default: `false`
+      - **source_interface** (`string`) - Source Interface (String)
+      - **translate_dns** (`boolean`) - Translate DNS (Boolean)
+- Default value: false
+        - Default: `false`
+      - **translated_destination** (`string`) - Translated Destination (String)
+      - **translated_destination_port** (`string`) - Translated Destination Port (String)
+      - **translated_source** (`string`) - Translated Source (String)
+      - **translated_source_port** (`string`) - Translated Source Port (String)
+      - **unidirectional** (`boolean`) - Unidirectional (Boolean)
+- Default value: false
+        - Default: `false`
+      - **pat_block_allocation** (`boolean`) - Pat Block Allocation (Boolean)
+      - **pat_extended_table** (`boolean`) - Pat Extended Table (Boolean)
+      - **pat_flat_port_range** (`boolean`) - Pat Flat Port Range (Boolean)
+      - **pat_include_reserved_ports** (`boolean`) - Pat Include Reserved Ports (Boolean)
+      - **pat_round_robin_allocation** (`boolean`) - Pat Round Robin Allocation (Boolean)
+      - **pat_use_interface_address** (`boolean`) - Pat Use Interface Address (Boolean)
+      - **pat_address** (`string`) - Pat Address (String)
+  - **intrusion_policies** (`array`) - Intrusion Policies (List - Object)
+
+Elements:
+- name (required)
+- inspection_mode
+- base_policy (required)
+- description
+    - **name** (`string`) **(required)** - Name (String)
+- Minimum length: 1
+- Maximum length: 50
+      - Length: 1 - 50
+    - **inspection_mode** (`string`) - Inspection Mode (String)
+- Default value: PREVENTION
+- Allowed values: DETECTION, PREVENTION
+      - Allowed: `DETECTION`, `PREVENTION` | Default: `PREVENTION`
+    - **base_policy** (`string`) **(required)** - Base Policy (String)
+- Minimum length: 1
+- Maximum length: 50
+      - Length: 1 - 50
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+  - **file_policies** (`array`) - File Policies (List - Object)
+
+Elements:
+- name (required)
+- block_encrypted_archives
+- block_uninspectable_archives
+- c...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+ -]{1,64}$`
+    - **block_encrypted_archives** (`boolean`) - Block Encrypted Archives (Boolean)
+- Default value: false
+      - Default: `false`
+    - **block_uninspectable_archives** (`boolean`) - Block Uninspectable Archives (Boolean)
+- Default value: false
+      - Default: `false`
+    - **clean_list** (`boolean`) - Clean List (Boolean)
+- Default value: true
+      - Default: `true`
+    - **custom_detection_list** (`boolean`) - Custom Detection List (Boolean)
+- Default value: true
+      - Default: `true`
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **first_time_file_analysis** (`boolean`) - First Time File Analysis (Boolean)
+- Default value: true
+      - Default: `true`
+    - **inspect_archives** (`boolean`) - Inspect Archives (Boolean)
+- Default value: false
+      - Default: `false`
+    - **max_archive_depth** (`integer`) - Max Archive Depth (Integer)
+- Default value: 2
+- Minimum value: 1
+- Maximum value: 3
+      - Default: `2` | Range: 1 - 3
+    - **threat_score** (`string`) - Threat Score (String)
+- Default value: DISABLED
+- Allowed values: DISABLED, MEDIUM, High, VERY_HIGH
+      - Allowed: `DISABLED`, `MEDIUM`, `High`, `VERY_HIGH` | Default: `DISABLED`
+    - **file_rules** (`array`) - File Rules (List - Object)
+
+Elements:
+- action (required)
+- application_protocol (required)
+- direction_of_transfer (req...
+      - **action** (`string`) **(required)** - Action (String)
+- Allowed values: DETECT, BLOCK_WITH_RESET, DETECT_MALWARE, BLOCK_MALWARE_WITH_RESET, BLOCK_MALWARE
+        - Allowed: `DETECT`, `BLOCK_WITH_RESET`, `DETECT_MALWARE`, `BLOCK_MALWARE_WITH_RESET`, `BLOCK_MALWARE`
+      - **application_protocol** (`string`) **(required)** - Application Protocol (String)
+- Allowed values: ANY, HTTP, SMTP, IMAP, POP3, FTP, SMB
+        - Allowed: `ANY`, `HTTP`, `SMTP`, `IMAP`, `POP3`, `FTP`, `SMB`
+      - **direction_of_transfer** (`string`) **(required)** - Direction Of Transfer (String)
+- Allowed values: ANY, UPLOAD, DOWNLOAD
+        - Allowed: `ANY`, `UPLOAD`, `DOWNLOAD`
+      - **file_categories** (`array`) - File Categories (List - String)
+      - **file_types** (`array`) - File Types (List - String)
+      - **store_files** (`array`) - Store Files (List - String)
+  - **prefilter_policies** (`array`) - Prefilter Policies (List - Object)
+
+Elements:
+- name (required)
+- description
+- default_action
+- log_connection_begin
+- ...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+ -]{1,64}$`
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **default_action** (`string`) - Default Action (String)
+- Default value: ANALYZE_TUNNELS
+- Allowed values: BLOCK_TUNNELS, ANALYZE_TUNNELS
+      - Allowed: `BLOCK_TUNNELS`, `ANALYZE_TUNNELS` | Default: `ANALYZE_TUNNELS`
+    - **log_connection_begin** (`boolean`) - Log Connection Begin (Boolean)
+    - **log_connection_end** (`boolean`) - Log Connection End (Boolean)
+    - **send_events_to_fmc** (`boolean`) - Send Events To Fmc (Boolean)
+    - **snmp_alert** (`string`) - SNMP Alert (String)
+    - **syslog_alert** (`string`) - Syslog Alert (String)
+    - **rules** (`array`) - Rules (List - Object)
+
+Elements:
+- name (required)
+- action (required)
+- rule_type (required)
+- bidirectional
+- destinat...
+      - **name** (`string`) **(required)** - Name (String)
+- Minimum length: 1
+- Maximum length: 50
+        - Length: 1 - 50
+      - **action** (`string`) **(required)** - Action (String)
+- Allowed values: FASTPATH, ANALYZE, BLOCK
+        - Allowed: `FASTPATH`, `ANALYZE`, `BLOCK`
+      - **rule_type** (`string`) **(required)** - Rule Type (String)
+- Allowed values: PREFILTER, TUNNEL
+        - Allowed: `PREFILTER`, `TUNNEL`
+      - **bidirectional** (`boolean`) - Bidirectional (Boolean)
+- Default value: false
+        - Default: `false`
+      - **destination_interfaces** (`array`) - Destination Interfaces (List - String)
+      - **destination_network_literals** (`array`) - Destination Network Literals (List - String)
+      - **destination_network_objects** (`array`) - Destination Network Objects (List - String)
+      - **destination_port_literals** (`array`) - Destination Port Literals (List - Object)
+
+Elements:
+- port
+- protocol (required)
+- icmp_type
+- icmp_code
+        - **port** (`object`) - Port (String, Integer)
+        - **protocol** (`string`) **(required)** - Protocol (String)
+- Allowed values: ALL, ICMP, IGMP, TCP, UDP, RDP, GRE, ESP, AH
+          - Allowed: `ALL`, `ICMP`, `IGMP`, `TCP`, `UDP`, `RDP`, `GRE`, `ESP`, `AH`
+        - **icmp_type** (`object`) - Icmp Type (String, Integer)
+        - **icmp_code** (`integer`) - Icmp Code (Integer)
+- Maximum value: 16
+          - Range: .. - 16
+      - **destination_port_objects** (`array`) - Destination Port Objects (List - String)
+      - **enabled** (`boolean`) - Enabled (Boolean)
+- Default value: true
+        - Default: `true`
+      - **encapsulation_ports** (`array`) - Encapsulation Ports (List - String)
+      - **log_connection_begin** (`boolean`) - Log Connection Begin (Boolean)
+      - **log_connection_end** (`boolean`) - Log Connection End (Boolean)
+      - **send_events_to_fmc** (`boolean`) - Send Events To Fmc (Boolean)
+      - **send_syslog** (`boolean`) - Send Syslog (Boolean)
+      - **snmp_alert** (`string`) - SNMP Alert (String)
+      - **source_interfaces** (`array`) - Source Interfaces (List - String)
+      - **source_network_literals** (`array`) - Source Network Literals (List - String)
+      - **source_network_objects** (`array`) - Source Network Objects (List - String)
+      - **source_port_literals** (`array`) - Source Port Literals (List - Object)
+
+Elements:
+- port
+- protocol (required)
+        - **port** (`object`) - Port (String, Integer)
+        - **protocol** (`string`) **(required)** - Protocol (String)
+- Allowed values: TCP, UDP
+          - Allowed: `TCP`, `UDP`
+      - **source_port_objects** (`array`) - Source Port Objects (List - String)
+      - **syslog_alert** (`string`) - Syslog Alert (String)
+      - **syslog_severity** (`string`) - Syslog Severity (String)
+- Allowed values: ALERT, CRIT, DEBUG, EMERG, ERR, INFO, NOTICE, WARNING
+        - Allowed: `ALERT`, `CRIT`, `DEBUG`, `EMERG`, `ERR`, `INFO`, `NOTICE`, `WARNING`
+      - **time_range** (`string`) - Time Range (String)
+      - **tunnel_zone** (`string`) - Tunnel Zone (String)
+      - **vlan_tag_literals** (`array`) - Vlan Tag Literals (List - Object)
+
+Elements:
+- start_tag (required)
+- end_tag
+        - **start_tag** (`integer`) **(required)** - Start Tag (Integer)
+- Minimum value: 1
+- Maximum value: 4095
+          - Range: 1 - 4095
+        - **end_tag** (`integer`) - End Tag (Integer)
+- Minimum value: 1
+- Maximum value: 4095
+          - Range: 1 - 4095
+      - **vlan_tag_objects** (`array`) - Vlan Tag Objects (List - String)
+  - **network_analysis_policies** (`array`) - Network Analysis Policies (List - Object)
+
+Elements:
+- name (required)
+- base_policy (required)
+- inspection_mode
+- desc...
+    - **name** (`string`) **(required)** - Name (String)
+- Minimum length: 1
+- Maximum length: 50
+      - Length: 1 - 50
+    - **base_policy** (`string`) **(required)** - Base Policy (String)
+- Allowed values: Balanced Security and Connectivity, Connectivity Over Security, Maximum Detection...
+      - Allowed: `Balanced Security and Connectivity`, `Connectivity Over Security`, `Maximum Detection`, `Security Over Connectivity`
+    - **inspection_mode** (`string`) - Inspection Mode (String)
+- Default value: PREVENTION
+- Allowed values: DETECTION, PREVENTION
+      - Allowed: `DETECTION`, `PREVENTION` | Default: `PREVENTION`
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+  - **health_policies** (`array`) - Health Policies (List - Object)
+
+Elements:
+- name (required)
+- description
+- policy_type (required)
+- is_default_policy
+...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+ -]{1,64}$`
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **policy_type** (`string`) **(required)** - Policy Type (String)
+- Default value: DevicePolicy
+- Allowed values: DevicePolicy
+      - Allowed: `DevicePolicy` | Default: `DevicePolicy`
+    - **is_default_policy** (`boolean`) - Is Default Policy (Boolean)
+- Default value: false
+      - Default: `false`
+    - **health_module_run_time_interval** (`integer`) - Health Module Run Time Interval (Integer)
+- Default value: 5
+- Minimum value: 5
+- Maximum value: 60
+      - Default: `5` | Range: 5 - 60
+    - **metric_collection_interval** (`integer`) - Metric Collection Interval (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 60
+      - Default: `1` | Range: 1 - 60
+    - **health_modules** (`array`) - Health Modules (List - Object)
+
+Elements:
+- name (required)
+- enabled
+- type (required)
+- alert_severity
+- critical_thre...
+      - **name** (`string`) **(required)** - Name (String)
+- Allowed values: hm_disk_status, hm_asp_drop, hm_tds, hm_db, hm_conn_status_sse, hm_is5800_powersupply, h...
+        - Allowed: `hm_disk_status`, `hm_asp_drop`, `hm_tds`, `hm_db`, `hm_conn_status_sse`, `hm_is5800_powersupply`, `hm_card_reset`, `hm_ntp_server`, `hm_threat_grid_amp`, `hm_ftd_ha`, `hm_talosagent`, `hm_conn_status_amp`, `hm_snort_stats`, `hm_critical_process`, `hm_fsic`, `... +30 more`
+      - **enabled** (`boolean`) - Enabled (Boolean)
+- Default value: true
+        - Default: `true`
+      - **type** (`string`) **(required)** - Type (String)
+- Allowed values: FTD, FMC_FTD, SENSOR, FMC
+        - Allowed: `FTD`, `FMC_FTD`, `SENSOR`, `FMC`
+      - **alert_severity** (`string`) - Alert Severity (String)
+- Allowed values: Critical, Major, Warning, Minor, Info
+        - Allowed: `Critical`, `Major`, `Warning`, `Minor`, `Info`
+      - **critical_threshold** (`integer`) - Critical Threshold (Integer)
+- Minimum value: 1
+- Maximum value: 99
+        - Range: 1 - 99
+      - **warning_threshold** (`integer`) - Warning Threshold (Integer)
+- Minimum value: 1
+- Maximum value: 99
+        - Range: 1 - 99
+      - **alert_configs** (`array`) - Alert Configs (List - Object)
+
+Elements:
+- name (required)
+- enabled
+- thresholds
+        - **name** (`string`) **(required)** - Name (String)
+        - **enabled** (`boolean`) - Enabled (Boolean)
+- Default value: true
+          - Default: `true`
+        - **thresholds** (`array`) - Thresholds (List - Object)
+
+Elements:
+- type (required)
+- threshold (required)
+          - **type** (`string`) **(required)** - Type (String)
+- Allowed values: red, yellow
+            - Allowed: `red`, `yellow`
+          - **threshold** (`integer`) **(required)** - Threshold (Integer)
+- Minimum value: 1
+- Maximum value: 99
+            - Range: 1 - 99
+      - **custom_thresholds** (`array`) - Custom Thresholds (List - Object)
+
+Elements:
+- type (required)
+- threshold (required)
+        - **type** (`string`) **(required)** - Type (String)
+- Allowed values: Red-FC, Yellow-FC
+          - Allowed: `Red-FC`, `Yellow-FC`
+        - **threshold** (`integer`) **(required)** - Threshold (Integer)
+- Minimum value: 1
+- Maximum value: 99
+          - Range: 1 - 99
+- **objects** (`object`) - Objects (Object)
+
+Elements:
+- hosts
+- networks
+- ranges
+- fqdns
+- network_groups
+- urls
+- url_groups
+- ports
+- icmpv4s
+-...
+  - **hosts** (`array`) - Hosts (List - Object)
+
+Elements:
+- name (required)
+- ip (required)
+- description
+- overridable
+- overrides
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+-]{1,64}$`
+    - **ip** (`string`) **(required)** - IP (String)
+- IPv4 or IPv6 address
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **overridable** (`boolean`) - Overridable (Boolean)
+- Default value: false
+      - Default: `false`
+    - **overrides** (`array`) - Overrides (List - Object)
+
+Elements:
+- ip (required)
+- description
+- target (required)
+- target_type (required)
+      - **ip** (`string`) **(required)** - IP (String)
+- IPv4 or IPv6 address
+      - **description** (`string`) - Description (String)
+- Maximum length: 255
+        - Length: 0 - 255
+      - **target** (`string`) **(required)** - Target (String)
+      - **target_type** (`string`) **(required)** - Target Type (String)
+- Allowed values: Device, Domain
+        - Allowed: `Device`, `Domain`
+  - **networks** (`array`) - Networks (List - Object)
+
+Elements:
+- name (required)
+- prefix (required)
+- description
+- overridable
+- overrides
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+-]{1,64}$`
+    - **prefix** (`string`) **(required)** - Prefix (String)
+- IPv4 or IPv6 address
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **overridable** (`boolean`) - Overridable (Boolean)
+- Default value: false
+      - Default: `false`
+    - **overrides** (`array`) - Overrides (List - Object)
+
+Elements:
+- prefix (required)
+- description
+- target (required)
+- target_type (required)
+      - **prefix** (`string`) **(required)** - Prefix (String)
+- IPv4 or IPv6 address
+      - **description** (`string`) - Description (String)
+- Maximum length: 255
+        - Length: 0 - 255
+      - **target** (`string`) **(required)** - Target (String)
+      - **target_type** (`string`) **(required)** - Target Type (String)
+- Allowed values: Device, Domain
+        - Allowed: `Device`, `Domain`
+  - **ranges** (`array`) - Ranges (List - Object)
+
+Elements:
+- name (required)
+- ip_range (required)
+- description
+- overridable
+- overrides
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+-]{1,64}$`
+    - **ip_range** (`string`) **(required)** - IP Range (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **overridable** (`boolean`) - Overridable (Boolean)
+- Default value: false
+      - Default: `false`
+    - **overrides** (`array`) - Overrides (List - Object)
+
+Elements:
+- ip_range (required)
+- description
+- target (required)
+- target_type (required)
+      - **ip_range** (`string`) **(required)** - IP Range (String)
+      - **description** (`string`) - Description (String)
+- Maximum length: 255
+        - Length: 0 - 255
+      - **target** (`string`) **(required)** - Target (String)
+      - **target_type** (`string`) **(required)** - Target Type (String)
+- Allowed values: Device, Domain
+        - Allowed: `Device`, `Domain`
+  - **fqdns** (`array`) - Fqdns (List - Object)
+
+Elements:
+- name (required)
+- fqdn (required)
+- dns_resolution
+- description
+- overridable
+- over...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+-]{1,64}$`
+    - **fqdn** (`string`) **(required)** - FQDN (String)
+    - **dns_resolution** (`string`) - DNS Resolution (String)
+- Default value: IPV4_AND_IPV6
+- Allowed values: IPV4_ONLY, IPV6_ONLY, IPV4_AND_IPV6
+      - Allowed: `IPV4_ONLY`, `IPV6_ONLY`, `IPV4_AND_IPV6` | Default: `IPV4_AND_IPV6`
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **overridable** (`boolean`) - Overridable (Boolean)
+- Default value: false
+      - Default: `false`
+    - **overrides** (`array`) - Overrides (List - Object)
+
+Elements:
+- fqdn (required)
+- description
+- target (required)
+- target_type (required)
+      - **fqdn** (`string`) **(required)** - FQDN (String)
+      - **description** (`string`) - Description (String)
+- Maximum length: 255
+        - Length: 0 - 255
+      - **target** (`string`) **(required)** - Target (String)
+      - **target_type** (`string`) **(required)** - Target Type (String)
+- Allowed values: Device, Domain
+        - Allowed: `Device`, `Domain`
+  - **network_groups** (`array`) - Network Groups (List - Object)
+
+Elements:
+- name (required)
+- description
+- objects
+- literals
+- overridable
+- overrides
+    - **name** (`string`) **(required)** - Name (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **objects** (`array`) - Objects (List - String)
+    - **literals** (`array`) - Literals (List - String)
+    - **overridable** (`boolean`) - Overridable (Boolean)
+- Default value: false
+      - Default: `false`
+    - **overrides** (`array`) - Overrides (List - Object)
+
+Elements:
+- objects
+- literals
+- description
+- target (required)
+- target_type (required)
+      - **objects** (`array`) - Objects (List - String)
+      - **literals** (`array`) - Literals (List - String)
+      - **description** (`string`) - Description (String)
+- Maximum length: 255
+        - Length: 0 - 255
+      - **target** (`string`) **(required)** - Target (String)
+      - **target_type** (`string`) **(required)** - Target Type (String)
+- Allowed values: Device, Domain
+        - Allowed: `Device`, `Domain`
+  - **urls** (`array`) - URLs (List - Object)
+
+Elements:
+- name (required)
+- url (required)
+- description
+- overridable
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+-]{1,128}$`
+    - **url** (`string`) **(required)** - Url (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **overridable** (`boolean`) - Overridable (Boolean)
+- Default value: false
+      - Default: `false`
+  - **url_groups** (`array`) - Url Groups (List - Object)
+
+Elements:
+- name (required)
+- description
+- urls
+- literals
+- overridable
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+-]{1,64}$`
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **urls** (`array`) - URLs (List - String)
+    - **literals** (`array`) - Literals (List - String)
+    - **overridable** (`boolean`) - Overridable (Boolean)
+- Default value: false
+      - Default: `false`
+  - **ports** (`array`) - Ports (List - Object)
+
+Elements:
+- name (required)
+- protocol (required)
+- port
+- description
+- overridable
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+-]{1,128}$`
+    - **protocol** (`string`) **(required)** - Protocol (String)
+- Allowed values: TCP, UDP, ESP, ETHERIP, AH
+      - Allowed: `TCP`, `UDP`, `ESP`, `ETHERIP`, `AH`
+    - **port** (`object`) - Port (Integer, String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **overridable** (`boolean`) - Overridable (Boolean)
+- Default value: false
+      - Default: `false`
+  - **icmpv4s** (`array`) - Icmpv4S (List - Object)
+
+Elements:
+- name (required)
+- icmp_type
+- code
+- description
+- overridable
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+-]{1,128}$`
+    - **icmp_type** (`object`) - Icmp Type (String, Integer)
+    - **code** (`integer`) - Code (Integer)
+- Maximum value: 16
+      - Range: .. - 16
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **overridable** (`boolean`) - Overridable (Boolean)
+- Default value: false
+      - Default: `false`
+  - **icmpv6s** (`array`) - Icmpv6S (List - Object)
+
+Elements:
+- name (required)
+- icmp_type
+- code
+- description
+- overridable
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+-]{1,128}$`
+    - **icmp_type** (`object`) - Icmp Type (String, Integer)
+    - **code** (`integer`) - Code (Integer)
+- Maximum value: 255
+      - Range: .. - 255
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **overridable** (`boolean`) - Overridable (Boolean)
+- Default value: false
+      - Default: `false`
+  - **port_groups** (`array`) - Port Groups (List - Object)
+
+Elements:
+- name (required)
+- description
+- objects
+- overridable
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+-]{1,128}$`
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **objects** (`array`) - Objects (List - String)
+    - **overridable** (`boolean`) - Overridable (Boolean)
+- Default value: false
+      - Default: `false`
+  - **time_ranges** (`array`) - Time Ranges (List - Object)
+
+Elements:
+- name (required)
+- description
+- start_time
+- end_time
+- recurrences
+    - **name** (`string`) **(required)** - Name (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **start_time** (`string`) - Start Time (String)
+      - Pattern: `^\d{4}-\d{2}-\d{2}T([01]?[0-9]|2[0-4]):([0-5][0-9])$`
+    - **end_time** (`string`) - End Time (String)
+      - Pattern: `^\d{4}-\d{2}-\d{2}T([01]?[0-9]|2[0-4]):([0-5][0-9])$`
+    - **recurrences** (`array`) - Recurrences (List - Object)
+
+Elements:
+- recurrence_type (required)
+- daily_days
+- daily_end_time
+- daily_start_time
+- r...
+      - **recurrence_type** (`string`) **(required)** - Recurrence Type (String)
+- Allowed values: DAILY_INTERVAL, RANGE
+        - Allowed: `DAILY_INTERVAL`, `RANGE`
+      - **daily_days** (`array`) - Daily Days (List - String)
+      - **daily_end_time** (`string`) - Daily End Time (String)
+        - Pattern: `^([01]?[0-9]|2[0-4]):([0-5][0-9])$`
+      - **daily_start_time** (`string`) - Daily Start Time (String)
+        - Pattern: `^([01]?[0-9]|2[0-4]):([0-5][0-9])$`
+      - **range_end_day** (`string`) - Range End Day (String)
+- Allowed values: MON, TUE, WED, THU, FRI, SAT, SUN
+        - Allowed: `MON`, `TUE`, `WED`, `THU`, `FRI`, `SAT`, `SUN`
+      - **range_end_time** (`string`) - Range End Time (String)
+        - Pattern: `^([01]?[0-9]|2[0-4]):([0-5][0-9])$`
+      - **range_start_day** (`string`) - Range Start Day (String)
+- Allowed values: MON, TUE, WED, THU, FRI, SAT, SUN
+        - Allowed: `MON`, `TUE`, `WED`, `THU`, `FRI`, `SAT`, `SUN`
+      - **range_start_time** (`string`) - Range Start Time (String)
+        - Pattern: `^([01]?[0-9]|2[0-4]):([0-5][0-9])$`
+  - **dynamic_objects** (`array`) - Dynamic Objects (List - Object)
+
+Elements:
+- name (required)
+- type
+- mappings
+- description
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+-]{1,128}$`
+    - **type** (`string`) - Type (String)
+- Allowed values: IP
+      - Allowed: `IP`
+    - **mappings** (`array`) - Mappings (List - String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+  - **vlan_tags** (`array`) - Vlan Tags (List - Object)
+
+Elements:
+- name (required)
+- start_tag (required)
+- end_tag
+- description
+- overridable
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+-]{1,64}$`
+    - **start_tag** (`integer`) **(required)** - Start Tag (Integer)
+- Maximum value: 65534
+      - Range: .. - 65534
+    - **end_tag** (`integer`) - End Tag (Integer)
+- Maximum value: 65534
+      - Range: .. - 65534
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **overridable** (`boolean`) - Overridable (Boolean)
+- Default value: false
+      - Default: `false`
+  - **vlan_tag_groups** (`array`) - Vlan Tag Groups (List - Object)
+
+Elements:
+- name (required)
+- description
+- vlan_tags
+- literals
+- overridable
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+-]{1,64}$`
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **vlan_tags** (`array`) - Vlan Tags (List - String)
+    - **literals** (`array`) - Literals (List - Object)
+
+Elements:
+- start_tag (required)
+- end_tag
+      - **start_tag** (`integer`) **(required)** - Start Tag (Integer)
+- Maximum value: 65534
+        - Range: .. - 65534
+      - **end_tag** (`integer`) - End Tag (Integer)
+- Maximum value: 65534
+        - Range: .. - 65534
+    - **overridable** (`boolean`) - Overridable (Boolean)
+- Default value: false
+      - Default: `false`
+  - **sgts** (`array`) - SGTs (List - Object)
+
+Elements:
+- name (required)
+- tag (required)
+- description
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+-]{1,64}$`
+    - **tag** (`integer`) **(required)** - Tag (Integer)
+- Maximum value: 65534
+      - Range: .. - 65534
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+  - **security_zones** (`array`) - Security Zones (List - Object)
+
+Elements:
+- name (required)
+- interface_type
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+-]{1,64}$`
+    - **interface_type** (`string`) - Interface Type (String)
+- Default value: ROUTED
+- Allowed values: ROUTED, ASA, INLINE, SWITCHED, PASSIVE
+      - Allowed: `ROUTED`, `ASA`, `INLINE`, `SWITCHED`, `PASSIVE` | Default: `ROUTED`
+  - **standard_access_lists** (`array`) - Standard Access Lists (List - Object)
+
+Elements:
+- name (required)
+- entries
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+-]{1,64}$`
+    - **entries** (`array`) - Entries (List - Object)
+
+Elements:
+- action (required)
+- objects
+- literals
+      - **action** (`string`) **(required)** - Action (String)
+- Allowed values: DENY, PERMIT
+        - Allowed: `DENY`, `PERMIT`
+      - **objects** (`array`) - Objects (List - String)
+      - **literals** (`array`) - Literals (List - String)
+  - **extended_access_lists** (`array`) - Extended Access Lists (List - Object)
+
+Elements:
+- name (required)
+- entries (required)
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+-]{1,64}$`
+    - **entries** (`array`) **(required)** - Entries (List - Object)
+
+Elements:
+- action (required)
+- logging
+- log_level
+- log_interval
+- destination_network_litera...
+      - **action** (`string`) **(required)** - Action (String)
+- Allowed values: DENY, PERMIT
+        - Allowed: `DENY`, `PERMIT`
+      - **logging** (`string`) - Logging (String)
+- Default value: DEFAULT
+- Allowed values: PER_ACCESS_LIST_ENTRY, DEFAULT, DISABLED
+        - Allowed: `PER_ACCESS_LIST_ENTRY`, `DEFAULT`, `DISABLED` | Default: `DEFAULT`
+      - **log_level** (`string`) - Log Level (String)
+- Default value: INFORMATIONAL
+- Allowed values: ALERT, CRIT, DEBUG, EMERG, ERR, INFORMATIONAL, NOTIC...
+        - Allowed: `ALERT`, `CRIT`, `DEBUG`, `EMERG`, `ERR`, `INFORMATIONAL`, `NOTICE`, `WARNING` | Default: `INFORMATIONAL`
+      - **log_interval** (`integer`) - Log Interval (Integer)
+- Default value: 300
+- Minimum value: 1
+- Maximum value: 600
+        - Default: `300` | Range: 1 - 600
+      - **destination_network_literals** (`array`) - Destination Network Literals (List - String)
+      - **destination_network_objects** (`array`) - Destination Network Objects (List - String)
+      - **destination_port_literals** (`array`) - Destination Port Literals (List - Object)
+
+Elements:
+- port
+- protocol (required)
+- icmp_type
+- icmp_code
+        - **port** (`object`) - Port (String, Integer)
+        - **protocol** (`string`) **(required)** - Protocol (String)
+- Allowed values: ALL, ICMP, IGMP, TCP, UDP, RDP, GRE, ESP, AH
+          - Allowed: `ALL`, `ICMP`, `IGMP`, `TCP`, `UDP`, `RDP`, `GRE`, `ESP`, `AH`
+        - **icmp_type** (`object`) - Icmp Type (String, Integer)
+        - **icmp_code** (`integer`) - Icmp Code (Integer)
+- Maximum value: 16
+          - Range: .. - 16
+      - **destination_port_objects** (`array`) - Destination Port Objects (List - String)
+      - **source_network_literals** (`array`) - Source Network Literals (List - String)
+      - **source_network_objects** (`array`) - Source Network Objects (List - String)
+      - **source_sgt_objects** (`array`) - Source SGT Objects (List - String)
+      - **source_port_literals** (`array`) - Source Port Literals (List - Object)
+
+Elements:
+- port
+- protocol (required)
+        - **port** (`object`) - Port (String, Integer)
+        - **protocol** (`string`) **(required)** - Protocol (String)
+- Allowed values: TCP, UDP
+          - Allowed: `TCP`, `UDP`
+      - **source_port_objects** (`array`) - Source Port Objects (List - String)
+  - **bfd_templates** (`array`) - BFD Templates (List - Object)
+
+Elements:
+- name (required)
+- hop_type (required)
+- echo
+- interval_type
+- multiplier
+- m...
+    - **name** (`string`) **(required)** - Name (String)
+    - **hop_type** (`string`) **(required)** - Hop Type (String)
+- Allowed values: SINGLE_HOP, MULTI_HOP
+      - Allowed: `SINGLE_HOP`, `MULTI_HOP`
+    - **echo** (`boolean`) - Echo (Boolean)
+- Default value: false
+      - Default: `false`
+    - **interval_type** (`string`) - Interval Type (String)
+- Allowed values: MILLISECONDS, MICROSECONDS, NONE
+      - Allowed: `MILLISECONDS`, `MICROSECONDS`, `NONE`
+    - **multiplier** (`integer`) - Multiplier (Integer)
+- Minimum value: 3
+- Maximum value: 50
+      - Range: 3 - 50
+    - **minimum_transmit** (`integer`) - Minimum Transmit (Integer)
+- Minimum value: 50
+- Maximum value: 999000
+      - Range: 50 - 999000
+    - **minimum_receive** (`integer`) - Minimum Receive (Integer)
+- Minimum value: 50
+- Maximum value: 999000
+      - Range: 50 - 999000
+    - **authentication_type** (`string`) - Authentication Type (String)
+- Default value: NONE
+- Allowed values: MD5, METICULOUSMD5, METICULOUSSHA1, SHA1, NONE
+      - Allowed: `MD5`, `METICULOUSMD5`, `METICULOUSSHA1`, `SHA1`, `NONE` | Default: `NONE`
+    - **authentication_password** (`string`) - Authentication Password (String)
+- Minimum length: 1
+- Maximum length: 24
+      - Length: 1 - 24
+    - **authentication_password_encryption** (`string`) - Authentication Password Encryption (String)
+- Allowed values: UN_ENCRYPTED, ENCRYPTED, NONE
+      - Allowed: `UN_ENCRYPTED`, `ENCRYPTED`, `NONE`
+    - **authentication_key_id** (`integer`) - Authentication Key ID (Integer)
+- Maximum value: 255
+      - Range: .. - 255
+  - **ipv4_address_pools** (`array`) - Ipv4 Address Pools (List - Object)
+
+Elements:
+- name (required)
+- description
+- range (required)
+- netmask (required)
+- ...
+    - **name** (`string`) **(required)** - Name (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **range** (`string`) **(required)** - Range (String)
+    - **netmask** (`string`) **(required)** - Netmask (String)
+- IPv4 or IPv6 address
+    - **overridable** (`boolean`) - Overridable (Boolean)
+- Default value: false
+      - Default: `false`
+  - **ipv6_address_pools** (`array`) - IPv6 Address Pools (List - Object)
+
+Elements:
+- name (required)
+- description
+- start_address (required)
+- number_of_add...
+    - **name** (`string`) **(required)** - Name (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **start_address** (`string`) **(required)** - Start Address (String)
+    - **number_of_addresses** (`integer`) **(required)** - Number Of Addresses (Integer)
+    - **overridable** (`boolean`) - Overridable (Boolean)
+- Default value: false
+      - Default: `false`
+  - **application_filters** (`array`) - Application Filters (List - Object)
+
+Elements:
+- name (required)
+- applications
+- filters
+    - **name** (`string`) **(required)** - Name (String)
+    - **applications** (`array`) - Applications (List - String)
+    - **filters** (`array`) - Filters (List - Object)
+
+Elements:
+- business_relevances
+- categories
+- risks
+- tags
+- types
+      - **business_relevances** (`array`) - Business Relevances (List - String)
+      - **categories** (`array`) - Categories (List - String)
+      - **risks** (`array`) - Risks (List - String)
+      - **tags** (`array`) - Tags (List - String)
+      - **types** (`array`) - Types (List - String)
+  - **tunnel_zones** (`array`) - Tunnel Zones (List - Object)
+
+Elements:
+- name (required)
+- description
+    - **name** (`string`) **(required)** - Name (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+  - **interface_groups** (`array`) - Interface Groups (List - Object)
+
+Elements:
+- name (required)
+- interface_type
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.+-]{1,64}$`
+    - **interface_type** (`string`) - Interface Type (String)
+- Default value: ROUTED
+- Allowed values: PASSIVE, INLINE, SWITCHED, ROUTED, MANAGEMENT, LOOPBAC...
+      - Allowed: `PASSIVE`, `INLINE`, `SWITCHED`, `ROUTED`, `MANAGEMENT`, `LOOPBACK` | Default: `ROUTED`
+  - **resource_profiles** (`array`) - Resource Profiles (List - Object)
+
+Elements:
+- name (required)
+- description
+- number_of_cpus (required)
+    - **name** (`string`) **(required)** - Name (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **number_of_cpus** (`integer`) **(required)** - Number Of Cpus (Integer)
+  - **as_paths** (`array`) - AS Paths (List - Object)
+
+Elements:
+- name (required)
+- overridable
+- entries (required)
+    - **name** (`integer`) **(required)** - Name (Integer)
+- Minimum value: 1
+- Maximum value: 500
+      - Range: 1 - 500
+    - **overridable** (`boolean`) - Overridable (Boolean)
+- Default value: false
+      - Default: `false`
+    - **entries** (`array`) **(required)** - Entries (List - Object)
+
+Elements:
+- action (required)
+- regular_expression (required)
+      - **action** (`string`) **(required)** - Action (String)
+- Allowed values: DENY, PERMIT
+        - Allowed: `DENY`, `PERMIT`
+      - **regular_expression** (`string`) **(required)** - Regular Expression (String)
+  - **ipv4_prefix_lists** (`array`) - Ipv4 Prefix Lists (List - Object)
+
+Elements:
+- name (required)
+- entries (required)
+    - **name** (`string`) **(required)** - Name (String)
+    - **entries** (`array`) **(required)** - Entries (List - Object)
+
+Elements:
+- action (required)
+- prefix (required)
+- min_prefix_length
+- max_prefix_length
+      - **action** (`string`) **(required)** - Action (String)
+- Allowed values: DENY, PERMIT
+        - Allowed: `DENY`, `PERMIT`
+      - **prefix** (`string`) **(required)** - Prefix (String)
+      - **min_prefix_length** (`integer`) - Min Prefix Length (Integer)
+- Maximum value: 32
+        - Range: .. - 32
+      - **max_prefix_length** (`integer`) - Max Prefix Length (Integer)
+- Maximum value: 32
+        - Range: .. - 32
+  - **ipv6_prefix_lists** (`array`) - IPv6 Prefix Lists (List - Object)
+
+Elements:
+- name (required)
+- entries (required)
+    - **name** (`string`) **(required)** - Name (String)
+    - **entries** (`array`) **(required)** - Entries (List - Object)
+
+Elements:
+- action (required)
+- prefix (required)
+- min_prefix_length
+- max_prefix_length
+      - **action** (`string`) **(required)** - Action (String)
+- Allowed values: DENY, PERMIT
+        - Allowed: `DENY`, `PERMIT`
+      - **prefix** (`string`) **(required)** - Prefix (String)
+      - **min_prefix_length** (`integer`) - Min Prefix Length (Integer)
+- Maximum value: 128
+        - Range: .. - 128
+      - **max_prefix_length** (`integer`) - Max Prefix Length (Integer)
+- Maximum value: 128
+        - Range: .. - 128
+  - **standard_community_lists** (`array`) - Standard Community Lists (List - Object)
+
+Elements:
+- name (required)
+- entries
+    - **name** (`string`) **(required)** - Name (String)
+    - **entries** (`array`) - Entries (List - Object)
+
+Elements:
+- action (required)
+- communities (required)
+- internet
+- no_advertise
+- no_export
+      - **action** (`string`) **(required)** - Action (String)
+- Allowed values: DENY, PERMIT
+        - Allowed: `DENY`, `PERMIT`
+      - **communities** (`array`) **(required)** - Communities (List - String)
+      - **internet** (`boolean`) - Internet (Boolean)
+- Default value: false
+        - Default: `false`
+      - **no_advertise** (`boolean`) - No Advertise (Boolean)
+- Default value: false
+        - Default: `false`
+      - **no_export** (`boolean`) - No Export (Boolean)
+- Default value: false
+        - Default: `false`
+  - **expanded_community_lists** (`array`) - Expanded Community Lists (List - Object)
+
+Elements:
+- name (required)
+- entries
+    - **name** (`string`) **(required)** - Name (String)
+    - **entries** (`array`) - Entries (List - Object)
+
+Elements:
+- action (required)
+- regular_expression (required)
+      - **action** (`string`) **(required)** - Action (String)
+- Allowed values: DENY, PERMIT
+        - Allowed: `DENY`, `PERMIT`
+      - **regular_expression** (`string`) **(required)** - Regular Expression (String)
+  - **extended_community_lists** (`array`) - Extended Community Lists (List - Object)
+
+Elements:
+- name (required)
+- sub_type (required)
+- entries
+    - **name** (`string`) **(required)** - Name (String)
+    - **sub_type** (`string`) **(required)** - Sub Type (String)
+- Allowed values: Expanded, Standard
+      - Allowed: `Expanded`, `Standard`
+    - **entries** (`array`) - Entries (List - Object)
+
+Elements:
+- action (required)
+- route_target
+- regular_expression
+      - **action** (`string`) **(required)** - Action (String)
+- Allowed values: DENY, PERMIT
+        - Allowed: `DENY`, `PERMIT`
+      - **route_target** (`string`) - Route Target (String)
+      - **regular_expression** (`string`) - Regular Expression (String)
+  - **policy_lists** (`array`) - Policy Lists (List - Object)
+
+Elements:
+- name (required)
+- action (required)
+- interfaces
+- interface_literals
+- addres...
+    - **name** (`string`) **(required)** - Name (String)
+    - **action** (`string`) **(required)** - Action (String)
+- Allowed values: DENY, PERMIT
+      - Allowed: `DENY`, `PERMIT`
+    - **interfaces** (`array`) - Interfaces (List - String)
+    - **interface_literals** (`array`) - Interface Literals (List - String)
+    - **address_standard_access_lists** (`array`) - Address Standard Access Lists (List - String)
+    - **address_ipv4_prefix_lists** (`array`) - Address Ipv4 Prefix Lists (List - String)
+    - **next_hop_standard_access_lists** (`array`) - Next Hop Standard Access Lists (List - String)
+    - **next_hop_ipv4_prefix_lists** (`array`) - Next Hop Ipv4 Prefix Lists (List - String)
+    - **route_source_standard_access_lists** (`array`) - Route Source Standard Access Lists (List - String)
+    - **route_source_ipv4_prefix_lists** (`array`) - Route Source Ipv4 Prefix Lists (List - String)
+    - **as_paths** (`array`) - AS Paths (List - Integer)
+    - **community_lists** (`array`) - Community Lists (List - String)
+    - **match_community_exactly** (`boolean`) - Match Community Exactly (Boolean)
+    - **metric** (`integer`) - Metric (Integer)
+- Maximum value: 4294967295
+      - Range: .. - 4294967295
+    - **tag** (`integer`) - Tag (Integer)
+- Maximum value: 4294967295
+      - Range: .. - 4294967295
+  - **route_maps** (`array`) - Route Maps (List - Object)
+
+Elements:
+- name (required)
+- overridable
+- entries (required)
+    - **name** (`string`) **(required)** - Name (String)
+    - **overridable** (`boolean`) - Overridable (Boolean)
+- Default value: false
+      - Default: `false`
+    - **entries** (`array`) **(required)** - Entries (List - Object)
+
+Elements:
+- action (required)
+- id
+- match
+- set
+      - **action** (`string`) **(required)** - Action (String)
+- Allowed values: DENY, PERMIT
+        - Allowed: `DENY`, `PERMIT`
+      - **id** (`object`) - ID (String, Integer)
+      - **match** (`object`) - Match (Object)
+
+Elements:
+- security_zones
+- interface_literals
+- ipv4_address_access_lists
+- ipv4_address_prefix_lists
+...
+        - **security_zones** (`array`) - Security Zones (List - String)
+        - **interface_literals** (`array`) - Interface Literals (List - String)
+        - **ipv4_address_access_lists** (`array`) - Ipv4 Address Access Lists (List - String)
+        - **ipv4_address_prefix_lists** (`array`) - Ipv4 Address Prefix Lists (List - String)
+        - **ipv4_next_hop_access_lists** (`array`) - Ipv4 Next Hop Access Lists (List - String)
+        - **ipv4_next_hop_prefix_lists** (`array`) - Ipv4 Next Hop Prefix Lists (List - String)
+        - **ipv4_route_source_access_lists** (`array`) - Ipv4 Route Source Access Lists (List - String)
+        - **ipv4_route_source_prefix_lists** (`array`) - Ipv4 Route Source Prefix Lists (List - String)
+        - **ipv6_address_extended_access_list** (`string`) - IPv6 Address Extended Access List (String)
+        - **ipv6_address_prefix_list** (`string`) - IPv6 Address Prefix List (String)
+        - **ipv6_next_hop_extended_access_list** (`string`) - IPv6 Next Hop Extended Access List (String)
+        - **ipv6_next_hop_prefix_list** (`string`) - IPv6 Next Hop Prefix List (String)
+        - **ipv6_route_source_extended_access_list** (`string`) - IPv6 Route Source Extended Access List (String)
+        - **ipv6_route_source_prefix_list** (`string`) - IPv6 Route Source Prefix List (String)
+        - **bgp_as_paths** (`array`) - BGP AS Paths (List - Integer)
+        - **bgp_community_lists** (`array`) - BGP Community Lists (List - String)
+        - **bgp_policy_lists** (`array`) - BGP Policy Lists (List - String)
+        - **route_metrics** (`array`) - Route Metrics (List - Integer)
+        - **tags** (`array`) - Tags (List - Integer)
+        - **route_type_external_1** (`boolean`) - Route Type External 1 (Boolean)
+        - **route_type_external_2** (`boolean`) - Route Type External 2 (Boolean)
+        - **route_type_internal** (`boolean`) - Route Type Internal (Boolean)
+        - **route_type_local** (`boolean`) - Route Type Local (Boolean)
+        - **route_type_nssa_external_1** (`boolean`) - Route Type Nssa External 1 (Boolean)
+        - **route_type_nssa_external_2** (`boolean`) - Route Type Nssa External 2 (Boolean)
+      - **set** (`object`) - Set (Object)
+
+Elements:
+- metric_bandwidth
+- metric_type
+- bgp_as_path_prepend
+- bgp_as_path_prepend_last_as
+- bgp_as_pa...
+        - **metric_bandwidth** (`integer`) - Metric Bandwidth (Integer)
+- Minimum value: 1
+- Maximum value: 4294967295
+          - Range: 1 - 4294967295
+        - **metric_type** (`string`) - Metric Type (String)
+- Allowed values: INTERNAL, TYPE_1, TYPE_2
+          - Allowed: `INTERNAL`, `TYPE_1`, `TYPE_2`
+        - **bgp_as_path_prepend** (`array`) - BGP AS Path Prepend (List - Integer)
+        - **bgp_as_path_prepend_last_as** (`integer`) - BGP AS Path Prepend Last AS (Integer)
+- Minimum value: 1
+- Maximum value: 10
+          - Range: 1 - 10
+        - **bgp_as_path_convert_route_tag_into_as_path** (`boolean`) - BGP AS Path Convert Route Tag Into AS Path (Boolean)
+        - **bgp_community_none** (`boolean`) - BGP Community None (Boolean)
+        - **bgp_community_specific_community** (`integer`) - BGP Community Specific Community (Integer)
+- Minimum value: 1
+- Maximum value: 4294967295
+          - Range: 1 - 4294967295
+        - **bgp_community_add_to_existing_communities** (`boolean`) - BGP Community Add To Existing Communities (Boolean)
+        - **bgp_community_internet** (`boolean`) - BGP Community Internet (Boolean)
+        - **bgp_community_no_advertise** (`boolean`) - BGP Community No Advertise (Boolean)
+        - **bgp_community_no_export** (`boolean`) - BGP Community No Export (Boolean)
+        - **bgp_community_route_targets** (`array`) - BGP Community Route Targets (List - String)
+        - **bgp_community_add_to_existing_extended_communities** (`boolean`) - BGP Community Add To Existing Extended Communities (Boolean)
+- Default value: false
+          - Default: `false`
+        - **bgp_automatic_tag** (`boolean`) - BGP Automatic Tag (Boolean)
+        - **bgp_local_preference** (`integer`) - BGP Local Preference (Integer)
+- Maximum value: 4294967295
+          - Range: .. - 4294967295
+        - **bgp_weight** (`integer`) - BGP Weight (Integer)
+- Maximum value: 65535
+          - Range: .. - 65535
+        - **bgp_origin** (`string`) - BGP Origin (String)
+- Allowed values: LOCAL_IGP, INCOMPLETE
+          - Allowed: `LOCAL_IGP`, `INCOMPLETE`
+        - **bgp_ipv4_next_hop** (`string`) - BGP Ipv4 Next Hop (String)
+- Allowed values: USE_PEER_ADDRESS, SPECIFIC_IP
+          - Allowed: `USE_PEER_ADDRESS`, `SPECIFIC_IP`
+        - **bgp_ipv4_next_hop_specific_ips** (`array`) - BGP Ipv4 Next Hop Specific IPs (List - String)
+        - **bgp_ipv4_prefix_list** (`string`) - BGP Ipv4 Prefix List (String)
+        - **bgp_ipv6_next_hop** (`string`) - BGP IPv6 Next Hop (String)
+- Allowed values: USE_PEER_ADDRESS, SPECIFIC_IP
+          - Allowed: `USE_PEER_ADDRESS`, `SPECIFIC_IP`
+        - **bgp_ipv6_next_hop_specific_ips** (`array`) - BGP IPv6 Next Hop Specific IPs (List - String)
+  - **geolocations** (`array`) - Geolocations (List - Object)
+
+Elements:
+- name (required)
+- continents
+- countries
+    - **name** (`string`) **(required)** - Name (String)
+    - **continents** (`array`) - Continents (List - String)
+    - **countries** (`array`) - Countries (List - String)
+  - **service_accesses** (`array`) - Service Accesses (List - Object)
+
+Elements:
+- name (required)
+- default_action (required)
+- rules
+    - **name** (`string`) **(required)** - Name (String)
+    - **default_action** (`string`) **(required)** - Default Action (String)
+- Allowed values: DENY, ALLOW
+      - Allowed: `DENY`, `ALLOW`
+    - **rules** (`array`) - Rules (List - Object)
+
+Elements:
+- action (required)
+- id (required)
+- geolocation_sources
+      - **action** (`string`) **(required)** - Action (String)
+- Allowed values: DENY, ALLOW
+        - Allowed: `DENY`, `ALLOW`
+      - **id** (`integer`) **(required)** - ID (Integer)
+- Minimum value: 1
+- Maximum value: 20000
+        - Range: 1 - 20000
+      - **geolocation_sources** (`array`) - Geolocation Sources (List - String)
+  - **ikev1_ipsec_proposals** (`array`) - Ikev1 Ipsec Proposals (List - Object)
+
+Elements:
+- name (required)
+- description
+- esp_encryption (required)
+- esp_hash ...
+    - **name** (`string`) **(required)** - Name (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **esp_encryption** (`string`) **(required)** - Esp Encryption (String)
+- Allowed values: DES, 3DES, ESP_NULL, AES-128, AES-192, AES-256
+      - Allowed: `DES`, `3DES`, `ESP_NULL`, `AES-128`, `AES-192`, `AES-256`
+    - **esp_hash** (`string`) **(required)** - Esp Hash (String)
+- Allowed values: SHA, NONE, MD5
+      - Allowed: `SHA`, `NONE`, `MD5`
+  - **ikev1_policies** (`array`) - Ikev1 Policies (List - Object)
+
+Elements:
+- name (required)
+- description
+- authentication_method (required)
+- dh_group ...
+    - **name** (`string`) **(required)** - Name (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **authentication_method** (`string`) **(required)** - Authentication Method (String)
+- Allowed values: Certificate, Preshared Key
+      - Allowed: `Certificate`, `Preshared Key`
+    - **dh_group** (`integer`) **(required)** - Dh Group (Integer)
+- Minimum value: 1
+- Maximum value: 14
+      - Range: 1 - 14
+    - **encryption_algorithm** (`string`) **(required)** - Encryption Algorithm (String)
+- Allowed values: DES, 3DES, AES-128, AES-192, AES-256
+      - Allowed: `DES`, `3DES`, `AES-128`, `AES-192`, `AES-256`
+    - **hash** (`string`) **(required)** - Hash (String)
+- Allowed values: SHA, MD5
+      - Allowed: `SHA`, `MD5`
+    - **lifetime** (`integer`) **(required)** - Lifetime (Integer)
+- Minimum value: 120
+- Maximum value: 2147483647
+      - Range: 120 - 2147483647
+    - **priority** (`integer`) **(required)** - Priority (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+      - Range: 1 - 65535
+  - **ikev2_ipsec_proposals** (`array`) - Ikev2 Ipsec Proposals (List - Object)
+
+Elements:
+- name (required)
+- description
+- esp_encryptions (required)
+- esp_hash...
+    - **name** (`string`) **(required)** - Name (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **esp_encryptions** (`array`) **(required)** - Esp Encryptions (List - String)
+    - **esp_hashes** (`array`) **(required)** - Esp Hashes (List - String)
+  - **ikev2_policies** (`array`) - Ikev2 Policies (List - Object)
+
+Elements:
+- name (required)
+- description
+- dh_groups (required)
+- encryption_algorithms...
+    - **name** (`string`) **(required)** - Name (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **dh_groups** (`array`) **(required)** - Dh Groups (List - Integer)
+    - **encryption_algorithms** (`array`) **(required)** - Encryption Algorithms (List - String)
+    - **integrity_algorithms** (`array`) **(required)** - Integrity Algorithms (List - String)
+    - **lifetime** (`integer`) **(required)** - Lifetime (Integer)
+- Minimum value: 120
+- Maximum value: 2147483647
+      - Range: 120 - 2147483647
+    - **prf_algorithms** (`array`) **(required)** - Prf Algorithms (List - String)
+    - **priority** (`integer`) **(required)** - Priority (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+      - Range: 1 - 65535
+  - **trusted_certificate_authorities** (`array`) - Trusted Certificate Authorities (List - Object)
+
+Elements:
+- name (required)
+- certificate
+- certificate_file
+    - **name** (`string`) **(required)** - Name (String)
+    - **certificate** (`string`) - Certificate (String)
+    - **certificate_file** (`string`) - Certificate File (String)
+  - **internal_certificate_authorities** (`array`) - Internal Certificate Authorities (List - Object)
+
+Elements:
+- name (required)
+- certificate
+- certificate_file
+- private...
+    - **name** (`string`) **(required)** - Name (String)
+    - **certificate** (`string`) - Certificate (String)
+    - **certificate_file** (`string`) - Certificate File (String)
+    - **private_key** (`string`) - Private Key (String)
+    - **private_key_file** (`string`) - Private Key File (String)
+    - **password** (`string`) - Password (String)
+  - **internal_certificates** (`array`) - Internal Certificates (List - Object)
+
+Elements:
+- name (required)
+- certificate
+- certificate_file
+- private_key
+- priv...
+    - **name** (`string`) **(required)** - Name (String)
+    - **certificate** (`string`) - Certificate (String)
+    - **certificate_file** (`string`) - Certificate File (String)
+    - **private_key** (`string`) - Private Key (String)
+    - **private_key_file** (`string`) - Private Key File (String)
+    - **password** (`string`) - Password (String)
+  - **external_certificates** (`array`) - External Certificates (List - Object)
+
+Elements:
+- name (required)
+- certificate
+- certificate_file
+    - **name** (`string`) **(required)** - Name (String)
+    - **certificate** (`string`) - Certificate (String)
+    - **certificate_file** (`string`) - Certificate File (String)
+  - **certificate_enrollments** (`array`) - Certificate Enrollments (List - Object)
+
+Elements:
+- name (required)
+- description
+- enrollment_type (required)
+- valida...
+    - **name** (`string`) **(required)** - Name (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **enrollment_type** (`string`) **(required)** - Enrollment Type (String)
+- Allowed values: SCEP, ACME, EST, MANUAL, SELF_SIGNED_CERTFICATE, PKCS12
+      - Allowed: `SCEP`, `ACME`, `EST`, `MANUAL`, `SELF_SIGNED_CERTFICATE`, `PKCS12`
+    - **validation_usage_ipsec_client** (`boolean`) - Validation Usage Ipsec Client (Boolean)
+    - **validation_usage_ssl_client** (`boolean`) - Validation Usage Ssl Client (Boolean)
+    - **validation_usage_ssl_server** (`boolean`) - Validation Usage Ssl Server (Boolean)
+    - **skip_ca_flag_check** (`boolean`) - Skip CA Flag Check (Boolean)
+    - **est** (`object`) - Est (Object)
+
+Elements:
+- enrollment_url
+- username
+- password
+- fingerprint
+- source_interface
+- ignore_server_certific...
+      - **enrollment_url** (`string`) - Enrollment Url (String)
+      - **username** (`string`) - Username (String)
+      - **password** (`string`) - Password (String)
+      - **fingerprint** (`string`) - Fingerprint (String)
+      - **source_interface** (`string`) - Source Interface (String)
+      - **ignore_server_certificate_validation** (`boolean`) - Ignore Server Certificate Validation (Boolean)
+    - **scep** (`object`) - Scep (Object)
+
+Elements:
+- enrollment_url
+- challenge_password
+- retry_period
+- retry_count
+- fingerprint
+      - **enrollment_url** (`string`) - Enrollment Url (String)
+      - **challenge_password** (`string`) - Challenge Password (String)
+      - **retry_period** (`integer`) - Retry Period (Integer)
+- Minimum value: 1
+- Maximum value: 60
+        - Range: 1 - 60
+      - **retry_count** (`integer`) - Retry Count (Integer)
+- Minimum value: 1
+- Maximum value: 100
+        - Range: 1 - 100
+      - **fingerprint** (`string`) - Fingerprint (String)
+    - **manual** (`object`) - Manual (Object)
+
+Elements:
+- ca_certificate
+- ca_certificate_file
+      - **ca_certificate** (`string`) - CA Certificate (String)
+      - **ca_certificate_file** (`string`) - CA Certificate File (String)
+    - **pkcs12** (`object`) - Pkcs12 (Object)
+
+Elements:
+- certificate
+- certificate_file
+- passphrase
+      - **certificate** (`string`) - Certificate (String)
+      - **certificate_file** (`string`) - Certificate File (String)
+      - **passphrase** (`string`) - Passphrase (String)
+    - **acme** (`object`) - Acme (Object)
+
+Elements:
+- enrollment_url
+- authentication_protocol
+- authentication_interface
+- source_interface
+- ca_o...
+      - **enrollment_url** (`string`) - Enrollment Url (String)
+      - **authentication_protocol** (`string`) - Authentication Protocol (String)
+- Allowed values: HTTP01
+        - Allowed: `HTTP01`
+      - **authentication_interface** (`string`) - Authentication Interface (String)
+      - **source_interface** (`string`) - Source Interface (String)
+      - **ca_only_certificate** (`string`) - CA Only Certificate (String)
+      - **auto_enrollment** (`boolean`) - Auto Enrollment (Boolean)
+      - **auto_enrollment_lifetime** (`integer`) - Auto Enrollment Lifetime (Integer)
+- Minimum value: 10
+- Maximum value: 99
+        - Range: 10 - 99
+      - **auto_enrollment_key_regeneration** (`boolean`) - Auto Enrollment Key Regeneration (Boolean)
+    - **certificate_parameters** (`object`) - Certificate Parameters (Object)
+
+Elements:
+- include_fqdn
+- custom_fqdn
+- alternate_fqdns
+- include_device_ip
+- common_n...
+      - **include_fqdn** (`string`) - Include FQDN (String)
+- Allowed values: DEVICE_HOSTNAME, NONE, CUSTOM, DEFAULT
+        - Allowed: `DEVICE_HOSTNAME`, `NONE`, `CUSTOM`, `DEFAULT`
+      - **custom_fqdn** (`string`) - Custom FQDN (String)
+      - **alternate_fqdns** (`array`) - Alternate Fqdns (List - String)
+      - **include_device_ip** (`string`) - Include Device IP (String)
+      - **common_name** (`string`) - Common Name (String)
+      - **organizational_unit** (`string`) - Organizational Unit (String)
+      - **organization** (`string`) - Organization (String)
+      - **locality** (`string`) - Locality (String)
+      - **state** (`string`) - State (String)
+      - **country_code** (`string`) - Country Code (String)
+      - **email** (`string`) - Email (String)
+      - **include_device_serial_number** (`boolean`) - Include Device Serial Number (Boolean)
+    - **key** (`object`) - Key (Object)
+
+Elements:
+- name
+- size
+- type
+- ignore_ipsec_key_usage
+      - **name** (`string`) - Name (String)
+      - **size** (`string`) - Size (String)
+- Allowed values: CertKey_512, CertKey_768, CertKey_1024, CertKey_2048, CertKey_3072, CertKey_4096, CertKe...
+        - Allowed: `CertKey_512`, `CertKey_768`, `CertKey_1024`, `CertKey_2048`, `CertKey_3072`, `CertKey_4096`, `CertKey_256`, `CertKey_384`, `CertKey_521`
+      - **type** (`string`) - Type (String)
+- Allowed values: RSA, ECDSA, EdDSA
+        - Allowed: `RSA`, `ECDSA`, `EdDSA`
+      - **ignore_ipsec_key_usage** (`boolean`) - Ignore Ipsec Key Usage (Boolean)
+    - **revocation** (`object`) - Revocation (Object)
+
+Elements:
+- evaluation_priority
+- consider_certificate_valid_if_revocation_information_not_reachabl...
+      - **evaluation_priority** (`string`) - Evaluation Priority (String)
+- Allowed values: CRL, OCSP, NONE
+        - Allowed: `CRL`, `OCSP`, `NONE`
+      - **consider_certificate_valid_if_revocation_information_not_reachable** (`boolean`) - Consider Certificate Valid If Revocation Information Not Reachable (Boolean)
+      - **crl_use_distribution_point_from_the_certificate** (`boolean`) - Crl Use Distribution Point From The Certificate (Boolean)
+      - **crl_static_urls** (`array`) - Crl Static URLs (List - String)
+      - **ocsp_url** (`string`) - Ocsp Url (String)
+  - **certificate_maps** (`array`) - Certificate Maps (List - Object)
+
+Elements:
+- name (required)
+- rules
+    - **name** (`string`) **(required)** - Name (String)
+    - **rules** (`array`) - Rules (List - Object)
+
+Elements:
+- component (required)
+- field (required)
+- operator (required)
+- value (required)
+      - **component** (`string`) **(required)** - Component (String)
+- Allowed values: WHOLE_FIELD, COUNTRY, COMMON_NAME, DN_QUALIFIER, EMAIL_ADDRESS, GENERATIONAL_QUALIF...
+        - Allowed: `WHOLE_FIELD`, `COUNTRY`, `COMMON_NAME`, `DN_QUALIFIER`, `EMAIL_ADDRESS`, `GENERATIONAL_QUALIFIER`, `GIVEN_NAME`, `INITIALS`, `LOCALITY`, `NAME`, `ORGANISATION`, `ORGANISATIONAL_UNIT`, `SERIAL_NUMBER`, `SURNAME`, `STATE_PROVINCE`, `... +5 more`
+      - **field** (`string`) **(required)** - Field (String)
+- Allowed values: SUBJECT, ALTERNATIVE_SUBJECT, ISSUER, EXTENDED_KEY_USAGE
+        - Allowed: `SUBJECT`, `ALTERNATIVE_SUBJECT`, `ISSUER`, `EXTENDED_KEY_USAGE`
+      - **operator** (`string`) **(required)** - Operator (String)
+- Allowed values: EQUALS, CONTAINS, DOES_NOT_EQUAL, DOES_NOT_CONTAIN
+        - Allowed: `EQUALS`, `CONTAINS`, `DOES_NOT_EQUAL`, `DOES_NOT_CONTAIN`
+      - **value** (`string`) **(required)** - Value (String)
+  - **dns_server_groups** (`array`) - DNS Server Groups (List - Object)
+
+Elements:
+- name (required)
+- default_domain
+- retries
+- timeout
+- dns_servers
+    - **name** (`string`) **(required)** - Name (String)
+    - **default_domain** (`string`) - Default Domain (String)
+    - **retries** (`integer`) - Retries (Integer)
+- Default value: 2
+- Maximum value: 10
+      - Default: `2` | Range: .. - 10
+    - **timeout** (`integer`) - Timeout (Integer)
+- Default value: 2
+- Minimum value: 1
+- Maximum value: 30
+      - Default: `2` | Range: 1 - 30
+    - **dns_servers** (`array`) - DNS Servers (List - String)
+  - **radius_server_groups** (`array`) - Radius Server Groups (List - Object)
+
+Elements:
+- name (required)
+- radius_servers (required)
+- ad_realm
+- authorize_onl...
+    - **name** (`string`) **(required)** - Name (String)
+    - **radius_servers** (`array`) **(required)** - Radius Servers (List - Object)
+
+Elements:
+- hostname (required)
+- key (required)
+- accounting_port
+- authentication_port...
+      - **hostname** (`string`) **(required)** - Hostname (String)
+      - **key** (`string`) **(required)** - Key (String)
+      - **accounting_port** (`integer`) - Accounting Port (Integer)
+- Default value: 1813
+- Minimum value: 1
+- Maximum value: 65535
+        - Default: `1813` | Range: 1 - 65535
+      - **authentication_port** (`integer`) - Authentication Port (Integer)
+- Default value: 1812
+- Minimum value: 1
+- Maximum value: 65535
+        - Default: `1812` | Range: 1 - 65535
+      - **interface** (`string`) - Interface (String)
+      - **message_authenticator** (`boolean`) - Message Authenticator (Boolean)
+- Default value: true
+        - Default: `true`
+      - **redirect_access_list** (`string`) - Redirect Access List (String)
+      - **timeout** (`integer`) - Timeout (Integer)
+- Default value: 10
+- Minimum value: 1
+- Maximum value: 300
+        - Default: `10` | Range: 1 - 300
+      - **use_routing_to_select_interface** (`boolean`) - Use Routing To Select Interface (Boolean)
+- Default value: true
+        - Default: `true`
+    - **ad_realm** (`string`) - Ad Realm (String)
+    - **authorize_only** (`boolean`) - Authorize Only (Boolean)
+- Default value: false
+      - Default: `false`
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **dynamic_authorization_port** (`integer`) - Dynamic Authorization Port (Integer)
+- Minimum value: 1024
+- Maximum value: 65535
+      - Range: 1024 - 65535
+    - **group_accounting_mode** (`string`) - Group Accounting Mode (String)
+- Default value: SINGLE
+- Allowed values: SINGLE, MULTIPLE
+      - Allowed: `SINGLE`, `MULTIPLE` | Default: `SINGLE`
+    - **interim_account_update_interval** (`integer`) - Interim Account Update Interval (Integer)
+- Minimum value: 1
+- Maximum value: 120
+      - Range: 1 - 120
+    - **merge_downloadable_access_list_order** (`string`) - Merge Downloadable Access List Order (String)
+- Allowed values: MERGE_DACL_BEFORE_AV_PAIR_ACL, MERGE_DACL_AFTER_AV_PAIR_...
+      - Allowed: `MERGE_DACL_BEFORE_AV_PAIR_ACL`, `MERGE_DACL_AFTER_AV_PAIR_ACL`
+    - **retry_interval** (`integer`) - Retry Interval (Integer)
+- Default value: 10
+- Minimum value: 1
+- Maximum value: 10
+      - Default: `10` | Range: 1 - 10
+  - **single_sign_on_servers** (`array`) - Single Sign On Servers (List - Object)
+
+Elements:
+- name (required)
+- sso_url (required)
+- identity_provider_certificate...
+    - **name** (`string`) **(required)** - Name (String)
+    - **sso_url** (`string`) **(required)** - Sso Url (String)
+    - **identity_provider_certificate** (`string`) **(required)** - Identity Provider Certificate (String)
+    - **identity_provider_entity_id_url** (`string`) **(required)** - IDentity Provider Entity ID Url (String)
+    - **base_url** (`string`) - Base Url (String)
+    - **identity_provider_accessible_only_on_internal_network** (`boolean`) - Identity Provider Accessible Only On Internal Network (Boolean)
+- Default value: false
+      - Default: `false`
+    - **logout_url** (`string`) - Logout Url (String)
+    - **request_identity_provider_reauthentication_at_each_login** (`boolean`) - Request Identity Provider Reauthentication At Each Login (Boolean)
+- Default value: false
+      - Default: `false`
+    - **request_signature_type** (`string`) - Request Signature Type (String)
+- Default value: NO_SIGNATURE
+- Allowed values: NO_SIGNATURE, RSA-SHA1, RSA-SHA256, RSA-...
+      - Allowed: `NO_SIGNATURE`, `RSA-SHA1`, `RSA-SHA256`, `RSA-SHA384`, `RSA-SHA512` | Default: `NO_SIGNATURE`
+    - **request_timeout** (`integer`) - Request Timeout (Integer)
+- Default value: 300
+- Minimum value: 1
+- Maximum value: 7200
+      - Default: `300` | Range: 1 - 7200
+    - **service_provider_certificate** (`string`) - Service Provider Certificate (String)
+  - **secure_client_images** (`array`) - Secure Client Images (List - Object)
+
+Elements:
+- name (required)
+- path (required)
+- description
+    - **name** (`string`) **(required)** - Name (String)
+    - **path** (`string`) **(required)** - Path (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+  - **secure_client_profiles** (`array`) - Secure Client Profiles (List - Object)
+
+Elements:
+- name (required)
+- path (required)
+- file_type (required)
+- descripti...
+    - **name** (`string`) **(required)** - Name (String)
+    - **path** (`string`) **(required)** - Path (String)
+    - **file_type** (`string`) **(required)** - File Type (String)
+- Allowed values: ANYCONNECT_MANAGEMENT_VPN_PROFILE, AMP_ENABLER, FEEDBACK, WEB_SECURITY, ANYCONNECT_...
+      - Allowed: `ANYCONNECT_MANAGEMENT_VPN_PROFILE`, `AMP_ENABLER`, `FEEDBACK`, `WEB_SECURITY`, `ANYCONNECT_VPN_PROFILE`, `UMBRELLA_ROAMING`, `NETWORK_ACCESS_MANAGER`, `ISE_POSTURE`, `NETWORK_VISIBILITY`
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+  - **secure_client_posture_packages** (`array`) - Secure Client Posture Packages (List - Object)
+
+Elements:
+- name (required)
+- path (required)
+- description
+    - **name** (`string`) **(required)** - Name (String)
+    - **path** (`string`) **(required)** - Path (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+  - **secure_client_external_browser_packages** (`array`) - Secure Client External Browser Packages (List - Object)
+
+Elements:
+- name (required)
+- path (required)
+- description
+    - **name** (`string`) **(required)** - Name (String)
+    - **path** (`string`) **(required)** - Path (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+  - **secure_client_customizations** (`array`) - Secure Client Customizations (List - Object)
+
+Elements:
+- name (required)
+- path (required)
+- customization_type (requir...
+    - **name** (`string`) **(required)** - Name (String)
+    - **path** (`string`) **(required)** - Path (String)
+    - **customization_type** (`string`) **(required)** - Customization Type (String)
+- Allowed values: LANGUAGE_LOCALIZATION, IMAGE, SCRIPT, BINARY, CUSTOMIZED_INSTALLER_TRANSFO...
+      - Allowed: `LANGUAGE_LOCALIZATION`, `IMAGE`, `SCRIPT`, `BINARY`, `CUSTOMIZED_INSTALLER_TRANSFORM`, `LOCALIZED_INSTALLER_TRANSFORM`
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **language** (`string`) - Language (String)
+    - **operating_system** (`string`) - Operating System (String)
+- Allowed values: WINDOWS, MAC, LINUX
+      - Allowed: `WINDOWS`, `MAC`, `LINUX`
+    - **script_type** (`string`) - Script Type (String)
+- Allowed values: ON_CONNECT, ON_DISCONNECT
+      - Allowed: `ON_CONNECT`, `ON_DISCONNECT`
+  - **secure_client_custom_attributes** (`array`) - Secure Client Custom Attributes (List - Object)
+
+Elements:
+- name (required)
+- attribute_type (required)
+- defer_update_...
+    - **name** (`string`) **(required)** - Name (String)
+    - **attribute_type** (`string`) **(required)** - Attribute Type (String)
+- Allowed values: ALLOW_DEFER_UPDATE, PER_APP_VPN, DYNAMIC_SPLIT_TUNNELING, USER_DEFINED_CUSTOM_...
+      - Allowed: `ALLOW_DEFER_UPDATE`, `PER_APP_VPN`, `DYNAMIC_SPLIT_TUNNELING`, `USER_DEFINED_CUSTOM_ATTR`
+    - **defer_update_default_action** (`string`) - Defer Update Default Action (String)
+- Allowed values: DEFER, UPDATE
+      - Allowed: `DEFER`, `UPDATE`
+    - **defer_update_minimum_secure_client_version** (`string`) - Defer Update Minimum Secure Client Version (String)
+    - **defer_update_prompt_dismiss_timeout** (`integer`) - Defer Update Prompt Dismiss Timeout (Integer)
+- Minimum value: 1
+- Maximum value: 300
+      - Range: 1 - 300
+    - **defer_update_prompt_type** (`string`) - Defer Update Prompt Type (String)
+- Allowed values: SHOW_UNTIL_USER_ACTION, SHOW_UNTIL_TIMEOUT, NO_PROMPT_AUTO_ACTION
+      - Allowed: `SHOW_UNTIL_USER_ACTION`, `SHOW_UNTIL_TIMEOUT`, `NO_PROMPT_AUTO_ACTION`
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **dynamic_split_tunnel_excluded_domains** (`array`) - Dynamic Split Tunnel Excluded Domains (List - String)
+    - **dynamic_split_tunnel_included_domains** (`array`) - Dynamic Split Tunnel Included Domains (List - String)
+    - **per_app_vpn_value** (`string`) - Per App VPN Value (String)
+    - **user_defined_attribute_name** (`string`) - User Defined Attribute Name (String)
+    - **user_defined_attribute_value** (`string`) - User Defined Attribute Value (String)
+  - **group_policies** (`array`) - Group Policies (List - Object)
+
+Elements:
+- name (required)
+- description
+- general
+- secure_client
+- advanced
+    - **name** (`string`) **(required)** - Name (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **general** (`object`) - General (Object)
+
+Elements:
+- protocol_ssl
+- protocol_ipsec_ikev2
+- ipv4_address_pools
+- banner
+- primary_dns_server
+- s...
+      - **protocol_ssl** (`boolean`) - Protocol Ssl (Boolean)
+- Default value: true
+        - Default: `true`
+      - **protocol_ipsec_ikev2** (`boolean`) - Protocol Ipsec Ikev2 (Boolean)
+- Default value: true
+        - Default: `true`
+      - **ipv4_address_pools** (`array`) - Ipv4 Address Pools (List - String)
+      - **banner** (`string`) - Banner (String)
+      - **primary_dns_server** (`string`) - Primary DNS Server (String)
+      - **secondary_dns_server** (`string`) - Secondary DNS Server (String)
+      - **primary_wins_server** (`string`) - Primary Wins Server (String)
+      - **secondary_wins_server** (`string`) - Secondary Wins Server (String)
+      - **default_domain** (`string`) - Default Domain (String)
+      - **ipv4_dhcp_network_scope** (`string`) - Ipv4 DHCP Network Scope (String)
+      - **ipv4_split_tunnel_policy** (`string`) - Ipv4 Split Tunnel Policy (String)
+- Default value: TUNNEL_ALL
+- Allowed values: TUNNEL_ALL, TUNNEL_SPECIFIED, EXCLUDE_SP...
+        - Allowed: `TUNNEL_ALL`, `TUNNEL_SPECIFIED`, `EXCLUDE_SPECIFIED_OVER_TUNNEL` | Default: `TUNNEL_ALL`
+      - **ipv6_split_tunnel_policy** (`string`) - IPv6 Split Tunnel Policy (String)
+- Default value: TUNNEL_ALL
+- Allowed values: TUNNEL_ALL, TUNNEL_SPECIFIED, EXCLUDE_SP...
+        - Allowed: `TUNNEL_ALL`, `TUNNEL_SPECIFIED`, `EXCLUDE_SPECIFIED_OVER_TUNNEL` | Default: `TUNNEL_ALL`
+      - **split_tunnel_access_list** (`string`) - Split Tunnel Access List (String)
+      - **dns_request_split_tunnel_policy** (`string`) - DNS Request Split Tunnel Policy (String)
+- Default value: USE_SPLIT_TUNNEL_SETTING
+- Allowed values: USE_SPLIT_TUNNEL_SE...
+        - Allowed: `USE_SPLIT_TUNNEL_SETTING`, `TUNNEL_ALL`, `TUNNEL_SPECIFIED_DOMAINS` | Default: `USE_SPLIT_TUNNEL_SETTING`
+      - **dns_request_split_tunnel_domains** (`array`) - DNS Request Split Tunnel Domains (List - String)
+    - **secure_client** (`object`) - Secure Client (Object)
+
+Elements:
+- profile
+- management_profile
+- modules
+- ssl_compression
+- dtls_compression
+- mtu_si...
+      - **profile** (`string`) - Profile (String)
+      - **management_profile** (`string`) - Management Profile (String)
+      - **modules** (`array`) - Modules (List - Object)
+
+Elements:
+- type
+- profile_name
+- download_module
+        - **type** (`string`) - Type (String)
+- Allowed values: AMP_ENABLER, FEEDBACK, ISE_POSTURE, NETWORK_ACCESS_MANAGER, NETWORK_VISIBILITY, UMBRELLA...
+          - Allowed: `AMP_ENABLER`, `FEEDBACK`, `ISE_POSTURE`, `NETWORK_ACCESS_MANAGER`, `NETWORK_VISIBILITY`, `UMBRELLA_ROAMING`, `WEB_SECURITY`, `START_BEFORE_LOGIN`, `DART`
+        - **profile_name** (`string`) - Profile Name (String)
+        - **download_module** (`boolean`) - Download Module (Boolean)
+      - **ssl_compression** (`string`) - Ssl Compression (String)
+- Default value: DISABLED
+- Allowed values: DISABLED, DEFLATE, LZS
+        - Allowed: `DISABLED`, `DEFLATE`, `LZS` | Default: `DISABLED`
+      - **dtls_compression** (`string`) - Dtls Compression (String)
+- Default value: DISABLED
+- Allowed values: DISABLED, LZS
+        - Allowed: `DISABLED`, `LZS` | Default: `DISABLED`
+      - **mtu_size** (`integer`) - MTU Size (Integer)
+- Default value: 1406
+- Minimum value: 576
+- Maximum value: 1462
+        - Default: `1406` | Range: 576 - 1462
+      - **ignore_df_bit** (`boolean`) - Ignore Df Bit (Boolean)
+- Default value: false
+        - Default: `false`
+      - **keep_alive_messages_interval** (`integer`) - Keep Alive Messages Interval (Integer)
+- Default value: 20
+- Minimum value: 15
+- Maximum value: 600
+        - Default: `20` | Range: 15 - 600
+      - **gateway_dead_peer_detection_interval** (`integer`) - Gateway Dead Peer Detection Interval (Integer)
+- Default value: 30
+- Minimum value: 5
+- Maximum value: 3600
+        - Default: `30` | Range: 5 - 3600
+      - **client_dead_peer_detection_interval** (`integer`) - Client Dead Peer Detection Interval (Integer)
+- Default value: 30
+- Minimum value: 5
+- Maximum value: 3600
+        - Default: `30` | Range: 5 - 3600
+      - **client_bypass_protocol** (`boolean`) - Client Bypass Protocol (Boolean)
+- Default value: false
+        - Default: `false`
+      - **ssl_rekey_method** (`string`) - Ssl Rekey Method (String)
+- Default value: NEW_TUNNEL
+- Allowed values: NEW_TUNNEL, EXISTING_TUNNEL
+        - Allowed: `NEW_TUNNEL`, `EXISTING_TUNNEL` | Default: `NEW_TUNNEL`
+      - **ssl_rekey_interval** (`integer`) - Ssl Rekey Interval (Integer)
+- Default value: 4
+- Minimum value: 4
+- Maximum value: 10080
+        - Default: `4` | Range: 4 - 10080
+      - **client_firewall_private_network_rules_access_list** (`string`) - Client Firewall Private Network Rules Access List (String)
+      - **client_firewall_public_network_rules_access_list** (`string`) - Client Firewall Public Network Rules Access List (String)
+      - **custom_attributes** (`array`) - Custom Attributes (List - String)
+    - **advanced** (`object`) - Advanced (Object)
+
+Elements:
+- traffic_filter_access_list
+- restrict_vpn_to_vlan
+- access_hours_time_range
+- simultaneou...
+      - **traffic_filter_access_list** (`string`) - Traffic Filter Access List (String)
+      - **restrict_vpn_to_vlan** (`integer`) - Restrict VPN To Vlan (Integer)
+- Minimum value: 1
+- Maximum value: 4094
+        - Range: 1 - 4094
+      - **access_hours_time_range** (`string`) - Access Hours Time Range (String)
+      - **simultaneous_logins_per_user** (`integer`) - Simultaneous Logins Per User (Integer)
+- Default value: 3
+- Maximum value: 2147483647
+        - Default: `3` | Range: .. - 2147483647
+      - **maximum_connection_time** (`integer`) - Maximum Connection Time (Integer)
+- Minimum value: 1
+- Maximum value: 4473924
+        - Range: 1 - 4473924
+      - **maximum_connection_time_alert_interval** (`integer`) - Maximum Connection Time Alert Interval (Integer)
+- Minimum value: 1
+- Maximum value: 30
+        - Range: 1 - 30
+      - **idle_timeout** (`integer`) - Idle Timeout (Integer)
+- Default value: 30
+- Minimum value: 1
+- Maximum value: 4473924
+        - Default: `30` | Range: 1 - 4473924
+      - **idle_timeout_alert_interval** (`integer`) - Idle Timeout Alert Interval (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 30
+        - Default: `1` | Range: 1 - 30
+- **vpns** (`object`) - Vpns (Object)
+
+Elements:
+- site_to_site
+- remote_access
+  - **site_to_site** (`array`) - Site To Site (List - Object)
+
+Elements:
+- name (required)
+- network_topology (required)
+- route_based (required)
+- ikev1...
+    - **name** (`string`) **(required)** - Name (String)
+    - **network_topology** (`string`) **(required)** - Network Topology (String)
+- Allowed values: POINT_TO_POINT, HUB_AND_SPOKE, FULL_MESH
+      - Allowed: `POINT_TO_POINT`, `HUB_AND_SPOKE`, `FULL_MESH`
+    - **route_based** (`boolean`) **(required)** - Route Based (Boolean)
+    - **ikev1** (`boolean`) - Ikev1 (Boolean)
+- Default value: false
+      - Default: `false`
+    - **ikev2** (`boolean`) - Ikev2 (Boolean)
+- Default value: false
+      - Default: `false`
+    - **endpoints** (`array`) **(required)** - Endpoints (List - Object)
+
+Elements:
+- name (required)
+- peer_type (required)
+- extranet_device (required)
+- allow_incom...
+      - **name** (`string`) **(required)** - Name (String)
+      - **peer_type** (`string`) **(required)** - Peer Type (String)
+- Allowed values: PEER, HUB, SPOKE
+        - Allowed: `PEER`, `HUB`, `SPOKE`
+      - **extranet_device** (`boolean`) **(required)** - Extranet Device (Boolean)
+      - **allow_incoming_ikev2_routes** (`boolean`) - Allow Incoming Ikev2 Routes (Boolean)
+- Default value: true
+        - Default: `true`
+      - **backup_interface_logical_name** (`string`) - Backup Interface Logical Name (String)
+      - **backup_interface_public_ip_address** (`string`) - Backup Interface Public IP Address (String)
+- IPv4 or IPv6 address
+      - **backup_local_identity_type** (`string`) - Backup Local Identity Type (String)
+- Allowed values: ADDRESS, AUTO, EMAILID, HOSTNAME, KEYID
+        - Allowed: `ADDRESS`, `AUTO`, `EMAILID`, `HOSTNAME`, `KEYID`
+      - **backup_local_identity_string** (`string`) - Backup Local Identity String (String)
+      - **connection_type** (`string`) - Connection Type (String)
+- Default value: ORIGINATE_ONLY
+- Allowed values: ORIGINATE_ONLY, ANSWER_ONLY, BIDIRECTIONAL
+        - Allowed: `ORIGINATE_ONLY`, `ANSWER_ONLY`, `BIDIRECTIONAL` | Default: `ORIGINATE_ONLY`
+      - **extranet_dynamic_ip** (`boolean`) - Extranet Dynamic IP (Boolean)
+      - **extranet_ip_addresses** (`array`) - Extranet IP Addresses (List - String)
+      - **interface_logical_name** (`string`) - Interface Logical Name (String)
+      - **interface_ipv6_address** (`string`) - Interface IPv6 Address (String)
+      - **interface_public_ip_address** (`string`) - Interface Public IP Address (String)
+- IPv4 or IPv6 address
+      - **local_identity_type** (`string`) - Local Identity Type (String)
+- Allowed values: ADDRESS, AUTO, EMAILID, HOSTNAME, KEYID
+        - Allowed: `ADDRESS`, `AUTO`, `EMAILID`, `HOSTNAME`, `KEYID`
+      - **local_identity_string** (`string`) - Local Identity String (String)
+      - **nat_exemption** (`boolean`) - Nat Exemption (Boolean)
+      - **nat_exemption_inside_interface** (`string`) - Nat Exemption Inside Interface (String)
+      - **nat_traversal** (`boolean`) - Nat Traversal (Boolean)
+- Default value: true
+        - Default: `true`
+      - **override_remote_vpn_filter_access_list** (`string`) - Override Remote VPN Filter Access List (String)
+      - **protected_networks** (`array`) - Protected Networks (List - String)
+      - **protected_networks_access_list** (`string`) - Protected Networks Access List (String)
+      - **reverse_route_injection** (`boolean`) - Reverse Route Injection (Boolean)
+- Default value: false
+        - Default: `false`
+      - **send_virtual_tunnel_interface_ip_to_peer** (`boolean`) - Send Virtual Tunnel Interface IP To Peer (Boolean)
+      - **vpn_filter_access_list** (`string`) - VPN Filter Access List (String)
+    - **ike_settings** (`object`) - Ike Settings (Object)
+
+Elements:
+- ikev1_authentication_type
+- ikev1_automatic_pre_shared_key_length
+- ikev1_certificate...
+      - **ikev1_authentication_type** (`string`) - Ikev1 Authentication Type (String)
+- Allowed values: MANUAL_PRE_SHARED_KEY, AUTOMATIC_PRE_SHARED_KEY, CERTIFICATE
+        - Allowed: `MANUAL_PRE_SHARED_KEY`, `AUTOMATIC_PRE_SHARED_KEY`, `CERTIFICATE`
+      - **ikev1_automatic_pre_shared_key_length** (`integer`) - Ikev1 Automatic Pre Shared Key Length (Integer)
+- Minimum value: 1
+- Maximum value: 127
+        - Range: 1 - 127
+      - **ikev1_certificate** (`string`) - Ikev1 Certificate (String)
+      - **ikev1_manual_pre_shared_key** (`string`) - Ikev1 Manual Pre Shared Key (String)
+      - **ikev1_policies** (`array`) - Ikev1 Policies (List - String)
+      - **ikev2_authentication_type** (`string`) - Ikev2 Authentication Type (String)
+- Allowed values: MANUAL_PRE_SHARED_KEY, AUTOMATIC_PRE_SHARED_KEY, CERTIFICATE
+        - Allowed: `MANUAL_PRE_SHARED_KEY`, `AUTOMATIC_PRE_SHARED_KEY`, `CERTIFICATE`
+      - **ikev2_automatic_pre_shared_key_length** (`integer`) - Ikev2 Automatic Pre Shared Key Length (Integer)
+- Minimum value: 1
+- Maximum value: 127
+        - Range: 1 - 127
+      - **ikev2_certificate** (`string`) - Ikev2 Certificate (String)
+      - **ikev2_enforce_hex_based_pre_shared_key** (`boolean`) - Ikev2 Enforce Hex Based Pre Shared Key (Boolean)
+      - **ikev2_manual_pre_shared_key** (`string`) - Ikev2 Manual Pre Shared Key (String)
+      - **ikev2_policies** (`array`) - Ikev2 Policies (List - String)
+    - **ipsec_settings** (`object`) - Ipsec Settings (Object)
+
+Elements:
+- crypto_map_type
+- do_not_fragment_policy
+- ikev1_ipsec_proposals
+- ikev2_ipsec_prop...
+      - **crypto_map_type** (`string`) - Crypto Map Type (String)
+- Allowed values: STATIC, DYNAMIC
+        - Allowed: `STATIC`, `DYNAMIC`
+      - **do_not_fragment_policy** (`string`) - Do Not Fragment Policy (String)
+- Default value: NONE
+- Allowed values: SET, COPY, CLEAR, NONE
+        - Allowed: `SET`, `COPY`, `CLEAR`, `NONE` | Default: `NONE`
+      - **ikev1_ipsec_proposals** (`array`) - Ikev1 Ipsec Proposals (List - String)
+      - **ikev2_ipsec_proposals** (`array`) - Ikev2 Ipsec Proposals (List - String)
+      - **ikev2_mode** (`string`) - Ikev2 Mode (String)
+- Default value: TUNNEL
+- Allowed values: TUNNEL, TRANSPORT_PREFERRED, TRANSPORT_REQUIRED
+        - Allowed: `TUNNEL`, `TRANSPORT_PREFERRED`, `TRANSPORT_REQUIRED` | Default: `TUNNEL`
+      - **lifetime_duration** (`integer`) - Lifetime Duration (Integer)
+- Default value: 28800
+- Minimum value: 120
+- Maximum value: 2147483647
+        - Default: `28800` | Range: 120 - 2147483647
+      - **lifetime_size** (`integer`) - Lifetime Size (Integer)
+- Default value: 4608000
+- Minimum value: 10
+- Maximum value: 2147483647
+        - Default: `4608000` | Range: 10 - 2147483647
+      - **perfect_forward_secrecy** (`boolean`) - Perfect Forward Secrecy (Boolean)
+- Default value: false
+        - Default: `false`
+      - **perfect_forward_secrecy_modulus_group** (`integer`) - Perfect Forward Secrecy Modulus Group (Integer)
+- Minimum value: 1
+- Maximum value: 31
+        - Range: 1 - 31
+      - **reverse_route_injection** (`boolean`) - Reverse Route Injection (Boolean)
+- Default value: true
+        - Default: `true`
+      - **security_association_strength_enforcement** (`boolean`) - Security Association Strength Enforcement (Boolean)
+- Default value: false
+        - Default: `false`
+      - **tfc** (`boolean`) - Tfc (Boolean)
+- Default value: false
+        - Default: `false`
+      - **tfc_burst_bytes** (`integer`) - Tfc Burst Bytes (Integer)
+- Maximum value: 16
+        - Range: .. - 16
+      - **tfc_payload_bytes** (`integer`) - Tfc Payload Bytes (Integer)
+- Maximum value: 1024
+        - Range: .. - 1024
+      - **tfc_timeout** (`integer`) - Tfc Timeout (Integer)
+- Maximum value: 60
+        - Range: .. - 60
+      - **validate_incoming_icmp_error_messages** (`boolean`) - Validate Incoming Icmp Error Messages (Boolean)
+- Default value: false
+        - Default: `false`
+    - **advanced_settings** (`object`) - Advanced Settings (Object)
+
+Elements:
+- ike_keepalive
+- ike_keepalive_threshold
+- ike_keepalive_retry_interval
+- ike_ide...
+      - **ike_keepalive** (`string`) - Ike Keepalive (String)
+- Default value: ENABLED
+- Allowed values: DISABLED, ENABLED, ENABLED_INFINITE
+        - Allowed: `DISABLED`, `ENABLED`, `ENABLED_INFINITE` | Default: `ENABLED`
+      - **ike_keepalive_threshold** (`integer`) - Ike Keepalive Threshold (Integer)
+- Default value: 10
+- Minimum value: 10
+- Maximum value: 3600
+        - Default: `10` | Range: 10 - 3600
+      - **ike_keepalive_retry_interval** (`integer`) - Ike Keepalive Retry Interval (Integer)
+- Default value: 2
+- Minimum value: 1
+- Maximum value: 10
+        - Default: `2` | Range: 1 - 10
+      - **ike_identity_sent_to_peers** (`string`) - Ike Identity Sent To Peers (String)
+- Default value: AUTO_OR_DN
+- Allowed values: IP_ADDRESS, HOST_NAME, AUTO_OR_DN
+        - Allowed: `IP_ADDRESS`, `HOST_NAME`, `AUTO_OR_DN` | Default: `AUTO_OR_DN`
+      - **ike_peer_identity_validation** (`string`) - Ike Peer Identity Validation (String)
+- Default value: REQUIRED
+- Allowed values: DO_NOT_CHECK, REQUIRED, IF_SUPPORTED_B...
+        - Allowed: `DO_NOT_CHECK`, `REQUIRED`, `IF_SUPPORTED_BY_CERT` | Default: `REQUIRED`
+      - **ike_aggressive_mode** (`boolean`) - Ike Aggressive Mode (Boolean)
+- Default value: false
+        - Default: `false`
+      - **ike_notification_on_tunnel_disconnect** (`boolean`) - Ike Notification On Tunnel Disconnect (Boolean)
+- Default value: false
+        - Default: `false`
+      - **ikev2_cookie_challenge** (`string`) - Ikev2 Cookie Challenge (String)
+- Default value: CUSTOM
+- Allowed values: CUSTOM, ALWAYS, NEVER
+        - Allowed: `CUSTOM`, `ALWAYS`, `NEVER` | Default: `CUSTOM`
+      - **ikev2_threshold_to_challenge_incoming_cookies** (`integer`) - Ikev2 Threshold To Challenge Incoming Cookies (Integer)
+- Default value: 50
+- Maximum value: 100
+        - Default: `50` | Range: .. - 100
+      - **ikev2_number_of_sas_allowed_in_negotiation** (`integer`) - Ikev2 Number Of Sas Allowed In Negotiation (Integer)
+- Default value: 100
+- Minimum value: 1
+- Maximum value: 100
+        - Default: `100` | Range: 1 - 100
+      - **ikev2_maximum_number_of_sas_allowed** (`integer`) - Ikev2 Maximum Number Of Sas Allowed (Integer)
+      - **ipsec_fragmentation_before_encryption** (`boolean`) - Ipsec Fragmentation Before Encryption (Boolean)
+- Default value: true
+        - Default: `true`
+      - **ipsec_path_maximum_transmission_unit_aging_reset_interval** (`integer`) - Ipsec Path Maximum Transmission Unit Aging Reset Interval (Integer)
+- Minimum value: 10
+- Maximum value: 30
+        - Range: 10 - 30
+      - **spoke_to_spoke_connectivity_through_hub** (`boolean`) - Spoke To Spoke Connectivity Through Hub (Boolean)
+- Default value: false
+        - Default: `false`
+      - **nat_keepalive_message_traversal_interval** (`integer`) - Nat Keepalive Message Traversal Interval (Integer)
+- Default value: 20
+- Minimum value: 10
+- Maximum value: 3600
+        - Default: `20` | Range: 10 - 3600
+      - **vpn_idle_timeout_value** (`integer`) - VPN Idle Timeout Value (Integer)
+- Default value: 30
+- Minimum value: 1
+- Maximum value: 35791394
+        - Default: `30` | Range: 1 - 35791394
+      - **sgt_propagation_over_virtual_tunnel_interface** (`boolean`) - SGT Propagation Over Virtual Tunnel Interface (Boolean)
+- Default value: false
+        - Default: `false`
+      - **bypass_access_control_policy_for_decrypted_traffic** (`boolean`) - Bypass Access Control Policy For Decrypted Traffic (Boolean)
+- Default value: false
+        - Default: `false`
+      - **cert_use_certificate_map_configured_in_endpoint_to_determine_tunnel** (`boolean`) - Cert Use Certificate Map Configured In Endpoint To Determine Tunnel (Boolean)
+- Default value: false
+        - Default: `false`
+      - **cert_use_ou_to_determine_tunnel** (`boolean`) - Cert Use Ou To Determine Tunnel (Boolean)
+- Default value: true
+        - Default: `true`
+      - **cert_use_ike_identity_to_determine_tunnel** (`boolean`) - Cert Use Ike Identity To Determine Tunnel (Boolean)
+- Default value: true
+        - Default: `true`
+      - **cert_use_peer_ip_address_to_determine_tunnel** (`boolean`) - Cert Use Peer IP Address To Determine Tunnel (Boolean)
+- Default value: true
+        - Default: `true`
+  - **remote_access** (`array`) - Remote Access (List - Object)
+
+Elements:
+- name (required)
+- description
+- protocol_ssl
+- protocol_ipsec_ikev2
+- local_r...
+    - **name** (`string`) **(required)** - Name (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **protocol_ssl** (`boolean`) - Protocol Ssl (Boolean)
+- Default value: true
+      - Default: `true`
+    - **protocol_ipsec_ikev2** (`boolean`) - Protocol Ipsec Ikev2 (Boolean)
+- Default value: true
+      - Default: `true`
+    - **local_realm** (`string`) - Local Realm (String)
+    - **access_interfaces** (`array`) **(required)** - Access Interfaces (List - Object)
+
+Elements:
+- name (required)
+- protocol_ssl
+- protocol_ipsec_ikev2
+- protocol_ssl_dtls...
+      - **name** (`string`) **(required)** - Name (String)
+      - **protocol_ssl** (`boolean`) - Protocol Ssl (Boolean)
+      - **protocol_ipsec_ikev2** (`boolean`) - Protocol Ipsec Ikev2 (Boolean)
+      - **protocol_ssl_dtls** (`boolean`) - Protocol Ssl Dtls (Boolean)
+      - **interface_specific_certificate** (`string`) - Interface Specific Certificate (String)
+    - **allow_users_to_select_connection_profile** (`boolean`) - Allow Users To Select Connection Profile (Boolean)
+- Default value: true
+      - Default: `true`
+    - **web_access_port** (`integer`) - Web Access Port (Integer)
+- Default value: 443
+- Minimum value: 1
+- Maximum value: 65535
+      - Default: `443` | Range: 1 - 65535
+    - **dtls_port** (`integer`) - Dtls Port (Integer)
+- Default value: 443
+- Minimum value: 1
+- Maximum value: 65535
+      - Default: `443` | Range: 1 - 65535
+    - **ssl_global_identity_certificate** (`string`) - Ssl Global Identity Certificate (String)
+    - **ipsec_ikev2_identity_certificate** (`string`) - Ipsec Ikev2 Identity Certificate (String)
+    - **service_access** (`string`) - Service Access (String)
+    - **bypass_access_control_policy_for_decrypted_traffic** (`boolean`) - Bypass Access Control Policy For Decrypted Traffic (Boolean)
+- Default value: false
+      - Default: `false`
+    - **secure_client_images** (`array`) - Secure Client Images (List - Object)
+
+Elements:
+- name (required)
+- operating_system (required)
+      - **name** (`string`) **(required)** - Name (String)
+      - **operating_system** (`string`) **(required)** - Operating System (String)
+- Allowed values: WINDOWS, MAC, LINUX
+        - Allowed: `WINDOWS`, `MAC`, `LINUX`
+    - **group_policies** (`array`) - Group Policies (List - String)
+    - **ipsec_ikev2_policies** (`array`) - Ipsec Ikev2 Policies (List - String)
+    - **secure_client_customizations** (`object`) - Secure Client Customizations (Object)
+
+Elements:
+- gui_and_text_messages
+- icons_and_images
+- scripts
+- binaries
+- custo...
+      - **gui_and_text_messages** (`array`) - GUI And Text Messages (List - String)
+      - **icons_and_images** (`array`) - Icons And Images (List - String)
+      - **scripts** (`array`) - Scripts (List - String)
+      - **binaries** (`array`) - Binaries (List - String)
+      - **custom_installer_transforms** (`array`) - Custom Installer Transforms (List - String)
+      - **localized_installer_transforms** (`array`) - Localized Installer Transforms (List - String)
+    - **address_assignment_policy** (`object`) - Address Assignment Policy (Object)
+
+Elements:
+- ipv4_use_authorization_server
+- ipv4_use_dhcp
+- ipv4_use_internal_addres...
+      - **ipv4_use_authorization_server** (`boolean`) - Ipv4 Use Authorization Server (Boolean)
+      - **ipv4_use_dhcp** (`boolean`) - Ipv4 Use DHCP (Boolean)
+      - **ipv4_use_internal_address_pool** (`boolean`) - Ipv4 Use Internal Address Pool (Boolean)
+      - **ipv4_internal_address_pool_reuse_interval** (`integer`) - Ipv4 Internal Address Pool Reuse Interval (Integer)
+- Maximum value: 480
+        - Range: .. - 480
+      - **ipv6_use_authorization_server** (`boolean`) - IPv6 Use Authorization Server (Boolean)
+      - **ipv6_use_internal_address_pool** (`boolean`) - IPv6 Use Internal Address Pool (Boolean)
+    - **certificate_map** (`object`) - Certificate Map (Object)
+
+Elements:
+- use_alias_url
+- certificate_to_connection_profile_mappings
+      - **use_alias_url** (`boolean`) - Use Alias Url (Boolean)
+      - **certificate_to_connection_profile_mappings** (`array`) - Certificate To Connection Profile Mappings (List - Object)
+
+Elements:
+- certificate_map (required)
+- connection_profile ...
+        - **certificate_map** (`string`) **(required)** - Certificate Map (String)
+        - **connection_profile** (`string`) **(required)** - Connection Profile (String)
+    - **connection_profiles** (`array`) - Connection Profiles (List - Object)
+
+Elements:
+- name (required)
+- group_policy (required)
+- ipv4_address_pools
+- ipv6_a...
+      - **name** (`string`) **(required)** - Name (String)
+      - **group_policy** (`string`) **(required)** - Group Policy (String)
+      - **ipv4_address_pools** (`array`) - Ipv4 Address Pools (List - String)
+      - **ipv6_address_pools** (`array`) - IPv6 Address Pools (List - String)
+      - **dhcp_servers** (`array`) - DHCP Servers (List - String)
+      - **authentication_method** (`string`) **(required)** - Authentication Method (String)
+- Allowed values: AAA_ONLY, SAML, CLIENT_CERTIFICATE_ONLY, AAA_AND_CLIENT_CERTIFICATE, SA...
+        - Allowed: `AAA_ONLY`, `SAML`, `CLIENT_CERTIFICATE_ONLY`, `AAA_AND_CLIENT_CERTIFICATE`, `SAML_AND_CLIENT_CERTIFICATE`
+      - **multiple_certificate_authentication** (`boolean`) - Multiple Certificate Authentication (Boolean)
+      - **primary_authentication** (`object`) **(required)** - Primary Authentication (Object)
+
+Elements:
+- server (required)
+- fallback_to_local
+- prefill_username_from_certificate_m...
+        - **server** (`object`) **(required)** - Server (String, String)
+        - **fallback_to_local** (`boolean`) - Fallback To Local (Boolean)
+        - **prefill_username_from_certificate_map_primary_field** (`string`) - Prefill Username From Certificate Map Primary Field (String)
+- Allowed values: CN_COMMMON_NAME, C_COUNTRY, DNQ_DN_QUALIF...
+          - Allowed: `CN_COMMMON_NAME`, `C_COUNTRY`, `DNQ_DN_QUALIFIER`, `EA_EMAIL_ADDRESS`, `GENQ_GENERATIONAL_QUALIFIER`, `GN_GIVEN_NAME`, `I_INITIAL`, `L_LOCALITY`, `N_NAME`, `O_ORGANISATION`, `OU_ORGANISATIONAL_UNIT`, `SER_SERIAL_NUMBER`, `SN_SURNAME`, `SP_STATE_PROVINCE`, `T_TITLE`, `... +3 more`
+        - **prefill_username_from_certificate_map_secondary_field** (`string`) - Prefill Username From Certificate Map Secondary Field (String)
+- Allowed values: CN_COMMMON_NAME, C_COUNTRY, DNQ_DN_QUAL...
+          - Allowed: `CN_COMMMON_NAME`, `C_COUNTRY`, `DNQ_DN_QUALIFIER`, `EA_EMAIL_ADDRESS`, `GENQ_GENERATIONAL_QUALIFIER`, `GN_GIVEN_NAME`, `I_INITIAL`, `L_LOCALITY`, `N_NAME`, `O_ORGANISATION`, `OU_ORGANISATIONAL_UNIT`, `SER_SERIAL_NUMBER`, `SN_SURNAME`, `SP_STATE_PROVINCE`, `T_TITLE`, `... +3 more`
+        - **prefill_username_from_certificate_map_entire_dn** (`boolean`) - Prefill Username From Certificate Map Entire Dn (Boolean)
+        - **hide_username_in_login_window** (`boolean`) - Hide Username In Login Window (Boolean)
+      - **secondary_authentication** (`object`) - Secondary Authentication (Object)
+
+Elements:
+- server (required)
+- fallback_to_local
+- prompt_for_username
+- use_primary...
+        - **server** (`object`) **(required)** - Server (String, String)
+        - **fallback_to_local** (`boolean`) - Fallback To Local (Boolean)
+        - **prompt_for_username** (`boolean`) - Prompt For Username (Boolean)
+        - **use_primary_authentication_username** (`boolean`) - Use Primary Authentication Username (Boolean)
+        - **use_secondary_authentication_username_for_reporting** (`boolean`) - Use Secondary Authentication Username For Reporting (Boolean)
+      - **saml_and_certificate_username_must_match** (`boolean`) - Saml And Certificate Username Must Match (Boolean)
+      - **saml_use_external_browser** (`boolean`) - Saml Use External Browser (Boolean)
+      - **authorization_server** (`string`) - Authorization Server (String)
+      - **allow_connection_only_if_user_exists_in_authorization_database** (`boolean`) - Allow Connection Only If User Exists In Authorization Database (Boolean)
+      - **accounting_server** (`string`) - Accounting Server (String)
+      - **strip_realm_from_username** (`boolean`) - Strip Realm From Username (Boolean)
+      - **strip_group_from_username** (`boolean`) - Strip Group From Username (Boolean)
+      - **password_management_notify_user_on_password_expiry_day** (`boolean`) - Password Management Notify User On Password Expiry Day (Boolean)
+      - **password_management_advance_password_expiration_notification** (`integer`) - Password Management Advance Password Expiration Notification (Integer)
+- Minimum value: 1
+- Maximum value: 180
+        - Range: 1 - 180
+      - **alias_names** (`array`) - Alias Names (List - Object)
+
+Elements:
+- name (required)
+- enabled
+        - **name** (`string`) **(required)** - Name (String)
+        - **enabled** (`boolean`) - Enabled (Boolean)
+      - **alias_urls** (`array`) - Alias URLs (List - Object)
+
+Elements:
+- url_object (required)
+- enabled
+        - **url_object** (`string`) **(required)** - Url Object (String)
+        - **enabled** (`boolean`) - Enabled (Boolean)
+    - **ldap_attribute_maps** (`array`) - Ldap Attribute Maps (List - Object)
+
+Elements:
+- ad_ldap_realm (required)
+- attribute_maps (required)
+      - **ad_ldap_realm** (`string`) **(required)** - Ad Ldap Realm (String)
+      - **attribute_maps** (`array`) **(required)** - Attribute Maps (List - Object)
+
+Elements:
+- ldap_attribute_name (required)
+- cisco_attribute_name (required)
+- value_map...
+        - **ldap_attribute_name** (`string`) **(required)** - Ldap Attribute Name (String)
+        - **cisco_attribute_name** (`string`) **(required)** - Cisco Attribute Name (String)
+        - **value_maps** (`array`) - Value Maps (List - Object)
+
+Elements:
+- ldap_attribute_value (required)
+- cisco_attribute_value (required)
+          - **ldap_attribute_value** (`string`) **(required)** - Ldap Attribute Value (String)
+          - **cisco_attribute_value** (`string`) **(required)** - Cisco Attribute Value (String)
+    - **load_balancing** (`object`) - Load Balancing (Object)
+
+Elements:
+- ipv4_group_address (required)
+- ipv6_group_address
+- interface (required)
+- port
+- ...
+      - **ipv4_group_address** (`string`) **(required)** - Ipv4 Group Address (String)
+- IPv4 or IPv6 address
+      - **ipv6_group_address** (`string`) - IPv6 Group Address (String)
+- IPv4 or IPv6 address
+      - **interface** (`string`) **(required)** - Interface (String)
+      - **port** (`integer`) - Port (Integer)
+- Default value: 9023
+- Minimum value: 1
+- Maximum value: 65535
+        - Default: `9023` | Range: 1 - 65535
+      - **ipsec_encryption_key** (`string`) - Ipsec Encryption Key (String)
+- Minimum length: 4
+- Maximum length: 16
+        - Length: 4 - 16
+      - **send_fqdn_to_peer_devices_instead_of_ip** (`boolean`) - Send FQDN To Peer Devices Instead Of IP (Boolean)
+- Default value: false
+        - Default: `false`
+      - **ikev2_redirect_phase** (`string`) - Ikev2 Redirect Phase (String)
+- Default value: DURING_SA_AUTHENTICATION
+- Allowed values: DURING_SA_AUTHENTICATION, DURI...
+        - Allowed: `DURING_SA_AUTHENTICATION`, `DURING_SA_INITIALIZATION` | Default: `DURING_SA_AUTHENTICATION`
+    - **ipsec_crypto_maps** (`array`) - Ipsec Crypto Maps (List - Object)
+
+Elements:
+- interface (required)
+- ikev2_ipsec_proposals (required)
+- reverse_route_i...
+      - **interface** (`string`) **(required)** - Interface (String)
+      - **ikev2_ipsec_proposals** (`array`) **(required)** - Ikev2 Ipsec Proposals (List - String)
+      - **reverse_route_injection** (`boolean`) - Reverse Route Injection (Boolean)
+- Default value: true
+        - Default: `true`
+      - **client_services_port** (`integer`) - Client Services Port (Integer)
+- Default value: 443
+- Minimum value: 1
+- Maximum value: 65535
+        - Default: `443` | Range: 1 - 65535
+      - **perfect_forward_secrecy_modulus_group** (`string`) - Perfect Forward Secrecy Modulus Group (String)
+- Allowed values: 1, 2, 5, 14, 15, 16, 19, 20, 21, 24, 31
+        - Allowed: `1`, `2`, `5`, `14`, `15`, `16`, `19`, `20`, `21`, `24`, `31`
+      - **lifetime_duration** (`integer`) - Lifetime Duration (Integer)
+- Minimum value: 120
+- Maximum value: 2147483647
+        - Range: 120 - 2147483647
+      - **lifetime_size** (`integer`) - Lifetime Size (Integer)
+- Default value: 4608000
+- Minimum value: 10
+- Maximum value: 2147483647
+        - Default: `4608000` | Range: 10 - 2147483647
+      - **validate_incoming_icmp_error_messages** (`boolean`) - Validate Incoming Icmp Error Messages (Boolean)
+- Default value: false
+        - Default: `false`
+      - **do_not_fragment_policy** (`string`) - Do Not Fragment Policy (String)
+- Default value: NONE
+- Allowed values: SET, COPY, CLEAR, NONE
+        - Allowed: `SET`, `COPY`, `CLEAR`, `NONE` | Default: `NONE`
+      - **tfc_burst_bytes** (`integer`) - Tfc Burst Bytes (Integer)
+- Maximum value: 16
+        - Range: .. - 16
+      - **tfc_payload_bytes** (`integer`) - Tfc Payload Bytes (Integer)
+- Maximum value: 1024
+        - Range: .. - 1024
+      - **tfc_timeout** (`integer`) - Tfc Timeout (Integer)
+- Maximum value: 60
+        - Range: .. - 60
+    - **ipsec_ike_parameters** (`object`) - Ipsec Ike Parameters (Object)
+
+Elements:
+- ikev2_identity_sent_to_peer
+- ikev2_notification_on_tunnel_disconnect
+- ikev2...
+      - **ikev2_identity_sent_to_peer** (`string`) - Ikev2 Identity Sent To Peer (String)
+- Default value: AUTO_OR_DN
+- Allowed values: IP_ADDRESS, HOST_NAME, AUTO_OR_DN
+        - Allowed: `IP_ADDRESS`, `HOST_NAME`, `AUTO_OR_DN` | Default: `AUTO_OR_DN`
+      - **ikev2_notification_on_tunnel_disconnect** (`boolean`) - Ikev2 Notification On Tunnel Disconnect (Boolean)
+- Default value: false
+        - Default: `false`
+      - **ikev2_do_not_reboot_until_all_sessions_are_terminated** (`boolean`) - Ikev2 Do Not Reboot Until All Sessions Are Terminated (Boolean)
+- Default value: false
+        - Default: `false`
+      - **ikev2_cookie_challenge** (`string`) - Ikev2 Cookie Challenge (String)
+- Default value: CUSTOM
+- Allowed values: CUSTOM, ALWAYS, NEVER
+        - Allowed: `CUSTOM`, `ALWAYS`, `NEVER` | Default: `CUSTOM`
+      - **ikev2_threshold_to_challenge_incoming_cookies** (`integer`) - Ikev2 Threshold To Challenge Incoming Cookies (Integer)
+- Default value: 50
+- Minimum value: 1
+- Maximum value: 100
+        - Default: `50` | Range: 1 - 100
+      - **ikev2_number_of_sas_allowed_in_negotiation** (`integer`) - Ikev2 Number Of Sas Allowed In Negotiation (Integer)
+- Default value: 100
+- Minimum value: 1
+- Maximum value: 100
+        - Default: `100` | Range: 1 - 100
+      - **ikev2_maximum_number_of_sas_allowed** (`integer`) - Ikev2 Maximum Number Of Sas Allowed (Integer)
+- Default value: -1
+        - Default: `-1`
+      - **ipsec_path_maximum_transmission_unit_aging_reset_interval** (`integer`) - Ipsec Path Maximum Transmission Unit Aging Reset Interval (Integer)
+- Minimum value: 10
+- Maximum value: 30
+        - Range: 10 - 30
+      - **nat_keepalive_message_traversal_interval** (`integer`) - Nat Keepalive Message Traversal Interval (Integer)
+- Default value: 20
+- Minimum value: 10
+- Maximum value: 3600
+        - Default: `20` | Range: 10 - 3600
+- **integrations** (`object`) - Integrations (Object)
+
+Elements:
+- ad_ldap_realms
+- local_realms
+  - **ad_ldap_realms** (`array`) - Ad Ldap Realms (List - Object)
+
+Elements:
+- name (required)
+- realm_type (required)
+- base_dn (required)
+- group_dn (req...
+    - **name** (`string`) **(required)** - Name (String)
+    - **realm_type** (`string`) **(required)** - Realm Type (String)
+- Allowed values: AD, LDAP
+      - Allowed: `AD`, `LDAP`
+    - **base_dn** (`string`) **(required)** - Base Dn (String)
+    - **group_dn** (`string`) **(required)** - Group Dn (String)
+    - **directory_username** (`string`) **(required)** - Directory Username (String)
+    - **directory_password** (`string`) **(required)** - Directory Password (String)
+    - **directory_servers** (`array`) **(required)** - Directory Servers (List - Object)
+
+Elements:
+- hostname (required)
+- port (required)
+- encryption_protocol (required)
+- ...
+      - **hostname** (`string`) **(required)** - Hostname (String)
+      - **port** (`integer`) **(required)** - Port (Integer)
+- Minimum value: 1
+- Maximum value: 65535
+        - Range: 1 - 65535
+      - **encryption_protocol** (`string`) **(required)** - Encryption Protocol (String)
+- Allowed values: NONE, LDAPS, STARTTLS
+        - Allowed: `NONE`, `LDAPS`, `STARTTLS`
+      - **ca_certificate** (`string`) - CA Certificate (String)
+      - **interface_group** (`string`) - Interface Group (String)
+      - **use_routing_to_select_interface** (`boolean`) - Use Routing To Select Interface (Boolean)
+    - **ad_join_password** (`string`) - Ad Join Password (String)
+    - **ad_join_username** (`string`) - Ad Join Username (String)
+    - **ad_primary_domain** (`string`) - Ad Primary Domain (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255
+    - **enabled** (`boolean`) - Enabled (Boolean)
+- Default value: true
+      - Default: `true`
+    - **excluded_groups** (`array`) - Excluded Groups (List - String)
+    - **excluded_users** (`array`) - Excluded Users (List - String)
+    - **group_attribute** (`object`) - Group Attribute (String, String)
+- Default value: uniqueMember
+      - Default: `uniqueMember`
+    - **included_groups** (`array`) - Included Groups (List - String)
+    - **included_users** (`array`) - Included Users (List - String)
+    - **timeout_captive_portal_users** (`integer`) - Timeout Captive Portal Users (Integer)
+- Default value: 1440
+- Maximum value: 35791394
+      - Default: `1440` | Range: .. - 35791394
+    - **timeout_failed_captive_portal_users** (`integer`) - Timeout Failed Captive Portal Users (Integer)
+- Default value: 1440
+- Maximum value: 35791394
+      - Default: `1440` | Range: .. - 35791394
+    - **timeout_guest_captive_portal_users** (`integer`) - Timeout Guest Captive Portal Users (Integer)
+- Default value: 1440
+- Maximum value: 35791394
+      - Default: `1440` | Range: .. - 35791394
+    - **timeout_ise_and_passive_indentity_users** (`integer`) - Timeout ISE And Passive Indentity Users (Integer)
+- Default value: 1440
+- Maximum value: 35791394
+      - Default: `1440` | Range: .. - 35791394
+    - **timeout_terminal_server_agent_users** (`integer`) - Timeout Terminal Server Agent Users (Integer)
+- Default value: 1440
+- Maximum value: 35791394
+      - Default: `1440` | Range: .. - 35791394
+    - **update_hour** (`integer`) - Update Hour (Integer)
+- Maximum value: 23
+      - Range: .. - 23
+    - **update_interval** (`integer`) - Update Interval (Integer)
+- Default value: 24
+- Allowed values: 1, 2, 3, 4, 6, 8, 12, 24
+      - Allowed: `1`, `2`, `3`, `4`, `6`, `8`, `12`, `24` | Default: `24`
+  - **local_realms** (`array`) - Local Realms (List - Object)
+
+Elements:
+- name (required)
+- description
+    - **name** (`string`) **(required)** - Name (String)
+    - **description** (`string`) - Description (String)
+- Maximum length: 255
+      - Length: 0 - 255

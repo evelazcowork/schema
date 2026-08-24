@@ -1,0 +1,560 @@
+# NXOS: system
+
+System (Object)
+
+Elements:
+- hostname
+- mtu
+- nxapi
+- nv_overlay_vxlan_udp_port
+- nv_overlay_vxlan_udp_source_port_mode
+- nve_ipmc_index_size
+- nve_overlay_vlans
+- nve_infra_vlans
+- interface_vlan_autostate
+- hsrp_bfd
+- hsrp_timers_extended_hold
+- hypershield
+- ip_routing
+- ip_access_list_match_local_traffic
+- logging_level_ip
+- ip_redirect_syslog
+- ip_redirect_syslog_interval
+- ip_source_route
+- hardware_access_list_tcam_region
+- hardware_ecmp_hash_offset_concatenation
+- hardware_ecmp_hash_offset_value
+- hardware_ecmp_hash_polynomial
+- ipv6_routing
+- ipv6_access_list_match_local_traffic
+- ipv6_adjacency_stale_timer
+- ipv6_adjacency_stale_timer_icmp
+- ipv6_redirect_syslog
+- ipv6_redirect_syslog_interval
+- boot
+- interface_breakout_modules
+- cfs_distribute
+- cfs_eth_distribute
+- cfs_ipv4_distribute
+- cfs_ipv4_mcast_address
+- cfs_ipv6_distribute
+- cfs_ipv6_mcast_address
+- cli_aliases
+- copp_profile
+- copp_rate_limit
+- ethernet
+- erspan_origin_ip_address
+- erspan_origin_ipv6_address
+- clock
+- icam_monitor_interval
+- icam_monitor_history
+- icam_monitor_scale
+- icam_monitor_scale_threshold_critical
+- icam_monitor_scale_threshold_info
+- icam_monitor_scale_threshold_warning
+- hardware
+- hardware_profile
+- port_channel
+- switch_mode
+- fabric_mode
+- routing
+- ssh
+- smart_licensing_transport
+- smart_licensing_url_cslu
+- line_console_exec_timeout
+- line_vty_access_class_in
+- line_vty_access_class_out
+- line_vty_exec_timeout
+- line_vty_session_limit
+- vdcs
+- ttag_marker_interval
+
+## Attributes
+
+- **hostname** (`string`) - Hostname (String)
+- **mtu** (`object`) - MTU (Integer, String)
+- **nxapi** (`object`) - Nxapi (Object)
+
+Elements:
+- http_port
+- https_port
+- vrf
+- idle_timeout
+- certificate_enable
+- certificate_httpscrt
+- ce...
+  - **http_port** (`object`) - Http Port (Integer, String)
+  - **https_port** (`object`) - Https Port (Integer, String)
+  - **vrf** (`string`) - VRF (String)
+  - **idle_timeout** (`object`) - Idle Timeout (Integer, String)
+  - **certificate_enable** (`boolean`) - Certificate Enable (Boolean)
+  - **certificate_httpscrt** (`string`) - Certificate Httpscrt (String)
+  - **certificate_httpskey** (`string`) - Certificate Httpskey (String)
+  - **certificate_httpskey_passphrase** (`string`) - Certificate Httpskey Passphrase (String)
+  - **certificate_trustpoint** (`string`) - Certificate Trustpoint (String)
+  - **ssl_protocols** (`string`) - Ssl Protocols (String)
+  - **ssl_ciphers_weak** (`boolean`) - Ssl Ciphers Weak (Boolean)
+  - **client_cert_auth** (`object`) - Client Cert Auth (String, String)
+  - **sudi** (`boolean`) - Sudi (Boolean)
+- **nv_overlay_vxlan_udp_port** (`object`) - Nv Overlay Vxlan Udp Port (Integer, String)
+- **nv_overlay_vxlan_udp_source_port_mode** (`object`) - Nv Overlay Vxlan Udp Source Port Mode (String, String)
+- **nve_ipmc_index_size** (`object`) - Nve Ipmc Index Size (Integer, String)
+- **nve_overlay_vlans** (`object`) - Nve Overlay Vlans (Object)
+
+Elements:
+- ids
+- ranges
+  - **ids** (`object`) - Ids (Array, String)
+  - **ranges** (`array`) - Ranges (List - Object)
+
+Elements:
+- from (required)
+- to (required)
+    - **from** (`object`) **(required)** - From (Integer, String)
+    - **to** (`object`) **(required)** - To (Integer, String)
+- **nve_infra_vlans** (`array`) - Nve Infra Vlans (List - Object)
+
+Elements:
+- vlans (required)
+- force
+  - **vlans** (`object`) **(required)** - Vlans (Object)
+
+Elements:
+- ids
+- ranges
+    - **ids** (`object`) - Ids (Array, String)
+    - **ranges** (`array`) - Ranges (List - Object)
+
+Elements:
+- from (required)
+- to (required)
+      - **from** (`object`) **(required)** - From (Integer, String)
+      - **to** (`object`) **(required)** - To (Integer, String)
+  - **force** (`boolean`) - Force (Boolean)
+- **interface_vlan_autostate** (`boolean`) - Interface Vlan Autostate (Boolean)
+- **hsrp_bfd** (`boolean`) - Hsrp BFD (Boolean)
+- **hsrp_timers_extended_hold** (`object`) - Hsrp Timers Extended Hold (Integer, String)
+- **hypershield** (`object`) - Hypershield (Object)
+
+Elements:
+- source_interface_type
+- source_interface_id
+- https_proxy
+- https_proxy_port
+- firewal...
+  - **source_interface_type** (`object`) - Source Interface Type (String, String)
+  - **source_interface_id** (`object`) - Source Interface ID (String, Integer)
+  - **https_proxy** (`string`) - Https Proxy (String)
+  - **https_proxy_port** (`object`) - Https Proxy Port (Integer, String)
+  - **firewall_in_service** (`boolean`) - Firewall In Service (Boolean)
+  - **firewall_vrfs** (`array`) - Firewall VRFs (List - Object)
+
+Elements:
+- name (required)
+    - **name** (`string`) **(required)** - Name (String)
+- **ip_routing** (`boolean`) - IP Routing (Boolean)
+- **ip_access_list_match_local_traffic** (`boolean`) - IP Access List Match Local Traffic (Boolean)
+- **logging_level_ip** (`object`) - Logging Level IP (String, String)
+- **ip_redirect_syslog** (`boolean`) - IP Redirect Syslog (Boolean)
+- **ip_redirect_syslog_interval** (`object`) - IP Redirect Syslog Interval (Integer, String)
+- **ip_source_route** (`boolean`) - IP Source Route (Boolean)
+- **hardware_access_list_tcam_region** (`object`) - Hardware Access List Tcam Region (Object)
+
+Elements:
+- arp_acl_size
+- copp_size
+- e_hw_telemetry_size
+- e_ifacl_all_per_...
+  - **arp_acl_size** (`object`) - ARP ACL Size (Integer, String)
+  - **copp_size** (`object`) - Copp Size (Integer, String)
+  - **e_hw_telemetry_size** (`object`) - E Hw Telemetry Size (Integer, String)
+  - **e_ifacl_all_per_port_stats** (`boolean`) - E Ifacl All Per Port Stats (Boolean)
+  - **e_ifacl_all_size** (`object`) - E Ifacl All Size (Integer, String)
+  - **e_ipv6_racl_per_port_stats** (`boolean`) - E IPv6 Racl Per Port Stats (Boolean)
+  - **e_racl_per_port_stats** (`boolean`) - E Racl Per Port Stats (Boolean)
+  - **egr_copp_size** (`object`) - Egr Copp Size (Integer, String)
+  - **egr_flow_size** (`object`) - Egr Flow Size (Integer, String)
+  - **egr_ifacl_size** (`object`) - Egr Ifacl Size (Integer, String)
+  - **egr_l2_qos_size** (`object`) - Egr L2 QoS Size (Integer, String)
+  - **egr_l3_vlan_qos_size** (`object`) - Egr L3 Vlan QoS Size (Integer, String)
+  - **egr_racl_size** (`object`) - Egr Racl Size (Integer, String)
+  - **egr_sup_size** (`object`) - Egr Sup Size (Integer, String)
+  - **e_ipv6_qos_size** (`object`) - E IPv6 QoS Size (Integer, String)
+  - **e_ipv6_racl_size** (`object`) - E IPv6 Racl Size (Integer, String)
+  - **e_mac_qos_size** (`object`) - E MAC QoS Size (Integer, String)
+  - **e_qos_lite_size** (`object`) - E QoS Lite Size (Integer, String)
+  - **e_qos_size** (`object`) - E QoS Size (Integer, String)
+  - **e_racl_size** (`object`) - E Racl Size (Integer, String)
+  - **egress_vacl_size** (`object`) - Egress Vacl Size (Integer, String)
+  - **fcoe_egress_size** (`object`) - Fcoe Egress Size (Integer, String)
+  - **fcoe_ingress_size** (`object`) - Fcoe Ingress Size (Integer, String)
+  - **fhs_size** (`object`) - Fhs Size (Integer, String)
+  - **hw_telemetry_size** (`object`) - Hw Telemetry Size (Integer, String)
+  - **ifacl_all_per_port_stats** (`boolean`) - Ifacl All Per Port Stats (Boolean)
+  - **ifacl_all_profile** (`object`) - Ifacl All Profile (Integer, String)
+  - **ifacl_all_size** (`object`) - Ifacl All Size (Integer, String)
+  - **ifacl_lite_size** (`object`) - Ifacl Lite Size (Integer, String)
+  - **ifacl_per_port_stats** (`boolean`) - Ifacl Per Port Stats (Boolean)
+  - **ifacl_size** (`object`) - Ifacl Size (Integer, String)
+  - **ifacl_udf_size** (`object`) - Ifacl Udf Size (Integer, String)
+  - **ing_dacl_size** (`object`) - Ing dACL Size (Integer, String)
+  - **ing_flow_redirect_size** (`object`) - Ing Flow Redirect Size (Integer, String)
+  - **ing_flow_size** (`object`) - Ing Flow Size (Integer, String)
+  - **ing_ifacl_size** (`object`) - Ing Ifacl Size (Integer, String)
+  - **ing_ifacl_wide_size** (`object`) - Ing Ifacl Wide Size (Integer, String)
+  - **ing_ipv6_ifacl_lite_size** (`object`) - Ing IPv6 Ifacl Lite Size (Integer, String)
+  - **ing_l2_l3_qos_size** (`object`) - Ing L2 L3 QoS Size (Integer, String)
+  - **ing_l2_qos_size** (`object`) - Ing L2 QoS Size (Integer, String)
+  - **ing_l2_span_filter_size** (`object`) - Ing L2 Span Filter Size (Integer, String)
+  - **ing_l3_span_filter_size** (`object`) - Ing L3 Span Filter Size (Integer, String)
+  - **ing_pacl_sb_size** (`object`) - Ing Pacl Sb Size (Integer, String)
+  - **ing_racl_size** (`object`) - Ing Racl Size (Integer, String)
+  - **ing_rbacl_size** (`object`) - Ing Rbacl Size (Integer, String)
+  - **ing_redirect_size** (`object`) - Ing Redirect Size (Integer, String)
+  - **ing_storm_control_size** (`object`) - Ing Storm Control Size (Integer, String)
+  - **ing_sup_size** (`object`) - Ing Sup Size (Integer, String)
+  - **ing_vacl_nh_size** (`object`) - Ing Vacl Nh Size (Integer, String)
+  - **ing_vlan_qos_size** (`object`) - Ing Vlan QoS Size (Integer, String)
+  - **ipsg_size** (`object`) - Ipsg Size (Integer, String)
+  - **ipv6_ifacl_per_port_stats** (`boolean`) - IPv6 Ifacl Per Port Stats (Boolean)
+  - **ipv6_ifacl_size** (`object`) - IPv6 Ifacl Size (Integer, String)
+  - **ipv6_l3_qos_size** (`object`) - IPv6 L3 QoS Size (Integer, String)
+  - **ipv6_pbr_size** (`object`) - IPv6 Pbr Size (Integer, String)
+  - **ipv6_qos_size** (`object`) - IPv6 QoS Size (Integer, String)
+  - **ipv6_racl_per_port_stats** (`boolean`) - IPv6 Racl Per Port Stats (Boolean)
+  - **ipv6_racl_size** (`object`) - IPv6 Racl Size (Integer, String)
+  - **ipv6_span_l2_size** (`object`) - IPv6 Span L2 Size (Integer, String)
+  - **ipv6_span_size** (`object`) - IPv6 Span Size (Integer, String)
+  - **ipv6_sup_size** (`object`) - IPv6 Sup Size (Integer, String)
+  - **ipv6_vacl_size** (`object`) - IPv6 Vacl Size (Integer, String)
+  - **ipv6_vqos_size** (`object`) - IPv6 Vqos Size (Integer, String)
+  - **l3qos_intra_lite_size** (`object`) - L3Qos Intra Lite Size (Integer, String)
+  - **mac_ifacl_per_port_stats** (`boolean`) - MAC Ifacl Per Port Stats (Boolean)
+  - **mac_ifacl_size** (`object`) - MAC Ifacl Size (Integer, String)
+  - **mac_l3_qos_size** (`object`) - MAC L3 QoS Size (Integer, String)
+  - **mac_qos_size** (`object`) - MAC QoS Size (Integer, String)
+  - **mac_vacl_size** (`object`) - MAC Vacl Size (Integer, String)
+  - **mac_vqos_size** (`object`) - MAC Vqos Size (Integer, String)
+  - **mcast_bidir_size** (`object`) - Mcast Bidir Size (Integer, String)
+  - **mcast_nat_size** (`object`) - Mcast Nat Size (Integer, String)
+  - **mcast_nbm_size** (`object`) - Mcast Nbm Size (Integer, String)
+  - **mpls_double_wide** (`boolean`) - Mpls Double Wide (Boolean)
+  - **mpls_size** (`object`) - Mpls Size (Integer, String)
+  - **mvpn_size** (`object`) - Mvpn Size (Integer, String)
+  - **arp_ether_size** (`object`) - ARP Ether Size (Integer, String)
+  - **nat_size** (`object`) - Nat Size (Integer, String)
+  - **openflow_double_wide** (`boolean`) - Openflow Double Wide (Boolean)
+  - **openflow_lite_size** (`object`) - Openflow Lite Size (Integer, String)
+  - **openflow_size** (`object`) - Openflow Size (Integer, String)
+  - **pbr_size** (`object`) - Pbr Size (Integer, String)
+  - **qos_intra_lite_size** (`object`) - QoS Intra Lite Size (Integer, String)
+  - **qos_size** (`object`) - QoS Size (Integer, String)
+  - **racl_all_per_port_stats** (`boolean`) - Racl All Per Port Stats (Boolean)
+  - **racl_all_profile** (`object`) - Racl All Profile (Integer, String)
+  - **racl_all_size** (`object`) - Racl All Size (Integer, String)
+  - **racl_lite_size** (`object`) - Racl Lite Size (Integer, String)
+  - **racl_per_port_stats** (`boolean`) - Racl Per Port Stats (Boolean)
+  - **racl_size** (`object`) - Racl Size (Integer, String)
+  - **racl_udf_size** (`object`) - Racl Udf Size (Integer, String)
+  - **redirect_size** (`object`) - Redirect Size (Integer, String)
+  - **span_size** (`object`) - Span Size (Integer, String)
+  - **sup_size** (`object`) - Sup Size (Integer, String)
+  - **svi_size** (`object`) - SVI Size (Integer, String)
+  - **tcp_nat_size** (`object`) - Tcp Nat Size (Integer, String)
+  - **vacl_lite_size** (`object`) - Vacl Lite Size (Integer, String)
+  - **vacl_size** (`object`) - Vacl Size (Integer, String)
+  - **vpc_convergence_size** (`object`) - vPC Convergence Size (Integer, String)
+  - **vqos_intra_lite_size** (`object`) - Vqos Intra Lite Size (Integer, String)
+  - **vqos_size** (`object`) - Vqos Size (Integer, String)
+  - **vxlan_p2p_size** (`object`) - Vxlan P2P Size (Integer, String)
+- **hardware_ecmp_hash_offset_concatenation** (`boolean`) - Hardware Ecmp Hash Offset Concatenation (Boolean)
+- **hardware_ecmp_hash_offset_value** (`object`) - Hardware Ecmp Hash Offset Value (Integer, String)
+- **hardware_ecmp_hash_polynomial** (`object`) - Hardware Ecmp Hash Polynomial (String, String)
+- **ipv6_routing** (`boolean`) - IPv6 Routing (Boolean)
+- **ipv6_access_list_match_local_traffic** (`boolean`) - IPv6 Access List Match Local Traffic (Boolean)
+- **ipv6_adjacency_stale_timer** (`object`) - IPv6 Adjacency Stale Timer (Integer, String)
+- **ipv6_adjacency_stale_timer_icmp** (`boolean`) - IPv6 Adjacency Stale Timer Icmp (Boolean)
+- **ipv6_redirect_syslog** (`boolean`) - IPv6 Redirect Syslog (Boolean)
+- **ipv6_redirect_syslog_interval** (`object`) - IPv6 Redirect Syslog Interval (Integer, String)
+- **boot** (`object`) - Boot (Object)
+
+Elements:
+- auto_copy
+- dhcp
+- exclude_configuration
+- mode
+- order
+- poap
+- image_verify
+- nxos_sup_1
+- ...
+  - **auto_copy** (`boolean`) - Auto Copy (Boolean)
+  - **dhcp** (`object`) - DHCP (Integer, String)
+  - **exclude_configuration** (`boolean`) - Exclude Configuration (Boolean)
+  - **mode** (`object`) - Mode (String, String)
+  - **order** (`object`) - Order (String, String)
+  - **poap** (`boolean`) - Poap (Boolean)
+  - **image_verify** (`boolean`) - Image Verify (Boolean)
+  - **nxos_sup_1** (`string`) - Nxos Sup 1 (String)
+  - **nxos_sup_2** (`string`) - Nxos Sup 2 (String)
+  - **aci** (`string`) - Aci (String)
+- **interface_breakout_modules** (`array`) - Interface Breakout Modules (List - Object)
+
+Elements:
+- id (required)
+- ports
+  - **id** (`object`) **(required)** - ID (Integer, String)
+  - **ports** (`array`) - Ports (List - Object)
+
+Elements:
+- id (required)
+- map
+    - **id** (`object`) **(required)** - ID (Integer, String)
+    - **map** (`object`) - Map (String, String)
+- **cfs_distribute** (`boolean`) - Cfs Distribute (Boolean)
+- **cfs_eth_distribute** (`boolean`) - Cfs Eth Distribute (Boolean)
+- **cfs_ipv4_distribute** (`boolean`) - Cfs Ipv4 Distribute (Boolean)
+- **cfs_ipv4_mcast_address** (`object`) - Cfs Ipv4 Mcast Address (String, String)
+- **cfs_ipv6_distribute** (`boolean`) - Cfs IPv6 Distribute (Boolean)
+- **cfs_ipv6_mcast_address** (`object`) - Cfs IPv6 Mcast Address (String, String)
+- **cli_aliases** (`array`) - CLI Aliases (List - Object)
+
+Elements:
+- name (required)
+- command (required)
+  - **name** (`string`) **(required)** - Name (String)
+  - **command** (`string`) **(required)** - Command (String)
+- **copp_profile** (`object`) - Copp Profile (String, String)
+- **copp_rate_limit** (`boolean`) - Copp Rate Limit (Boolean)
+- **ethernet** (`object`) - Ethernet (Object)
+
+Elements:
+- default_switchport_shutdown
+- service_unsupported_transceiver
+- default_switchport
+- logg...
+  - **default_switchport_shutdown** (`boolean`) - Default Switchport Shutdown (Boolean)
+  - **service_unsupported_transceiver** (`boolean`) - Service Unsupported Transceiver (Boolean)
+  - **default_switchport** (`object`) - Default Switchport (String, String)
+  - **logging_event_port** (`object`) - Logging Event Port (String, String)
+  - **default_interface_shutdown** (`object`) - Default Interface Shutdown (String, String)
+  - **link_failure_laser_on** (`boolean`) - Link Failure Laser On (Boolean)
+  - **storm_control_multicast** (`boolean`) - Storm Control Multicast (Boolean)
+  - **dot1q_tag_native** (`boolean`) - Dot1Q Tag Native (Boolean)
+  - **admin_link_down_syslog_level** (`object`) - Admin Link Down Syslog Level (Integer, String)
+  - **admin_link_up_syslog_level** (`object`) - Admin Link Up Syslog Level (Integer, String)
+  - **interface_syslog_info** (`object`) - Interface Syslog Info (String, String)
+- **erspan_origin_ip_address** (`object`) - Erspan Origin IP Address (String, String)
+- **erspan_origin_ipv6_address** (`object`) - Erspan Origin IPv6 Address (String, String)
+- **clock** (`object`) - Clock (Object)
+
+Elements:
+- format
+- format_show_timezone_debug
+- format_show_timezone_syslog
+- protocol
+- timezone_name...
+  - **format** (`object`) - Format (String, String)
+  - **format_show_timezone_debug** (`boolean`) - Format Show Timezone Debug (Boolean)
+  - **format_show_timezone_syslog** (`boolean`) - Format Show Timezone Syslog (Boolean)
+  - **protocol** (`object`) - Protocol (String, String)
+  - **timezone_name** (`string`) - Timezone Name (String)
+  - **timezone_hours** (`object`) - Timezone Hours (Integer, String)
+  - **timezone_minutes** (`object`) - Timezone Minutes (Integer, String)
+  - **summer_time** (`object`) - Summer Time (Object)
+
+Elements:
+- name (required)
+- offset_minutes
+- start_week
+- start_day
+- start_month
+- start_time
+-...
+    - **name** (`string`) **(required)** - Name (String)
+    - **offset_minutes** (`object`) - Offset Minutes (Integer, String)
+    - **start_week** (`object`) - Start Week (Integer, String)
+    - **start_day** (`object`) - Start Day (String, String)
+    - **start_month** (`object`) - Start Month (String, String)
+    - **start_time** (`string`) - Start Time (String)
+    - **end_week** (`object`) - End Week (Integer, String)
+    - **end_day** (`object`) - End Day (String, String)
+    - **end_month** (`object`) - End Month (String, String)
+    - **end_time** (`string`) - End Time (String)
+- **icam_monitor_interval** (`object`) - Icam Monitor Interval (Integer, String)
+- **icam_monitor_history** (`object`) - Icam Monitor History (Integer, String)
+- **icam_monitor_scale** (`boolean`) - Icam Monitor Scale (Boolean)
+- **icam_monitor_scale_threshold_critical** (`object`) - Icam Monitor Scale Threshold Critical (Integer, String)
+- **icam_monitor_scale_threshold_info** (`object`) - Icam Monitor Scale Threshold Info (Integer, String)
+- **icam_monitor_scale_threshold_warning** (`object`) - Icam Monitor Scale Threshold Warning (Integer, String)
+- **hardware** (`object`) - Hardware (Object)
+
+Elements:
+- acl_redirect_share_disable
+- counter_feature_bfd
+- counter_bfd_feature_scale
+- counter_fe...
+  - **acl_redirect_share_disable** (`boolean`) - ACL Redirect Share Disable (Boolean)
+  - **counter_feature_bfd** (`object`) - Counter Feature BFD (Integer, String)
+  - **counter_bfd_feature_scale** (`object`) - Counter BFD Feature Scale (Integer, String)
+  - **counter_feature_ecn** (`object`) - Counter Feature Ecn (Integer, String)
+  - **counter_ecn_feature_scale** (`object`) - Counter Ecn Feature Scale (Integer, String)
+  - **counter_feature_egr_acl** (`object`) - Counter Feature Egr ACL (Integer, String)
+  - **counter_egr_acl_feature_scale** (`object`) - Counter Egr ACL Feature Scale (Integer, String)
+  - **counter_feature_ingr_acl** (`object`) - Counter Feature Ingr ACL (Integer, String)
+  - **counter_ingr_acl_feature_scale** (`object`) - Counter Ingr ACL Feature Scale (Integer, String)
+  - **counter_feature_l2vni** (`object`) - Counter Feature L2Vni (Integer, String)
+  - **counter_l2vni_feature_scale** (`object`) - Counter L2Vni Feature Scale (Integer, String)
+  - **counter_feature_l3vni** (`object`) - Counter Feature L3Vni (Integer, String)
+  - **counter_l3vni_feature_scale** (`object`) - Counter L3Vni Feature Scale (Integer, String)
+  - **counter_feature_si** (`object`) - Counter Feature Si (Integer, String)
+  - **counter_si_feature_scale** (`object`) - Counter Si Feature Scale (Integer, String)
+  - **counter_feature_svi** (`object`) - Counter Feature SVI (Integer, String)
+  - **counter_svi_feature_scale** (`object`) - Counter SVI Feature Scale (Integer, String)
+  - **counter_feature_tunnel** (`object`) - Counter Feature Tunnel (Integer, String)
+  - **counter_tunnel_feature_scale** (`object`) - Counter Tunnel Feature Scale (Integer, String)
+  - **counter_feature_vlan** (`object`) - Counter Feature Vlan (Integer, String)
+  - **counter_vlan_feature_scale** (`object`) - Counter Vlan Feature Scale (Integer, String)
+  - **counter_feature_voq** (`object`) - Counter Feature Voq (Integer, String)
+  - **counter_voq_feature_scale** (`object`) - Counter Voq Feature Scale (Integer, String)
+  - **dme_load_interval** (`object`) - Dme Load Interval (Integer, String)
+  - **egr_l2_qos_ifacl_label_size** (`boolean`) - Egr L2 QoS Ifacl Label Size (Boolean)
+  - **gpe_5_timer_enable** (`boolean`) - Gpe 5 Timer Enable (Boolean)
+  - **ing_ifacl_label_size** (`boolean`) - Ing Ifacl Label Size (Boolean)
+  - **vrf_nat_label_width** (`object`) - VRF Nat Label Width (Integer, String)
+  - **mpls_qos_pipe_mode** (`boolean`) - Mpls QoS Pipe Mode (Boolean)
+  - **multicast_nlb_port_channel** (`boolean`) - Multicast Nlb Port Channel (Boolean)
+  - **multicast_priority** (`object`) - Multicast Priority (Integer, String)
+  - **multicast_stats_disable** (`boolean`) - Multicast Stats Disable (Boolean)
+  - **pbr_ecmp_paths** (`object`) - Pbr Ecmp Paths (Integer, String)
+  - **pbr_next_hop_fast_convergence** (`boolean`) - Pbr Next Hop Fast Convergence (Boolean)
+  - **pbr_match_default_route** (`boolean`) - Pbr Match Default Route (Boolean)
+  - **access_list_tcam_per_entry_stats_template** (`object`) - Access List Tcam Per Entry Stats Template (String, String)
+  - **storm_control_priority** (`object`) - Storm Control Priority (String, String)
+  - **sub_interface_flex_stats** (`object`) - Sub Interface Flex Stats (String, String)
+  - **access_list_update_atomic** (`boolean`) - Access List Update Atomic (Boolean)
+  - **access_list_update_atomic_strict** (`boolean`) - Access List Update Atomic Strict (Boolean)
+  - **access_list_update_default_result** (`boolean`) - Access List Update Default Result (Boolean)
+  - **vrf_aware_nat_enable** (`boolean`) - VRF Aware Nat Enable (Boolean)
+- **hardware_profile** (`object`) - Hardware Profile (Object)
+
+Elements:
+- access_list_match_inner_header
+- acl_tap_aggregation
+- disable_parse_error
+- flow...
+  - **access_list_match_inner_header** (`boolean`) - Access List Match Inner Header (Boolean)
+  - **acl_tap_aggregation** (`boolean`) - ACL Tap Aggregation (Boolean)
+  - **disable_parse_error** (`boolean`) - Disable Parse Error (Boolean)
+  - **flow_redirect_forward_pdu** (`boolean`) - Flow Redirect Forward Pdu (Boolean)
+  - **front_portmode** (`object`) - Front Portmode (String, String)
+  - **forwarding_mode** (`string`) - Forwarding Mode (String)
+  - **global_tx_span** (`boolean`) - Global TX Span (Boolean)
+  - **high_multicast_priority** (`boolean`) - High Multicast Priority (Boolean)
+  - **hardware_lou_resource_threshold** (`object`) - Hardware Lou Resource Threshold (Integer, String)
+  - **ingress_bd_ifacl_label_optimization** (`boolean`) - Ingress Bd Ifacl Label Optimization (Boolean)
+  - **ingress_racl_size** (`boolean`) - Ingress Racl Size (Boolean)
+  - **ingress_replication_round_robin** (`boolean`) - Ingress Replication Round Robin (Boolean)
+  - **ip_statistics** (`boolean`) - IP Statistics (Boolean)
+  - **ipv6_alpm_carve_value** (`object`) - IPv6 Alpm Carve Value (Integer, String)
+  - **ipv6_lpm_max_entries** (`object`) - IPv6 Lpm Max Entries (Integer, String)
+  - **lpm_max_limit** (`object`) - Lpm Max Limit (Integer, String)
+  - **multicast_dcs_check** (`boolean`) - Multicast Dcs Check (Boolean)
+  - **multicast_flex_stats** (`boolean`) - Multicast Flex Stats (Boolean)
+  - **multicast_lpm_max_entries** (`object`) - Multicast Lpm Max Entries (Integer, String)
+  - **multicast_max_limit** (`object`) - Multicast Max Limit (Integer, String)
+  - **multicast_nlb** (`boolean`) - Multicast Nlb (Boolean)
+  - **multicast_racl_bridge** (`boolean`) - Multicast Racl Bridge (Boolean)
+  - **multicast_rpf_check_optimization** (`boolean`) - Multicast Rpf Check Optimization (Boolean)
+  - **multicast_service_reflect_port** (`object`) - Multicast Service Reflect Port (Integer, String)
+  - **multicast_syslog_threshold** (`object`) - Multicast Syslog Threshold (Integer, String)
+  - **mld_snooping** (`boolean`) - Mld Snooping (Boolean)
+  - **mpls_adjacency_stats_mode** (`object`) - Mpls Adjacency Stats Mode (String, String)
+  - **mpls_ecmp** (`boolean`) - Mpls Ecmp (Boolean)
+  - **mrouting_disable_l2_update** (`boolean`) - Mrouting Disable L2 Update (Boolean)
+  - **mrouting_disable_second_route_update** (`boolean`) - Mrouting Disable Second Route Update (Boolean)
+  - **mrouting_performance_mode** (`boolean`) - Mrouting Performance Mode (Boolean)
+  - **pbr_skip_self_ip** (`boolean`) - Pbr Skip Self IP (Boolean)
+  - **pic_core** (`boolean`) - Pic Core (Boolean)
+  - **portmode_tuple** (`boolean`) - Portmode Tuple (Boolean)
+  - **pstat** (`boolean`) - Pstat (Boolean)
+  - **qos_min_buffer** (`object`) - QoS Min Buffer (String, String)
+  - **service_template_name** (`string`) - Service Template Name (String)
+  - **svi_and_si_flex_stats_enable** (`boolean`) - SVI And Si Flex Stats Enable (Boolean)
+  - **svi_flex_stats** (`boolean`) - SVI Flex Stats (Boolean)
+  - **tcam_syslog_threshold** (`object`) - Tcam Syslog Threshold (Integer, String)
+  - **unicast_max_limit** (`object`) - Unicast Max Limit (Integer, String)
+  - **unicast_syslog_threshold** (`object`) - Unicast Syslog Threshold (Integer, String)
+  - **unicast_trace** (`boolean`) - Unicast Trace (Boolean)
+  - **unknown_unicast_flood** (`boolean`) - Unknown Unicast Flood (Boolean)
+  - **urpf** (`boolean`) - Urpf (Boolean)
+  - **wrr_unicast_bandwidth** (`object`) - Wrr Unicast Bandwidth (Integer, String)
+- **port_channel** (`object`) - Port Channel (Object)
+
+Elements:
+- fast_convergence
+- load_balance
+- load_balance2_resilient
+- load_balance_mpls_label_i...
+  - **fast_convergence** (`boolean`) - Fast Convergence (Boolean)
+  - **load_balance** (`object`) - Load Balance (String, String)
+  - **load_balance2_resilient** (`boolean`) - Load Balance2 Resilient (Boolean)
+  - **load_balance_mpls_label_ip** (`boolean`) - Load Balance Mpls Label IP (Boolean)
+  - **load_balance_mpls_label_only** (`boolean`) - Load Balance Mpls Label Only (Boolean)
+  - **scale_fanout** (`boolean`) - Scale Fanout (Boolean)
+- **switch_mode** (`object`) - Switch Mode (String, String)
+- **fabric_mode** (`object`) - Fabric Mode (String, String)
+- **routing** (`object`) - Routing (String, String)
+- **ssh** (`object`) - SSH (Object)
+
+Elements:
+- ciphers_all
+- ciphers_weak
+- kexalgos_all
+- keytypes_all
+- login_attempts
+- login_gracetime
+- ...
+  - **ciphers_all** (`boolean`) - Ciphers All (Boolean)
+  - **ciphers_weak** (`boolean`) - Ciphers Weak (Boolean)
+  - **kexalgos_all** (`boolean`) - Kexalgos All (Boolean)
+  - **keytypes_all** (`boolean`) - Keytypes All (Boolean)
+  - **login_attempts** (`object`) - Login Attempts (Integer, String)
+  - **login_gracetime** (`object`) - Login Gracetime (Integer, String)
+  - **macs_all** (`boolean`) - Macs All (Boolean)
+  - **port** (`object`) - Port (Integer, String)
+  - **keys** (`array`) - Keys (List - Object)
+
+Elements:
+- type (required)
+- key_length
+    - **type** (`object`) **(required)** - Type (String, String)
+    - **key_length** (`object`) - Key Length (Integer, String)
+- **smart_licensing_transport** (`object`) - Smart Licensing Transport (String, String)
+- **smart_licensing_url_cslu** (`string`) - Smart Licensing Url Cslu (String)
+- **line_console_exec_timeout** (`object`) - Line Console Exec Timeout (Integer, String)
+- **line_vty_access_class_in** (`string`) - Line Vty Access Class In (String)
+- **line_vty_access_class_out** (`string`) - Line Vty Access Class Out (String)
+- **line_vty_exec_timeout** (`object`) - Line Vty Exec Timeout (Integer, String)
+- **line_vty_session_limit** (`object`) - Line Vty Session Limit (Integer, String)
+- **vdcs** (`array`) - Vdcs (List - Object)
+
+Elements:
+- id (required)
+- resource_limits
+  - **id** (`object`) **(required)** - ID (Integer, String)
+  - **resource_limits** (`object`) - Resource Limits (Object)
+
+Elements:
+- port_channel_maximum
+- port_channel_minimum
+- vlan_maximum
+- vlan_minimum
+- vrf_ma...
+    - **port_channel_maximum** (`object`) - Port Channel Maximum (Integer, String)
+    - **port_channel_minimum** (`object`) - Port Channel Minimum (Integer, String)
+    - **vlan_maximum** (`object`) - Vlan Maximum (Integer, String)
+    - **vlan_minimum** (`object`) - Vlan Minimum (Integer, String)
+    - **vrf_maximum** (`object`) - VRF Maximum (Integer, String)
+    - **vrf_minimum** (`object`) - VRF Minimum (Integer, String)
+- **ttag_marker_interval** (`object`) - Ttag Marker Interval (Integer, String)

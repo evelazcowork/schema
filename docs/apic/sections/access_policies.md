@@ -1,0 +1,2079 @@
+# APIC: access_policies
+
+Access Policies (Object)
+
+Elements:
+- leaf_switch_profile_name
+- leaf_switch_selector_name
+- leaf_interface_profile_name
+- leaf_interface_selector_name
+- leaf_interface_selector_sub_port_name
+- fex_profile_name
+- fex_interface_selector_name
+- spine_switch_profile_name
+- spine_switch_selector_name
+- spine_interface_profile_name
+- spine_interface_selector_name
+- vpc_group_name
+- infra_vlan
+- vlan_pools
+- physical_domains
+- routed_domains
+- aaeps
+- ptp_profiles
+- switch_policies
+- spine_switch_policy_groups
+- leaf_switch_policy_groups
+- leaf_switch_profiles
+- spine_switch_profiles
+- interface_policies
+- leaf_interface_policy_groups
+- spine_interface_policy_groups
+- leaf_interface_profiles
+- fex_interface_profiles
+- spine_interface_profiles
+- mcp
+- qos
+- span
+- vspan
+- dhcp_relay_policies
+- monitoring
+
+## Attributes
+
+- **leaf_switch_profile_name** (`string`) - Leaf Switch Profile Name (String)
+- Default value: LEAF\g<id>
+- Minimum length: 1
+- Maximum length: 64
+  - Default: `LEAF\g<id>` | Length: 1 - 64
+- **leaf_switch_selector_name** (`string`) - Leaf Switch Selector Name (String)
+- Default value: LEAF\g<id>
+- Minimum length: 1
+- Maximum length: 64
+  - Default: `LEAF\g<id>` | Length: 1 - 64
+- **leaf_interface_profile_name** (`string`) - Leaf Interface Profile Name (String)
+- Default value: LEAF\g<id>
+- Minimum length: 1
+- Maximum length: 64
+  - Default: `LEAF\g<id>` | Length: 1 - 64
+- **leaf_interface_selector_name** (`string`) - Leaf Interface Selector Name (String)
+- Default value: ETH\g<mod>-\g<port>
+- Minimum length: 1
+- Maximum length: 64
+  - Default: `ETH\g<mod>-\g<port>` | Length: 1 - 64
+- **leaf_interface_selector_sub_port_name** (`string`) - Leaf Interface Selector Sub Port Name (String)
+- Default value: ETH\g<mod>-\g<port>-\g<sport>
+- Minimum length: 1
+- Maxi...
+  - Default: `ETH\g<mod>-\g<port>-\g<sport>` | Length: 1 - 64
+- **fex_profile_name** (`string`) - FEX Profile Name (String)
+- Default value: LEAF\g<id>-FEX\g<fex>
+- Minimum length: 1
+- Maximum length: 64
+  - Default: `LEAF\g<id>-FEX\g<fex>` | Length: 1 - 64
+- **fex_interface_selector_name** (`string`) - FEX Interface Selector Name (String)
+- Default value: ETH\g<mod>-\g<port>
+- Minimum length: 1
+- Maximum length: 64
+  - Default: `ETH\g<mod>-\g<port>` | Length: 1 - 64
+- **spine_switch_profile_name** (`string`) - Spine Switch Profile Name (String)
+- Default value: SPINE\g<id>
+- Minimum length: 1
+- Maximum length: 64
+  - Default: `SPINE\g<id>` | Length: 1 - 64
+- **spine_switch_selector_name** (`string`) - Spine Switch Selector Name (String)
+- Default value: SPINE\g<id>
+- Minimum length: 1
+- Maximum length: 64
+  - Default: `SPINE\g<id>` | Length: 1 - 64
+- **spine_interface_profile_name** (`string`) - Spine Interface Profile Name (String)
+- Default value: SPINE\g<id>
+- Minimum length: 1
+- Maximum length: 64
+  - Default: `SPINE\g<id>` | Length: 1 - 64
+- **spine_interface_selector_name** (`string`) - Spine Interface Selector Name (String)
+- Default value: ETH\g<mod>-\g<port>
+- Minimum length: 1
+- Maximum length: 64
+  - Default: `ETH\g<mod>-\g<port>` | Length: 1 - 64
+- **vpc_group_name** (`string`) - vPC Group Name (String)
+- Default value: VPC\g<switch1_id>-\g<switch2_id>
+- Minimum length: 1
+- Maximum length: 64
+  - Default: `VPC\g<switch1_id>-\g<switch2_id>` | Length: 1 - 64
+- **infra_vlan** (`integer`) - Infra Vlan (Integer)
+- Minimum value: 1
+- Maximum value: 4096
+  - Range: 1 - 4096
+- **vlan_pools** (`array`) - Vlan Pools (List - Object)
+
+Elements:
+- name (required)
+- description
+- allocation
+- ranges
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **description** (`string`) - Description (String)
+    - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+  - **allocation** (`string`) - Allocation (String)
+- Default value: static
+- Allowed values: static, dynamic
+    - Allowed: `static`, `dynamic` | Default: `static`
+  - **ranges** (`array`) - Ranges (List - Object)
+
+Elements:
+- from (required)
+- to
+- allocation
+- role
+- description
+    - **from** (`integer`) **(required)** - From (Integer)
+- Minimum value: 1
+- Maximum value: 4096
+      - Range: 1 - 4096
+    - **to** (`integer`) - To (Integer)
+- Minimum value: 1
+- Maximum value: 4096
+      - Range: 1 - 4096
+    - **allocation** (`string`) - Allocation (String)
+- Default value: inherit
+- Allowed values: inherit, static, dynamic
+      - Allowed: `inherit`, `static`, `dynamic` | Default: `inherit`
+    - **role** (`string`) - Role (String)
+- Default value: external
+- Allowed values: external, internal
+      - Allowed: `external`, `internal` | Default: `external`
+    - **description** (`string`) - Description (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+- **physical_domains** (`array`) - Physical Domains (List - Object)
+
+Elements:
+- name (required)
+- vlan_pool (required)
+- expected_state
+- security_domains
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **vlan_pool** (`string`) **(required)** - Vlan Pool (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **expected_state** (`object`) - Expected State (Object)
+
+Elements:
+- minimum_health
+- maximum_critical_faults
+- maximum_major_faults
+- maximum_minor_fau...
+    - **minimum_health** (`integer`) - Minimum Health (Integer)
+- Maximum value: 100
+      - Range: .. - 100
+    - **maximum_critical_faults** (`integer`) - Maximum Critical Faults (Integer)
+    - **maximum_major_faults** (`integer`) - Maximum Major Faults (Integer)
+    - **maximum_minor_faults** (`integer`) - Maximum Minor Faults (Integer)
+  - **security_domains** (`array`) - Security Domains (List - String)
+- **routed_domains** (`array`) - Routed Domains (List - Object)
+
+Elements:
+- name (required)
+- vlan_pool
+- expected_state
+- security_domains
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **vlan_pool** (`string`) - Vlan Pool (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **expected_state** (`object`) - Expected State (Object)
+
+Elements:
+- minimum_health
+- maximum_critical_faults
+- maximum_major_faults
+- maximum_minor_fau...
+    - **minimum_health** (`integer`) - Minimum Health (Integer)
+- Maximum value: 100
+      - Range: .. - 100
+    - **maximum_critical_faults** (`integer`) - Maximum Critical Faults (Integer)
+    - **maximum_major_faults** (`integer`) - Maximum Major Faults (Integer)
+    - **maximum_minor_faults** (`integer`) - Maximum Minor Faults (Integer)
+  - **security_domains** (`array`) - Security Domains (List - String)
+- **aaeps** (`array`) - AAEPs (List - Object)
+
+Elements:
+- name (required)
+- description
+- infra_vlan
+- physical_domains
+- routed_domains
+- vmwa...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **description** (`string`) - Description (String)
+    - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+  - **infra_vlan** (`boolean`) - Infra Vlan (Boolean)
+- Default value: false
+    - Default: `false`
+  - **physical_domains** (`array`) - Physical Domains (List - String)
+  - **routed_domains** (`array`) - Routed Domains (List - String)
+  - **vmware_vmm_domains** (`array`) - Vmware VMM Domains (List - String)
+  - **nutanix_vmm_domains** (`array`) - Nutanix VMM Domains (List - String)
+  - **endpoint_groups** (`array`) - Endpoint Groups (List - Object)
+
+Elements:
+- tenant (required)
+- application_profile (required)
+- endpoint_group (requir...
+    - **tenant** (`string`) **(required)** - Tenant (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **application_profile** (`string`) **(required)** - Application Profile (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **endpoint_group** (`string`) **(required)** - Endpoint Group (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **vlan** (`integer`) - Vlan (Integer)
+- Minimum value: 1
+- Maximum value: 4096
+      - Range: 1 - 4096
+    - **primary_vlan** (`integer`) - Primary Vlan (Integer)
+- Minimum value: 1
+- Maximum value: 4096
+      - Range: 1 - 4096
+    - **secondary_vlan** (`integer`) - Secondary Vlan (Integer)
+- Minimum value: 1
+- Maximum value: 4096
+      - Range: 1 - 4096
+    - **mode** (`string`) - Mode (String)
+- Default value: regular
+- Allowed values: regular, native, untagged
+      - Allowed: `regular`, `native`, `untagged` | Default: `regular`
+    - **deployment_immediacy** (`string`) - Deployment Immediacy (String)
+- Default value: lazy
+- Allowed values: immediate, lazy
+      - Allowed: `immediate`, `lazy` | Default: `lazy`
+  - **expected_state** (`object`) - Expected State (Object)
+
+Elements:
+- minimum_health
+- maximum_critical_faults
+- maximum_major_faults
+- maximum_minor_fau...
+    - **minimum_health** (`integer`) - Minimum Health (Integer)
+- Maximum value: 100
+      - Range: .. - 100
+    - **maximum_critical_faults** (`integer`) - Maximum Critical Faults (Integer)
+    - **maximum_major_faults** (`integer`) - Maximum Major Faults (Integer)
+    - **maximum_minor_faults** (`integer`) - Maximum Minor Faults (Integer)
+- **ptp_profiles** (`array`) - PTP Profiles (List - Object)
+
+Elements:
+- name (required)
+- announce_interval
+- announce_timeout
+- delay_interval
+- sync...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,16}$`
+  - **announce_interval** (`integer`) - Announce Interval (Integer)
+- Default value: 1
+- Minimum value: -3
+- Maximum value: 4
+    - Default: `1` | Range: -3 - 4
+  - **announce_timeout** (`integer`) - Announce Timeout (Integer)
+- Default value: 3
+- Minimum value: 2
+- Maximum value: 10
+    - Default: `3` | Range: 2 - 10
+  - **delay_interval** (`integer`) - Delay Interval (Integer)
+- Default value: -3
+- Minimum value: -4
+- Maximum value: 5
+    - Default: `-3` | Range: -4 - 5
+  - **sync_interval** (`integer`) - Sync Interval (Integer)
+- Default value: -3
+- Minimum value: -4
+- Maximum value: 1
+    - Default: `-3` | Range: -4 - 1
+  - **priority** (`integer`) - Priority (Integer)
+- Default value: 128
+- Minimum value: 1
+- Maximum value: 255
+    - Default: `128` | Range: 1 - 255
+  - **template** (`string`) - Template (String)
+- Default value: aes67
+- Allowed values: aes67, default, smpte, telecom
+    - Allowed: `aes67`, `default`, `smpte`, `telecom` | Default: `aes67`
+  - **forwardable** (`boolean`) - Forwardable (Boolean)
+- Default value: true
+    - Default: `true`
+  - **mismatch_handling** (`string`) - Mismatch Handling (String)
+- Default value: configured
+- Allowed values: drop, received, configured
+    - Allowed: `drop`, `received`, `configured` | Default: `configured`
+- **switch_policies** (`object`) - Switch Policies (Object)
+
+Elements:
+- mst_policies
+- vpc_policies
+- bfd_ipv4_policies
+- bfd_ipv6_policies
+- forwarding_s...
+  - **mst_policies** (`array`) - MST Policies (List - Object)
+
+Elements:
+- name (required)
+- region (required)
+- revision (required)
+- instances
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **region** (`string`) **(required)** - Region (String)
+- Maximum length: 32
+      - Length: 0 - 32
+    - **revision** (`integer`) **(required)** - Revision (Integer)
+- Maximum value: 65535
+      - Range: .. - 65535
+    - **instances** (`array`) - Instances (List - Object)
+
+Elements:
+- name (required)
+- id (required)
+- vlan_ranges
+      - **name** (`string`) **(required)** - Name (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **id** (`integer`) **(required)** - ID (Integer)
+- Minimum value: 1
+- Maximum value: 4096
+        - Range: 1 - 4096
+      - **vlan_ranges** (`array`) - Vlan Ranges (List - Object)
+
+Elements:
+- from (required)
+- to
+        - **from** (`integer`) **(required)** - From (Integer)
+- Minimum value: 1
+- Maximum value: 4096
+          - Range: 1 - 4096
+        - **to** (`integer`) - To (Integer)
+- Minimum value: 1
+- Maximum value: 4096
+          - Range: 1 - 4096
+  - **vpc_policies** (`array`) - vPC Policies (List - Object)
+
+Elements:
+- name (required)
+- peer_dead_interval
+- delay_restore_timer
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **peer_dead_interval** (`integer`) - Peer Dead Interval (Integer)
+- Default value: 200
+- Minimum value: 5
+- Maximum value: 600
+      - Default: `200` | Range: 5 - 600
+    - **delay_restore_timer** (`integer`) - Delay Restore Timer (Integer)
+- Minimum value: 120
+- Maximum value: 600
+      - Range: 120 - 600
+  - **bfd_ipv4_policies** (`array`) - BFD Ipv4 Policies (List - Object)
+
+Elements:
+- name (required)
+- description
+- detection_multiplier
+- min_transmit_inter...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **description** (`string`) - Description (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **detection_multiplier** (`integer`) - Detection Multiplier (Integer)
+- Default value: 3
+- Minimum value: 1
+- Maximum value: 50
+      - Default: `3` | Range: 1 - 50
+    - **min_transmit_interval** (`integer`) - Min Transmit Interval (Integer)
+- Default value: 50
+- Minimum value: 50
+- Maximum value: 999
+      - Default: `50` | Range: 50 - 999
+    - **min_receive_interval** (`integer`) - Min Receive Interval (Integer)
+- Default value: 50
+- Minimum value: 50
+- Maximum value: 999
+      - Default: `50` | Range: 50 - 999
+    - **slow_timer_interval** (`integer`) - Slow Timer Interval (Integer)
+- Default value: 2000
+- Minimum value: 1000
+- Maximum value: 30000
+      - Default: `2000` | Range: 1000 - 30000
+    - **startup_timer_interval** (`integer`) - Startup Timer Interval (Integer)
+- Maximum value: 60
+      - Range: .. - 60
+    - **echo_receive_interval** (`integer`) - Echo Receive Interval (Integer)
+- Default value: 50
+- Maximum value: 999
+      - Default: `50` | Range: .. - 999
+    - **echo_frame_source_address** (`string`) - Echo Frame Source Address (String)
+- Default value: 0.0.0.0
+- IPv4 or IPv6 address
+      - Default: `0.0.0.0`
+  - **bfd_ipv6_policies** (`array`) - BFD IPv6 Policies (List - Object)
+
+Elements:
+- name (required)
+- description
+- detection_multiplier
+- min_transmit_inter...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **description** (`string`) - Description (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **detection_multiplier** (`integer`) - Detection Multiplier (Integer)
+- Default value: 3
+- Minimum value: 1
+- Maximum value: 50
+      - Default: `3` | Range: 1 - 50
+    - **min_transmit_interval** (`integer`) - Min Transmit Interval (Integer)
+- Default value: 50
+- Minimum value: 50
+- Maximum value: 999
+      - Default: `50` | Range: 50 - 999
+    - **min_receive_interval** (`integer`) - Min Receive Interval (Integer)
+- Default value: 50
+- Minimum value: 50
+- Maximum value: 999
+      - Default: `50` | Range: 50 - 999
+    - **slow_timer_interval** (`integer`) - Slow Timer Interval (Integer)
+- Default value: 2000
+- Minimum value: 1000
+- Maximum value: 30000
+      - Default: `2000` | Range: 1000 - 30000
+    - **startup_timer_interval** (`integer`) - Startup Timer Interval (Integer)
+- Maximum value: 60
+      - Range: .. - 60
+    - **echo_receive_interval** (`integer`) - Echo Receive Interval (Integer)
+- Default value: 50
+- Maximum value: 999
+      - Default: `50` | Range: .. - 999
+    - **echo_frame_source_address** (`string`) - Echo Frame Source Address (String)
+- Default value: 0.0.0.0
+- IPv4 or IPv6 address
+      - Default: `0.0.0.0`
+  - **forwarding_scale_policies** (`array`) - Forwarding Scale Policies (List - Object)
+
+Elements:
+- name (required)
+- profile
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **profile** (`string`) - Profile (String)
+- Default value: dual-stack
+- Allowed values: dual-stack, ipv4, high-dual-stack, high-lpm, high-policy,...
+      - Allowed: `dual-stack`, `ipv4`, `high-dual-stack`, `high-lpm`, `high-policy`, `high-ipv4-ep`, `mcast-heavy`, `max-lpm` | Default: `dual-stack`
+- **spine_switch_policy_groups** (`array`) - Spine Switch Policy Groups (List - Object)
+
+Elements:
+- name (required)
+- lldp_policy
+- cdp_policy
+- bfd_ipv4_policy
+- b...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **lldp_policy** (`string`) - LLDP Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **cdp_policy** (`string`) - CDP Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **bfd_ipv4_policy** (`string`) - BFD Ipv4 Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **bfd_ipv6_policy** (`string`) - BFD IPv6 Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+- **leaf_switch_policy_groups** (`array`) - Leaf Switch Policy Groups (List - Object)
+
+Elements:
+- name (required)
+- forwarding_scale_policy
+- bfd_ipv4_policy
+- bfd...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **forwarding_scale_policy** (`string`) - Forwarding Scale Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **bfd_ipv4_policy** (`string`) - BFD Ipv4 Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **bfd_ipv6_policy** (`string`) - BFD IPv6 Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **cdp_policy** (`string`) - CDP Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **lldp_policy** (`string`) - LLDP Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+- **leaf_switch_profiles** (`array`) - Leaf Switch Profiles (List - Object)
+
+Elements:
+- name (required)
+- selectors
+- interface_profiles
+- expected_state
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **selectors** (`array`) - Selectors (List - Object)
+
+Elements:
+- name (required)
+- policy
+- node_blocks
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **policy** (`string`) - Policy (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **node_blocks** (`array`) - Node Blocks (List - Object)
+
+Elements:
+- name (required)
+- from (required)
+- to
+      - **name** (`string`) **(required)** - Name (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **from** (`integer`) **(required)** - From (Integer)
+- Minimum value: 1
+- Maximum value: 4000
+        - Range: 1 - 4000
+      - **to** (`integer`) - To (Integer)
+- Minimum value: 1
+- Maximum value: 4000
+        - Range: 1 - 4000
+  - **interface_profiles** (`array`) - Interface Profiles (List - String)
+  - **expected_state** (`object`) - Expected State (Object)
+
+Elements:
+- minimum_health
+- maximum_critical_faults
+- maximum_major_faults
+- maximum_minor_fau...
+    - **minimum_health** (`integer`) - Minimum Health (Integer)
+- Maximum value: 100
+      - Range: .. - 100
+    - **maximum_critical_faults** (`integer`) - Maximum Critical Faults (Integer)
+    - **maximum_major_faults** (`integer`) - Maximum Major Faults (Integer)
+    - **maximum_minor_faults** (`integer`) - Maximum Minor Faults (Integer)
+- **spine_switch_profiles** (`array`) - Spine Switch Profiles (List - Object)
+
+Elements:
+- name (required)
+- selectors
+- interface_profiles
+- expected_state
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **selectors** (`array`) - Selectors (List - Object)
+
+Elements:
+- name (required)
+- policy
+- node_blocks
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **policy** (`string`) - Policy (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **node_blocks** (`array`) - Node Blocks (List - Object)
+
+Elements:
+- name (required)
+- from (required)
+- to
+      - **name** (`string`) **(required)** - Name (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **from** (`integer`) **(required)** - From (Integer)
+- Minimum value: 1
+- Maximum value: 4000
+        - Range: 1 - 4000
+      - **to** (`integer`) - To (Integer)
+- Minimum value: 1
+- Maximum value: 4000
+        - Range: 1 - 4000
+  - **interface_profiles** (`array`) - Interface Profiles (List - String)
+  - **expected_state** (`object`) - Expected State (Object)
+
+Elements:
+- minimum_health
+- maximum_critical_faults
+- maximum_major_faults
+- maximum_minor_fau...
+    - **minimum_health** (`integer`) - Minimum Health (Integer)
+- Maximum value: 100
+      - Range: .. - 100
+    - **maximum_critical_faults** (`integer`) - Maximum Critical Faults (Integer)
+    - **maximum_major_faults** (`integer`) - Maximum Major Faults (Integer)
+    - **maximum_minor_faults** (`integer`) - Maximum Minor Faults (Integer)
+- **interface_policies** (`object`) - Interface Policies (Object)
+
+Elements:
+- cdp_policies
+- data_plane_policing_policies
+- lldp_policies
+- link_level_polici...
+  - **cdp_policies** (`array`) - CDP Policies (List - Object)
+
+Elements:
+- name (required)
+- admin_state (required)
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **admin_state** (`boolean`) **(required)** - Admin State (Boolean)
+  - **data_plane_policing_policies** (`array`) - Data Plane Policing Policies (List - Object)
+
+Elements:
+- name (required)
+- admin_state
+- mode
+- type
+- sharing_mode
+- c...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **admin_state** (`boolean`) - Admin State (Boolean)
+- Default value: false
+      - Default: `false`
+    - **mode** (`string`) - Mode (String)
+- Default value: bit
+- Allowed values: bit, packet
+      - Allowed: `bit`, `packet` | Default: `bit`
+    - **type** (`string`) - Type (String)
+- Default value: 1R2C
+- Allowed values: 1R2C, 2R3C
+      - Allowed: `1R2C`, `2R3C` | Default: `1R2C`
+    - **sharing_mode** (`string`) - Sharing Mode (String)
+- Default value: dedicated
+- Allowed values: dedicated, shared
+      - Allowed: `dedicated`, `shared` | Default: `dedicated`
+    - **conform_action** (`string`) - Conform Action (String)
+- Default value: transmit
+- Allowed values: transmit, mark, drop
+      - Allowed: `transmit`, `mark`, `drop` | Default: `transmit`
+    - **conform_mark_cos** (`object`) - Conform Mark CoS (Integer, String)
+- Default value: unspecified
+      - Default: `unspecified`
+    - **conform_mark_dscp** (`object`) - Conform Mark DSCP (Integer, String)
+- Default value: unspecified
+      - Default: `unspecified`
+    - **exceed_action** (`string`) - Exceed Action (String)
+- Default value: drop
+- Allowed values: transmit, mark, drop
+      - Allowed: `transmit`, `mark`, `drop` | Default: `drop`
+    - **exceed_mark_cos** (`object`) - Exceed Mark CoS (Integer, String)
+- Default value: unspecified
+      - Default: `unspecified`
+    - **exceed_mark_dscp** (`object`) - Exceed Mark DSCP (Integer, String)
+- Default value: unspecified
+      - Default: `unspecified`
+    - **violate_action** (`string`) - Violate Action (String)
+- Default value: drop
+- Allowed values: transmit, mark, drop
+      - Allowed: `transmit`, `mark`, `drop` | Default: `drop`
+    - **violate_mark_cos** (`object`) - Violate Mark CoS (Integer, String)
+- Default value: unspecified
+      - Default: `unspecified`
+    - **violate_mark_dscp** (`object`) - Violate Mark DSCP (Integer, String)
+- Default value: unspecified
+      - Default: `unspecified`
+    - **rate** (`integer`) - Rate (Integer)
+- Maximum value: 4398046510080
+      - Range: .. - 4398046510080
+    - **peak_rate** (`integer`) - Peak Rate (Integer)
+- Maximum value: 4398046510080
+      - Range: .. - 4398046510080
+    - **peak_rate_unit** (`string`) - Peak Rate Unit (String)
+- Default value: unspecified
+- Allowed values: unspecified, kilo, mega, giga
+      - Allowed: `unspecified`, `kilo`, `mega`, `giga` | Default: `unspecified`
+    - **rate_unit** (`string`) - Rate Unit (String)
+- Default value: unspecified
+- Allowed values: unspecified, kilo, mega, giga
+      - Allowed: `unspecified`, `kilo`, `mega`, `giga` | Default: `unspecified`
+    - **burst_excessive** (`object`) - Burst Excessive (Integer, String)
+- Default value: unspecified
+      - Default: `unspecified`
+    - **burst_excessive_unit** (`string`) - Burst Excessive Unit (String)
+- Default value: unspecified
+- Allowed values: unspecified, kilo, mega, giga, msec, usec
+      - Allowed: `unspecified`, `kilo`, `mega`, `giga`, `msec`, `usec` | Default: `unspecified`
+    - **burst** (`object`) - Burst (Integer, String)
+- Default value: unspecified
+      - Default: `unspecified`
+    - **burst_unit** (`string`) - Burst Unit (String)
+- Default value: unspecified
+- Allowed values: unspecified, kilo, mega, giga, msec, usec
+      - Allowed: `unspecified`, `kilo`, `mega`, `giga`, `msec`, `usec` | Default: `unspecified`
+  - **lldp_policies** (`array`) - LLDP Policies (List - Object)
+
+Elements:
+- name (required)
+- admin_rx_state (required)
+- admin_tx_state (required)
+- dcb...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **admin_rx_state** (`boolean`) **(required)** - Admin RX State (Boolean)
+    - **admin_tx_state** (`boolean`) **(required)** - Admin TX State (Boolean)
+    - **dcbxp_version** (`string`) - Dcbxp Version (String)
+- Allowed values: CEE, IEEE
+      - Allowed: `CEE`, `IEEE`
+  - **link_level_policies** (`array`) - Link Level Policies (List - Object)
+
+Elements:
+- name (required)
+- speed
+- link_delay_interval
+- link_debounce_interval
+...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **speed** (`string`) - Speed (String)
+- Default value: inherit
+- Allowed values: auto, 100M, 1G, 10G, 25G, 40G, 100G, 400G, inherit
+      - Allowed: `auto`, `100M`, `1G`, `10G`, `25G`, `40G`, `100G`, `400G`, `inherit` | Default: `inherit`
+    - **link_delay_interval** (`integer`) - Link Delay Interval (Integer)
+- Maximum value: 10000
+      - Range: .. - 10000
+    - **link_debounce_interval** (`integer`) - Link Debounce Interval (Integer)
+- Default value: 100
+- Maximum value: 5000
+      - Default: `100` | Range: .. - 5000
+    - **auto** (`boolean`) - Auto (Boolean)
+- Default value: true
+      - Default: `true`
+    - **auto_enforce** (`boolean`) - Auto Enforce (Boolean)
+- Default value: false
+      - Default: `false`
+    - **fec_mode** (`string`) - FEC Mode (String)
+- Default value: inherit
+- Allowed values: inherit, cl91-rs-fec, cl74-fc-fec, auto-fec, ieee-rs-fec, c...
+      - Allowed: `inherit`, `cl91-rs-fec`, `cl74-fc-fec`, `auto-fec`, `ieee-rs-fec`, `cons16-rs-fec`, `disable-fec` | Default: `inherit`
+    - **physical_media_type** (`string`) - Physical Media Type (String)
+- Allowed values: auto, sfp-10g-tx
+      - Allowed: `auto`, `sfp-10g-tx`
+  - **port_channel_policies** (`array`) - Port Channel Policies (List - Object)
+
+Elements:
+- name (required)
+- mode (required)
+- min_links
+- max_links
+- suspend_i...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **mode** (`string`) **(required)** - Mode (String)
+- Allowed values: off, active, passive, mac-pin, mac-pin-nicload, explicit-failover
+      - Allowed: `off`, `active`, `passive`, `mac-pin`, `mac-pin-nicload`, `explicit-failover`
+    - **min_links** (`integer`) - Min Links (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 16
+      - Default: `1` | Range: 1 - 16
+    - **max_links** (`integer`) - Max Links (Integer)
+- Default value: 16
+- Minimum value: 1
+- Maximum value: 16
+      - Default: `16` | Range: 1 - 16
+    - **suspend_individual** (`boolean`) - Suspend Individual (Boolean)
+- Default value: true
+      - Default: `true`
+    - **graceful_convergence** (`boolean`) - Graceful Convergence (Boolean)
+- Default value: true
+      - Default: `true`
+    - **fast_select_standby** (`boolean`) - Fast Select Standby (Boolean)
+- Default value: true
+      - Default: `true`
+    - **load_defer** (`boolean`) - Load Defer (Boolean)
+- Default value: false
+      - Default: `false`
+    - **symmetric_hash** (`boolean`) - Symmetric Hash (Boolean)
+- Default value: false
+      - Default: `false`
+    - **hash_key** (`string`) - Hash Key (String)
+- Allowed values: src-ip, dst-ip, l4-src-port, l4-dst-port
+      - Allowed: `src-ip`, `dst-ip`, `l4-src-port`, `l4-dst-port`
+  - **port_channel_member_policies** (`array`) - Port Channel Member Policies (List - Object)
+
+Elements:
+- name (required)
+- rate
+- priority
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **rate** (`string`) - Rate (String)
+- Default value: normal
+- Allowed values: fast, normal
+      - Allowed: `fast`, `normal` | Default: `normal`
+    - **priority** (`integer`) - Priority (Integer)
+- Default value: 32768
+- Minimum value: 1
+- Maximum value: 65535
+      - Default: `32768` | Range: 1 - 65535
+  - **spanning_tree_policies** (`array`) - Spanning Tree Policies (List - Object)
+
+Elements:
+- name (required)
+- bpdu_filter
+- bpdu_guard
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **bpdu_filter** (`boolean`) - BPDU Filter (Boolean)
+- Default value: false
+      - Default: `false`
+    - **bpdu_guard** (`boolean`) - BPDU Guard (Boolean)
+- Default value: false
+      - Default: `false`
+  - **mcp_policies** (`array`) - MCP Policies (List - Object)
+
+Elements:
+- name (required)
+- admin_state
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **admin_state** (`boolean`) - Admin State (Boolean)
+  - **l2_policies** (`array`) - L2 Policies (List - Object)
+
+Elements:
+- name (required)
+- vlan_scope
+- qinq
+- reflective_relay
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **vlan_scope** (`string`) - Vlan Scope (String)
+- Default value: global
+- Allowed values: portlocal, global
+      - Allowed: `portlocal`, `global` | Default: `global`
+    - **qinq** (`string`) - Qinq (String)
+- Default value: disabled
+- Allowed values: disabled, edgePort, corePort, doubleQtagPort
+      - Allowed: `disabled`, `edgePort`, `corePort`, `doubleQtagPort` | Default: `disabled`
+    - **reflective_relay** (`boolean`) - Reflective Relay (Boolean)
+- Default value: false
+      - Default: `false`
+  - **storm_control_policies** (`array`) - Storm Control Policies (List - Object)
+
+Elements:
+- name (required)
+- description
+- alias
+- broadcast_burst_pps
+- broadc...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **description** (`string`) - Description (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **alias** (`string`) - Alias (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **broadcast_burst_pps** (`object`) - Broadcast Burst PPS (Integer, String)
+- Default value: unspecified
+      - Default: `unspecified`
+    - **broadcast_burst_rate** (`object`) - Broadcast Burst Rate (Number, String, String)
+- Default value: 100.000000
+      - Default: `100.000000`
+    - **broadcast_rate** (`object`) - Broadcast Rate (Number, String, String)
+- Default value: 100.000000
+      - Default: `100.000000`
+    - **broadcast_pps** (`object`) - Broadcast PPS (Integer, String)
+- Default value: unspecified
+      - Default: `unspecified`
+    - **multicast_burst_pps** (`object`) - Multicast Burst PPS (Integer, String)
+- Default value: unspecified
+      - Default: `unspecified`
+    - **multicast_burst_rate** (`object`) - Multicast Burst Rate (Number, String, String)
+- Default value: 100.000000
+      - Default: `100.000000`
+    - **multicast_rate** (`object`) - Multicast Rate (Number, String, String)
+- Default value: 100.000000
+      - Default: `100.000000`
+    - **multicast_pps** (`object`) - Multicast PPS (Integer, String)
+- Default value: unspecified
+      - Default: `unspecified`
+    - **unknown_unicast_burst_pps** (`object`) - Unknown Unicast Burst PPS (Integer, String)
+- Default value: unspecified
+      - Default: `unspecified`
+    - **unknown_unicast_burst_rate** (`object`) - Unknown Unicast Burst Rate (Number, String, String)
+- Default value: 100.000000
+      - Default: `100.000000`
+    - **unknown_unicast_rate** (`object`) - Unknown Unicast Rate (Number, String, String)
+- Default value: 100.000000
+      - Default: `100.000000`
+    - **unknown_unicast_pps** (`object`) - Unknown Unicast PPS (Integer, String)
+- Default value: unspecified
+      - Default: `unspecified`
+    - **action** (`string`) - Action (String)
+- Default value: drop
+- Allowed values: drop, shutdown
+      - Allowed: `drop`, `shutdown` | Default: `drop`
+    - **rate** (`object`) - Rate (Number, String, String)
+- Default value: 100.000000
+      - Default: `100.000000`
+    - **rate_pps** (`object`) - Rate PPS (Integer, String)
+- Default value: unspecified
+      - Default: `unspecified`
+    - **burst_rate** (`object`) - Burst Rate (Number, String, String)
+- Default value: 100.000000
+      - Default: `100.000000`
+    - **burst_pps** (`object`) - Burst PPS (Integer, String)
+- Default value: unspecified
+      - Default: `unspecified`
+  - **port_security_policies** (`array`) - Port Security Policies (List - Object)
+
+Elements:
+- name (required)
+- description
+- maximum_endpoints
+- timeout
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **description** (`string`) - Description (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **maximum_endpoints** (`integer`) - Maximum Endpoints (Integer)
+- Maximum value: 12000
+      - Range: .. - 12000
+    - **timeout** (`integer`) - Timeout (Integer)
+- Default value: 60
+- Minimum value: 60
+- Maximum value: 3600
+      - Default: `60` | Range: 60 - 3600
+  - **priority_flow_control_policies** (`array`) - Priority Flow Control Policies (List - Object)
+
+Elements:
+- name (required)
+- description
+- admin_state
+- auto_state
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **description** (`string`) - Description (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **admin_state** (`boolean`) - Admin State (Boolean)
+- Default value: true
+      - Default: `true`
+    - **auto_state** (`boolean`) - Auto State (Boolean)
+- Default value: true
+      - Default: `true`
+  - **netflow_exporters** (`array`) - Netflow Exporters (List - Object)
+
+Elements:
+- name (required)
+- description
+- source_type
+- source_ip
+- destination_por...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **description** (`string`) - Description (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **source_type** (`string`) - Source Type (String)
+- Default value: custom-src-ip
+- Allowed values: custom-src-ip, inband-mgmt-ip, oob-mgmt-ip, ptep
+      - Allowed: `custom-src-ip`, `inband-mgmt-ip`, `oob-mgmt-ip`, `ptep` | Default: `custom-src-ip`
+    - **source_ip** (`string`) - Source IP (String)
+- Default value: 0.0.0.0
+- IPv4 or IPv6 address
+      - Default: `0.0.0.0`
+    - **destination_port** (`integer`) **(required)** - Destination Port (Integer)
+- Maximum value: 65535
+      - Range: .. - 65535
+    - **destination_ip** (`string`) **(required)** - Destination IP (String)
+- IPv4 or IPv6 address
+    - **dscp** (`object`) - DSCP (String, Integer)
+- Default value: CS2
+      - Default: `CS2`
+    - **epg_type** (`string`) - EPG Type (String)
+- Allowed values: epg, external_epg
+      - Allowed: `epg`, `external_epg`
+    - **tenant** (`string`) - Tenant (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **application_profile** (`string`) - Application Profile (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **endpoint_group** (`string`) - Endpoint Group (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **vrf** (`string`) - VRF (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **l3out** (`string`) - L3Out (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **external_endpoint_group** (`string`) - External Endpoint Group (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **netflow_vmm_exporters** (`array`) - Netflow VMM Exporters (List - Object)
+
+Elements:
+- name (required)
+- description
+- destination_ip (required)
+- destinati...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **description** (`string`) - Description (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **destination_ip** (`string`) **(required)** - Destination IP (String)
+- IPv4 or IPv6 address
+    - **destination_port** (`integer`) **(required)** - Destination Port (Integer)
+- Maximum value: 65535
+      - Range: .. - 65535
+    - **source_ip** (`string`) - Source IP (String)
+- Default value: 0.0.0.0
+- IPv4 or IPv6 address
+      - Default: `0.0.0.0`
+  - **netflow_monitors** (`array`) - Netflow Monitors (List - Object)
+
+Elements:
+- name (required)
+- description
+- flow_record
+- flow_exporters
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **description** (`string`) - Description (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **flow_record** (`string`) - Flow Record (String)
+    - **flow_exporters** (`array`) - Flow Exporters (List - String)
+  - **netflow_records** (`array`) - Netflow Records (List - Object)
+
+Elements:
+- name (required)
+- description
+- match_parameters
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **description** (`string`) - Description (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **match_parameters** (`array`) - Match Parameters (List - String)
+  - **macsec_parameters_policies** (`array`) - Macsec Parameters Policies (List - Object)
+
+Elements:
+- name (required)
+- description
+- cipher_suite
+- confidentiality_o...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **description** (`string`) - Description (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **cipher_suite** (`string`) - Cipher Suite (String)
+- Default value: gcm-aes-xpn-256
+- Allowed values: gcm-aes-128, gcm-aes-256, gcm-aes-xpn-128, gcm-...
+      - Allowed: `gcm-aes-128`, `gcm-aes-256`, `gcm-aes-xpn-128`, `gcm-aes-xpn-256` | Default: `gcm-aes-xpn-256`
+    - **confidentiality_offset** (`string`) - Confidentiality Offset (String)
+- Default value: offset-0
+- Allowed values: offset-0, offset-30, offset-50
+      - Allowed: `offset-0`, `offset-30`, `offset-50` | Default: `offset-0`
+    - **key_server_priority** (`integer`) - Key Server Priority (Integer)
+- Default value: 16
+- Maximum value: 255
+      - Default: `16` | Range: .. - 255
+    - **window_size** (`integer`) - Window Size (Integer)
+- Default value: 64
+- Maximum value: 4294967295
+      - Default: `64` | Range: .. - 4294967295
+    - **key_expiry_time** (`object`) - Key Expiry Time (String, Integer, Integer)
+- Default value: disabled
+      - Default: `disabled`
+    - **security_policy** (`string`) - Security Policy (String)
+- Default value: should-secure
+- Allowed values: should-secure, must-secure
+      - Allowed: `should-secure`, `must-secure` | Default: `should-secure`
+  - **macsec_keychain_policies** (`array`) - Macsec Keychain Policies (List - Object)
+
+Elements:
+- name (required)
+- description
+- key_policies
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **description** (`string`) - Description (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **key_policies** (`array`) - Key Policies (List - Object)
+
+Elements:
+- name
+- description
+- key_name (required)
+- pre_shared_key (required)
+- start_t...
+      - **name** (`string`) - Name (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **description** (`string`) - Description (String)
+        - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+      - **key_name** (`string`) **(required)** - Key Name (String)
+        - Pattern: `^[a-fA-F0-9]{0,64}$`
+      - **pre_shared_key** (`string`) **(required)** - Pre Shared Key (String)
+        - Pattern: `^[a-fA-F0-9]{0,64}$`
+      - **start_time** (`object`) - Start Time (String, String)
+- Default value: now
+        - Default: `now`
+      - **end_time** (`object`) - End Time (String, String)
+- Default value: infinite
+        - Default: `infinite`
+  - **macsec_interfaces_policies** (`array`) - Macsec Interfaces Policies (List - Object)
+
+Elements:
+- name (required)
+- description
+- admin_state
+- macsec_parameters_...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **description** (`string`) - Description (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **admin_state** (`boolean`) - Admin State (Boolean)
+- Default value: true
+      - Default: `true`
+    - **macsec_parameters_policy** (`string`) **(required)** - Macsec Parameters Policy (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **macsec_keychain_policy** (`string`) **(required)** - Macsec Keychain Policy (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+- **leaf_interface_policy_groups** (`array`) - Leaf Interface Policy Groups (List - Object)
+
+Elements:
+- name (required)
+- description
+- type (required)
+- map
+- link_l...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **description** (`string`) - Description (String)
+    - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+  - **type** (`string`) **(required)** - Type (String)
+- Allowed values: access, vpc, pc, breakout
+    - Allowed: `access`, `vpc`, `pc`, `breakout`
+  - **map** (`string`) - Map (String)
+- Default value: none
+- Allowed values: none, 10g-4x, 25g-4x, 100g-2x, 50g-8, 100g-4x
+    - Allowed: `none`, `10g-4x`, `25g-4x`, `100g-2x`, `50g-8`, `100g-4x` | Default: `none`
+  - **link_level_policy** (`string`) - Link Level Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **cdp_policy** (`string`) - CDP Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **lldp_policy** (`string`) - LLDP Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **spanning_tree_policy** (`string`) - Spanning Tree Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **mcp_policy** (`string`) - MCP Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **l2_policy** (`string`) - L2 Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **port_channel_policy** (`string`) - Port Channel Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **port_channel_member_name** (`string`) - Port Channel Member Name (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **port_channel_member_policy** (`string`) - Port Channel Member Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **storm_control_policy** (`string`) - Storm Control Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **port_security_policy** (`string`) - Port Security Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **priority_flow_control_policy** (`string`) - Priority Flow Control Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **monitoring_policy** (`string`) - Monitoring Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **aaep** (`string`) - AAEP (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **netflow_monitor_policies** (`array`) - Netflow Monitor Policies (List - Object)
+
+Elements:
+- name (required)
+- ip_filter_type
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **ip_filter_type** (`string`) - IP Filter Type (String)
+- Default value: ipv4
+- Allowed values: ipv4, ipv6, ce, unspecified
+      - Allowed: `ipv4`, `ipv6`, `ce`, `unspecified` | Default: `ipv4`
+  - **macsec_interface_policy** (`string`) - Macsec Interface Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **ingress_data_plane_policing_policy** (`string`) - Ingress Data Plane Policing Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **egress_data_plane_policing_policy** (`string`) - Egress Data Plane Policing Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+- **spine_interface_policy_groups** (`array`) - Spine Interface Policy Groups (List - Object)
+
+Elements:
+- name (required)
+- link_level_policy
+- cdp_policy
+- aaep
+- mac...
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **link_level_policy** (`string`) - Link Level Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **cdp_policy** (`string`) - CDP Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **aaep** (`string`) - AAEP (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **macsec_interface_policy** (`string`) - Macsec Interface Policy (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+- **leaf_interface_profiles** (`array`) - Leaf Interface Profiles (List - Object)
+
+Elements:
+- name (required)
+- description
+- selectors
+- expected_state
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **description** (`string`) - Description (String)
+    - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+  - **selectors** (`array`) - Selectors (List - Object)
+
+Elements:
+- name (required)
+- description
+- fex_id
+- fex_profile
+- policy_group
+- port_blocks...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **description** (`string`) - Description (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **fex_id** (`integer`) - FEX ID (Integer)
+- Minimum value: 101
+- Maximum value: 199
+      - Range: 101 - 199
+    - **fex_profile** (`string`) - FEX Profile (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **policy_group** (`string`) - Policy Group (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **port_blocks** (`array`) - Port Blocks (List - Object)
+
+Elements:
+- name (required)
+- description
+- from_module
+- from_port (required)
+- to_module
+...
+      - **name** (`string`) **(required)** - Name (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **description** (`string`) - Description (String)
+        - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+      - **from_module** (`integer`) - From Module (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 9
+        - Default: `1` | Range: 1 - 9
+      - **from_port** (`integer`) **(required)** - From Port (Integer)
+- Minimum value: 1
+- Maximum value: 127
+        - Range: 1 - 127
+      - **to_module** (`integer`) - To Module (Integer)
+- Minimum value: 1
+- Maximum value: 9
+        - Range: 1 - 9
+      - **to_port** (`integer`) - To Port (Integer)
+- Minimum value: 1
+- Maximum value: 127
+        - Range: 1 - 127
+      - **port_channel_member_policy** (`string`) - Port Channel Member Policy (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **sub_port_blocks** (`array`) - Sub Port Blocks (List - Object)
+
+Elements:
+- name (required)
+- description
+- from_module
+- from_port (required)
+- to_mod...
+      - **name** (`string`) **(required)** - Name (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **description** (`string`) - Description (String)
+        - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+      - **from_module** (`integer`) - From Module (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 9
+        - Default: `1` | Range: 1 - 9
+      - **from_port** (`integer`) **(required)** - From Port (Integer)
+- Minimum value: 1
+- Maximum value: 127
+        - Range: 1 - 127
+      - **to_module** (`integer`) - To Module (Integer)
+- Minimum value: 1
+- Maximum value: 9
+        - Range: 1 - 9
+      - **to_port** (`integer`) - To Port (Integer)
+- Minimum value: 1
+- Maximum value: 127
+        - Range: 1 - 127
+      - **from_sub_port** (`integer`) **(required)** - From Sub Port (Integer)
+- Minimum value: 1
+- Maximum value: 16
+        - Range: 1 - 16
+      - **to_sub_port** (`integer`) - To Sub Port (Integer)
+- Minimum value: 1
+- Maximum value: 16
+        - Range: 1 - 16
+      - **port_channel_member_policy** (`string`) - Port Channel Member Policy (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **expected_state** (`object`) - Expected State (Object)
+
+Elements:
+- minimum_health
+- maximum_critical_faults
+- maximum_major_faults
+- maximum_minor_fau...
+    - **minimum_health** (`integer`) - Minimum Health (Integer)
+- Maximum value: 100
+      - Range: .. - 100
+    - **maximum_critical_faults** (`integer`) - Maximum Critical Faults (Integer)
+    - **maximum_major_faults** (`integer`) - Maximum Major Faults (Integer)
+    - **maximum_minor_faults** (`integer`) - Maximum Minor Faults (Integer)
+- **fex_interface_profiles** (`array`) - FEX Interface Profiles (List - Object)
+
+Elements:
+- name (required)
+- selectors
+- expected_state
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **selectors** (`array`) - Selectors (List - Object)
+
+Elements:
+- name (required)
+- fex_id
+- fex_profile
+- policy_group
+- port_blocks
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **fex_id** (`integer`) - FEX ID (Integer)
+- Minimum value: 101
+- Maximum value: 199
+      - Range: 101 - 199
+    - **fex_profile** (`string`) - FEX Profile (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **policy_group** (`string`) - Policy Group (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **port_blocks** (`array`) - Port Blocks (List - Object)
+
+Elements:
+- name (required)
+- description
+- from_module
+- from_port (required)
+- to_module
+...
+      - **name** (`string`) **(required)** - Name (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **description** (`string`) - Description (String)
+        - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+      - **from_module** (`integer`) - From Module (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 9
+        - Default: `1` | Range: 1 - 9
+      - **from_port** (`integer`) **(required)** - From Port (Integer)
+- Minimum value: 1
+- Maximum value: 127
+        - Range: 1 - 127
+      - **to_module** (`integer`) - To Module (Integer)
+- Minimum value: 1
+- Maximum value: 9
+        - Range: 1 - 9
+      - **to_port** (`integer`) - To Port (Integer)
+- Minimum value: 1
+- Maximum value: 127
+        - Range: 1 - 127
+  - **expected_state** (`object`) - Expected State (Object)
+
+Elements:
+- minimum_health
+- maximum_critical_faults
+- maximum_major_faults
+- maximum_minor_fau...
+    - **minimum_health** (`integer`) - Minimum Health (Integer)
+- Maximum value: 100
+      - Range: .. - 100
+    - **maximum_critical_faults** (`integer`) - Maximum Critical Faults (Integer)
+    - **maximum_major_faults** (`integer`) - Maximum Major Faults (Integer)
+    - **maximum_minor_faults** (`integer`) - Maximum Minor Faults (Integer)
+- **spine_interface_profiles** (`array`) - Spine Interface Profiles (List - Object)
+
+Elements:
+- name (required)
+- selectors
+- expected_state
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **selectors** (`array`) - Selectors (List - Object)
+
+Elements:
+- name (required)
+- fex_id
+- fex_profile
+- policy_group
+- port_blocks
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **fex_id** (`integer`) - FEX ID (Integer)
+- Minimum value: 101
+- Maximum value: 199
+      - Range: 101 - 199
+    - **fex_profile** (`string`) - FEX Profile (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **policy_group** (`string`) - Policy Group (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **port_blocks** (`array`) - Port Blocks (List - Object)
+
+Elements:
+- name (required)
+- description
+- from_module
+- from_port (required)
+- to_module
+...
+      - **name** (`string`) **(required)** - Name (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **description** (`string`) - Description (String)
+        - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+      - **from_module** (`integer`) - From Module (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 9
+        - Default: `1` | Range: 1 - 9
+      - **from_port** (`integer`) **(required)** - From Port (Integer)
+- Minimum value: 1
+- Maximum value: 127
+        - Range: 1 - 127
+      - **to_module** (`integer`) - To Module (Integer)
+- Minimum value: 1
+- Maximum value: 9
+        - Range: 1 - 9
+      - **to_port** (`integer`) - To Port (Integer)
+- Minimum value: 1
+- Maximum value: 127
+        - Range: 1 - 127
+  - **expected_state** (`object`) - Expected State (Object)
+
+Elements:
+- minimum_health
+- maximum_critical_faults
+- maximum_major_faults
+- maximum_minor_fau...
+    - **minimum_health** (`integer`) - Minimum Health (Integer)
+- Maximum value: 100
+      - Range: .. - 100
+    - **maximum_critical_faults** (`integer`) - Maximum Critical Faults (Integer)
+    - **maximum_major_faults** (`integer`) - Maximum Major Faults (Integer)
+    - **maximum_minor_faults** (`integer`) - Maximum Minor Faults (Integer)
+- **mcp** (`object`) - MCP (Object)
+
+Elements:
+- action
+- admin_state
+- frequency_sec
+- frequency_msec
+- initial_delay
+- loop_detection
+- per_v...
+  - **action** (`boolean`) - Action (Boolean)
+- Default value: true
+    - Default: `true`
+  - **admin_state** (`boolean`) - Admin State (Boolean)
+- Default value: true
+    - Default: `true`
+  - **frequency_sec** (`integer`) - Frequency Sec (Integer)
+- Default value: 2
+- Maximum value: 300
+    - Default: `2` | Range: .. - 300
+  - **frequency_msec** (`integer`) - Frequency Msec (Integer)
+- Maximum value: 999
+    - Range: .. - 999
+  - **initial_delay** (`integer`) - Initial Delay (Integer)
+- Default value: 180
+- Maximum value: 1800
+    - Default: `180` | Range: .. - 1800
+  - **loop_detection** (`integer`) - Loop Detection (Integer)
+- Default value: 3
+- Minimum value: 1
+- Maximum value: 255
+    - Default: `3` | Range: 1 - 255
+  - **per_vlan** (`boolean`) - Per Vlan (Boolean)
+- Default value: true
+    - Default: `true`
+  - **key** (`string`) **(required)** - Key (String)
+- Default value: cisco
+    - Default: `cisco`
+- **qos** (`object`) - QoS (Object)
+
+Elements:
+- preserve_cos
+- qos_classes
+  - **preserve_cos** (`boolean`) - Preserve CoS (Boolean)
+- Default value: false
+    - Default: `false`
+  - **qos_classes** (`array`) - QoS Classes (List - Object)
+
+Elements:
+- level (required)
+- admin_state
+- mtu
+- scheduling
+- bandwidth_percent
+- congest...
+    - **level** (`integer`) **(required)** - Level (Integer)
+- Minimum value: 1
+- Maximum value: 6
+      - Range: 1 - 6
+    - **admin_state** (`boolean`) - Admin State (Boolean)
+    - **mtu** (`integer`) - MTU (Integer)
+- Minimum value: 1
+- Maximum value: 9216
+      - Range: 1 - 9216
+    - **scheduling** (`string`) - Scheduling (String)
+- Allowed values: wrr, strict-priority
+      - Allowed: `wrr`, `strict-priority`
+    - **bandwidth_percent** (`integer`) - Bandwidth Percent (Integer)
+- Maximum value: 100
+      - Range: .. - 100
+    - **congestion_algorithm** (`string`) - Congestion Algorithm (String)
+- Allowed values: tail-drop, wred
+      - Allowed: `tail-drop`, `wred`
+    - **minimum_buffer** (`integer`) - Minimum Buffer (Integer)
+- Maximum value: 3
+      - Range: .. - 3
+    - **pfc_state** (`boolean`) - Pfc State (Boolean)
+    - **no_drop_cos** (`string`) - No Drop CoS (String)
+- Allowed values: unspecified, cos0, cos1, cos2, cos3, cos4, cos5, cos6, cos7
+      - Allowed: `unspecified`, `cos0`, `cos1`, `cos2`, `cos3`, `cos4`, `cos5`, `cos6`, `cos7`
+    - **pfc_scope** (`string`) - Pfc Scope (String)
+- Allowed values: tor, fabric
+      - Allowed: `tor`, `fabric`
+    - **ecn** (`boolean`) - Ecn (Boolean)
+    - **forward_non_ecn** (`boolean`) - Forward Non Ecn (Boolean)
+    - **wred_max_threshold** (`integer`) - Wred Max Threshold (Integer)
+- Maximum value: 100
+      - Range: .. - 100
+    - **wred_min_threshold** (`integer`) - Wred Min Threshold (Integer)
+- Maximum value: 100
+      - Range: .. - 100
+    - **wred_probability** (`integer`) - Wred Probability (Integer)
+- Maximum value: 100
+      - Range: .. - 100
+    - **weight** (`integer`) - Weight (Integer)
+- Maximum value: 7
+      - Range: .. - 7
+- **span** (`object`) - Span (Object)
+
+Elements:
+- destination_groups
+- source_groups
+- filter_groups
+  - **destination_groups** (`array`) - Destination Groups (List - Object)
+
+Elements:
+- name (required)
+- description
+- node_id
+- pod_id
+- sub_port
+- module
+- p...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **description** (`string`) - Description (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **node_id** (`integer`) - Node ID (Integer)
+- Minimum value: 1
+- Maximum value: 4000
+      - Range: 1 - 4000
+    - **pod_id** (`integer`) - Pod ID (Integer)
+- Minimum value: 1
+- Maximum value: 255
+      - Range: 1 - 255
+    - **sub_port** (`integer`) - Sub Port (Integer)
+- Minimum value: 1
+- Maximum value: 16
+      - Range: 1 - 16
+    - **module** (`integer`) - Module (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 9
+      - Default: `1` | Range: 1 - 9
+    - **port** (`integer`) - Port (Integer)
+- Minimum value: 1
+- Maximum value: 127
+      - Range: 1 - 127
+    - **channel** (`string`) - Channel (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **ip** (`string`) - IP (String)
+- IPv4 or IPv6 address
+    - **source_prefix** (`string`) - Source Prefix (String)
+    - **dscp** (`object`) - DSCP (String, Integer)
+- Default value: unspecified
+      - Default: `unspecified`
+    - **flow_id** (`integer`) - Flow ID (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 1023
+      - Default: `1` | Range: 1 - 1023
+    - **mtu** (`integer`) - MTU (Integer)
+- Default value: 1518
+- Minimum value: 64
+- Maximum value: 9216
+      - Default: `1518` | Range: 64 - 9216
+    - **ttl** (`integer`) - TTL (Integer)
+- Default value: 64
+- Minimum value: 1
+- Maximum value: 255
+      - Default: `64` | Range: 1 - 255
+    - **version** (`integer`) - Version (Integer)
+- Default value: 2
+- Allowed values: 1, 2
+      - Allowed: `1`, `2` | Default: `2`
+    - **enforce_version** (`boolean`) - Enforce Version (Boolean)
+- Default value: false
+      - Default: `false`
+    - **tenant** (`string`) - Tenant (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **application_profile** (`string`) - Application Profile (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **endpoint_group** (`string`) - Endpoint Group (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **expected_state** (`object`) - Expected State (Object)
+
+Elements:
+- minimum_health
+- maximum_critical_faults
+- maximum_major_faults
+- maximum_minor_fau...
+      - **minimum_health** (`integer`) - Minimum Health (Integer)
+- Maximum value: 100
+        - Range: .. - 100
+      - **maximum_critical_faults** (`integer`) - Maximum Critical Faults (Integer)
+      - **maximum_major_faults** (`integer`) - Maximum Major Faults (Integer)
+      - **maximum_minor_faults** (`integer`) - Maximum Minor Faults (Integer)
+  - **source_groups** (`array`) - Source Groups (List - Object)
+
+Elements:
+- name (required)
+- description
+- admin_state
+- sources
+- destination (required...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **description** (`string`) - Description (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **admin_state** (`boolean`) - Admin State (Boolean)
+- Default value: true
+      - Default: `true`
+    - **sources** (`array`) - Sources (List - Object)
+
+Elements:
+- name (required)
+- description
+- direction
+- span_drop
+- tenant
+- application_profil...
+      - **name** (`string`) **(required)** - Name (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **description** (`string`) - Description (String)
+        - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+      - **direction** (`string`) - Direction (String)
+- Default value: both
+- Allowed values: in, out, both
+        - Allowed: `in`, `out`, `both` | Default: `both`
+      - **span_drop** (`boolean`) - Span Drop (Boolean)
+- Default value: false
+        - Default: `false`
+      - **tenant** (`string`) - Tenant (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **application_profile** (`string`) - Application Profile (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **endpoint_group** (`string`) - Endpoint Group (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **l3out** (`string`) - L3Out (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **vlan** (`integer`) - Vlan (Integer)
+- Minimum value: 1
+- Maximum value: 4096
+        - Range: 1 - 4096
+      - **access_paths** (`array`) - Access Paths (List - Object)
+
+Elements:
+- node_id
+- node2_id
+- pod_id
+- module
+- port
+- fex_id
+- sub_port
+- channel
+- ty...
+        - **node_id** (`integer`) - Node ID (Integer)
+- Minimum value: 1
+- Maximum value: 4000
+          - Range: 1 - 4000
+        - **node2_id** (`integer`) - Node2 ID (Integer)
+- Minimum value: 1
+- Maximum value: 4000
+          - Range: 1 - 4000
+        - **pod_id** (`integer`) - Pod ID (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 255
+          - Default: `1` | Range: 1 - 255
+        - **module** (`integer`) - Module (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 9
+          - Default: `1` | Range: 1 - 9
+        - **port** (`integer`) - Port (Integer)
+- Minimum value: 1
+- Maximum value: 127
+          - Range: 1 - 127
+        - **fex_id** (`integer`) - FEX ID (Integer)
+- Minimum value: 101
+- Maximum value: 199
+          - Range: 101 - 199
+        - **sub_port** (`integer`) - Sub Port (Integer)
+- Minimum value: 1
+- Maximum value: 16
+          - Range: 1 - 16
+        - **channel** (`string`) - Channel (String)
+          - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+        - **type** (`string`) - Type (String)
+- Allowed values: access, vpc, pc, component
+          - Allowed: `access`, `vpc`, `pc`, `component`
+    - **destination** (`object`) **(required)** - Destination (Object)
+
+Elements:
+- name (required)
+- description
+      - **name** (`string`) **(required)** - Name (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **description** (`string`) - Description (String)
+        - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **filter_group** (`string`) - Filter Group (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **expected_state** (`object`) - Expected State (Object)
+
+Elements:
+- minimum_health
+- maximum_critical_faults
+- maximum_major_faults
+- maximum_minor_fau...
+      - **minimum_health** (`integer`) - Minimum Health (Integer)
+- Maximum value: 100
+        - Range: .. - 100
+      - **maximum_critical_faults** (`integer`) - Maximum Critical Faults (Integer)
+      - **maximum_major_faults** (`integer`) - Maximum Major Faults (Integer)
+      - **maximum_minor_faults** (`integer`) - Maximum Minor Faults (Integer)
+  - **filter_groups** (`array`) - Filter Groups (List - Object)
+
+Elements:
+- name (required)
+- description
+- entries
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **description** (`string`) - Description (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **entries** (`array`) - Entries (List - Object)
+
+Elements:
+- name
+- source_ip (required)
+- destination_ip (required)
+- source_from_port
+- source...
+      - **name** (`string`) - Name (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **source_ip** (`string`) **(required)** - Source IP (String)
+- IPv4 or IPv6 address
+      - **destination_ip** (`string`) **(required)** - Destination IP (String)
+- IPv4 or IPv6 address
+      - **source_from_port** (`object`) - Source From Port (Integer, String)
+- Default value: unspecified
+        - Default: `unspecified`
+      - **source_to_port** (`object`) - Source To Port (Integer, String)
+      - **destination_from_port** (`object`) - Destination From Port (Integer, String)
+- Default value: unspecified
+        - Default: `unspecified`
+      - **destination_to_port** (`object`) - Destination To Port (Integer, String)
+      - **ip_protocol** (`object`) - IP Protocol (Integer, String)
+- Default value: unspecified
+        - Default: `unspecified`
+- **vspan** (`object`) - Vspan (Object)
+
+Elements:
+- sessions
+- destination_groups
+  - **sessions** (`array`) - Sessions (List - Object)
+
+Elements:
+- name (required)
+- description
+- admin_state
+- sources
+- destination (required)
+- e...
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **description** (`string`) - Description (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **admin_state** (`boolean`) - Admin State (Boolean)
+- Default value: true
+      - Default: `true`
+    - **sources** (`array`) - Sources (List - Object)
+
+Elements:
+- name (required)
+- description
+- direction
+- access_paths
+- tenant
+- application_pro...
+      - **name** (`string`) **(required)** - Name (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **description** (`string`) - Description (String)
+        - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+      - **direction** (`string`) - Direction (String)
+- Default value: both
+- Allowed values: in, out, both
+        - Allowed: `in`, `out`, `both` | Default: `both`
+      - **access_paths** (`array`) - Access Paths (List - Object)
+
+Elements:
+- node_id
+- node2_id
+- pod_id
+- module
+- port
+- channel
+- type
+        - **node_id** (`integer`) - Node ID (Integer)
+- Minimum value: 1
+- Maximum value: 4000
+          - Range: 1 - 4000
+        - **node2_id** (`integer`) - Node2 ID (Integer)
+- Minimum value: 1
+- Maximum value: 4000
+          - Range: 1 - 4000
+        - **pod_id** (`integer`) - Pod ID (Integer)
+- Minimum value: 1
+- Maximum value: 255
+          - Range: 1 - 255
+        - **module** (`integer`) - Module (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 9
+          - Default: `1` | Range: 1 - 9
+        - **port** (`integer`) - Port (Integer)
+- Minimum value: 1
+- Maximum value: 127
+          - Range: 1 - 127
+        - **channel** (`string`) - Channel (String)
+          - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+        - **type** (`string`) - Type (String)
+- Allowed values: access, vpc, pc
+          - Allowed: `access`, `vpc`, `pc`
+      - **tenant** (`string`) - Tenant (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **application_profile** (`string`) - Application Profile (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **endpoint_group** (`string`) - Endpoint Group (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **endpoint** (`string`) - Endpoint (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **destination** (`object`) **(required)** - Destination (Object)
+
+Elements:
+- name (required)
+- description
+      - **name** (`string`) **(required)** - Name (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **description** (`string`) - Description (String)
+        - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **expected_state** (`object`) - Expected State (Object)
+
+Elements:
+- minimum_health
+- maximum_critical_faults
+- maximum_major_faults
+- maximum_minor_fau...
+      - **minimum_health** (`integer`) - Minimum Health (Integer)
+- Maximum value: 100
+        - Range: .. - 100
+      - **maximum_critical_faults** (`integer`) - Maximum Critical Faults (Integer)
+      - **maximum_major_faults** (`integer`) - Maximum Major Faults (Integer)
+      - **maximum_minor_faults** (`integer`) - Maximum Minor Faults (Integer)
+  - **destination_groups** (`array`) - Destination Groups (List - Object)
+
+Elements:
+- name (required)
+- description
+- destinations
+- expected_state
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **description** (`string`) - Description (String)
+      - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+    - **destinations** (`array`) - Destinations (List - Object)
+
+Elements:
+- name (required)
+- description
+- tenant
+- application_profile
+- endpoint_group
+...
+      - **name** (`string`) **(required)** - Name (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **description** (`string`) - Description (String)
+        - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+      - **tenant** (`string`) - Tenant (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **application_profile** (`string`) - Application Profile (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **endpoint_group** (`string`) - Endpoint Group (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **endpoint** (`string`) - Endpoint (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **ip** (`string`) - IP (String)
+- IPv4 or IPv6 address
+      - **dscp** (`object`) - DSCP (String, Integer)
+- Default value: unspecified
+        - Default: `unspecified`
+      - **flow_id** (`integer`) - Flow ID (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 1023
+        - Default: `1` | Range: 1 - 1023
+      - **mtu** (`integer`) - MTU (Integer)
+- Default value: 1518
+- Minimum value: 64
+- Maximum value: 9216
+        - Default: `1518` | Range: 64 - 9216
+      - **ttl** (`integer`) - TTL (Integer)
+- Default value: 64
+- Minimum value: 1
+- Maximum value: 255
+        - Default: `64` | Range: 1 - 255
+    - **expected_state** (`object`) - Expected State (Object)
+
+Elements:
+- minimum_health
+- maximum_critical_faults
+- maximum_major_faults
+- maximum_minor_fau...
+      - **minimum_health** (`integer`) - Minimum Health (Integer)
+- Maximum value: 100
+        - Range: .. - 100
+      - **maximum_critical_faults** (`integer`) - Maximum Critical Faults (Integer)
+      - **maximum_major_faults** (`integer`) - Maximum Major Faults (Integer)
+      - **maximum_minor_faults** (`integer`) - Maximum Minor Faults (Integer)
+- **dhcp_relay_policies** (`array`) - DHCP Relay Policies (List - Object)
+
+Elements:
+- name (required)
+- description
+- providers
+  - **name** (`string`) **(required)** - Name (String)
+    - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+  - **description** (`string`) - Description (String)
+    - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`
+  - **providers** (`array`) - Providers (List - Object)
+
+Elements:
+- ip (required)
+- type (required)
+- tenant
+- application_profile
+- endpoint_group
+-...
+    - **ip** (`string`) **(required)** - IP (String)
+- IPv4 or IPv6 address
+    - **type** (`string`) **(required)** - Type (String)
+- Allowed values: epg, external_epg
+      - Allowed: `epg`, `external_epg`
+    - **tenant** (`string`) - Tenant (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **application_profile** (`string`) - Application Profile (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **endpoint_group** (`string`) - Endpoint Group (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **l3out** (`string`) - L3Out (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **external_endpoint_group** (`string`) - External Endpoint Group (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+- **monitoring** (`object`) - Monitoring (Object)
+
+Elements:
+- policies
+  - **policies** (`array`) - Policies (List - Object)
+
+Elements:
+- name (required)
+- snmp_traps
+- syslogs
+- fault_severity_policies
+    - **name** (`string`) **(required)** - Name (String)
+      - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **snmp_traps** (`array`) - SNMP Traps (List - Object)
+
+Elements:
+- name (required)
+- destination_group
+      - **name** (`string`) **(required)** - Name (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **destination_group** (`string`) - Destination Group (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **syslogs** (`array`) - Syslogs (List - Object)
+
+Elements:
+- name (required)
+- audit
+- events
+- faults
+- session
+- minimum_severity
+- destinatio...
+      - **name** (`string`) **(required)** - Name (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **audit** (`boolean`) - Audit (Boolean)
+- Default value: true
+        - Default: `true`
+      - **events** (`boolean`) - Events (Boolean)
+- Default value: true
+        - Default: `true`
+      - **faults** (`boolean`) - Faults (Boolean)
+- Default value: true
+        - Default: `true`
+      - **session** (`boolean`) - Session (Boolean)
+- Default value: false
+        - Default: `false`
+      - **minimum_severity** (`string`) - Minimum Severity (String)
+- Default value: warnings
+- Allowed values: emergencies, alerts, critical, errors, warnings, n...
+        - Allowed: `emergencies`, `alerts`, `critical`, `errors`, `warnings`, `notifications`, `information`, `debugging` | Default: `warnings`
+      - **destination_group** (`string`) - Destination Group (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+    - **fault_severity_policies** (`array`) - Fault Severity Policies (List - Object)
+
+Elements:
+- class (required)
+- faults
+      - **class** (`string`) **(required)** - Class (String)
+        - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+      - **faults** (`array`) - Faults (List - Object)
+
+Elements:
+- fault_id (required)
+- initial_severity
+- target_severity
+- description
+        - **fault_id** (`string`) **(required)** - Fault ID (String)
+          - Pattern: `^[a-zA-Z0-9_.:-]{1,64}$`
+        - **initial_severity** (`string`) - Initial Severity (String)
+- Allowed values: warning, minor, major, critical, inherit, squelched
+          - Allowed: `warning`, `minor`, `major`, `critical`, `inherit`, `squelched`
+        - **target_severity** (`string`) - Target Severity (String)
+- Allowed values: warning, minor, major, critical, inherit
+          - Allowed: `warning`, `minor`, `major`, `critical`, `inherit`
+        - **description** (`string`) - Description (String)
+          - Pattern: `^[a-zA-Z0-9\\!#$%()*,-./:;@ _{|}~?&+]{1,128}$`

@@ -1,0 +1,169 @@
+# NXOS: snmp
+
+SNMP (Object)
+
+Elements:
+- contact
+- location
+- engine_id
+- global_enforce_priv
+- logging_level
+- packetsize
+- tcp_session_auth
+- disable_snmp_aaa_sync
+- source_interface_type
+- source_interface_id
+- enable_traps
+- traps
+- users
+- hosts
+- rmon_events
+
+## Attributes
+
+- **contact** (`string`) - Contact (String)
+- **location** (`string`) - Location (String)
+- **engine_id** (`string`) - Engine ID (String)
+- **global_enforce_priv** (`boolean`) - Global Enforce Priv (Boolean)
+- **logging_level** (`object`) - Logging Level (String, String)
+- **packetsize** (`object`) - Packetsize (Integer, String)
+- **tcp_session_auth** (`boolean`) - Tcp Session Auth (Boolean)
+- **disable_snmp_aaa_sync** (`boolean`) - Disable SNMP AAA Sync (Boolean)
+- **source_interface_type** (`object`) - Source Interface Type (String, String)
+- **source_interface_id** (`object`) - Source Interface ID (String, Integer)
+- **enable_traps** (`boolean`) - Enable Traps (Boolean)
+- **traps** (`object`) - Traps (Object)
+
+Elements:
+- aaa_server_state_change
+- bfd_session_down
+- bfd_session_up
+- bridge_newroot
+- bridge_topolo...
+  - **aaa_server_state_change** (`boolean`) - AAA Server State Change (Boolean)
+  - **bfd_session_down** (`boolean`) - BFD Session Down (Boolean)
+  - **bfd_session_up** (`boolean`) - BFD Session Up (Boolean)
+  - **bridge_newroot** (`boolean`) - Bridge Newroot (Boolean)
+  - **bridge_topology_change** (`boolean`) - Bridge Topology Change (Boolean)
+  - **callhome_event_notify** (`boolean`) - Callhome Event Notify (Boolean)
+  - **callhome_smtp_send_fail** (`boolean`) - Callhome Smtp Send Fail (Boolean)
+  - **cfs_state_change_notif** (`boolean`) - Cfs State Change Notif (Boolean)
+  - **cfs_merge_failure** (`boolean`) - Cfs Merge Failure (Boolean)
+  - **config_ccm_cli_running_config_changed** (`boolean`) - Config Ccm CLI Running Config Changed (Boolean)
+  - **entity_mib_change** (`boolean`) - Entity Mib Change (Boolean)
+  - **entity_cefc_mib_enable_status_notification** (`boolean`) - Entity Cefc Mib Enable Status Notification (Boolean)
+  - **entity_fan_status_change** (`boolean`) - Entity Fan Status Change (Boolean)
+  - **entity_module_inserted** (`boolean`) - Entity Module Inserted (Boolean)
+  - **entity_module_removed** (`boolean`) - Entity Module Removed (Boolean)
+  - **entity_module_status_change** (`boolean`) - Entity Module Status Change (Boolean)
+  - **entity_power_out_change** (`boolean`) - Entity Power Out Change (Boolean)
+  - **entity_power_status_change** (`boolean`) - Entity Power Status Change (Boolean)
+  - **entity_sensor** (`boolean`) - Entity Sensor (Boolean)
+  - **entity_unrecognised_module** (`boolean`) - Entity Unrecognised Module (Boolean)
+  - **fcdomain_domain_id_not_assigned** (`boolean`) - Fcdomain Domain ID Not Assigned (Boolean)
+  - **fcdomain_fabric_change** (`boolean`) - Fcdomain Fabric Change (Boolean)
+  - **fcdomain_new_principal_switch** (`boolean`) - Fcdomain New Principal Switch (Boolean)
+  - **feature_control_feature_op_status_change** (`boolean`) - Feature Control Feature Op Status Change (Boolean)
+  - **feature_control_cisco_feat_op_status_change** (`boolean`) - Feature Control Cisco Feat Op Status Change (Boolean)
+  - **generic_cold_start** (`boolean`) - Generic Cold Start (Boolean)
+  - **generic_warm_start** (`boolean`) - Generic Warm Start (Boolean)
+  - **hsrp_state_change** (`boolean`) - Hsrp State Change (Boolean)
+  - **license_notify_license_expiry** (`boolean`) - License Notify License Expiry (Boolean)
+  - **license_notify_license_expiry_warning** (`boolean`) - License Notify License Expiry Warning (Boolean)
+  - **license_notify_licensefile_missing** (`boolean`) - License Notify Licensefile Missing (Boolean)
+  - **license_notify_no_license_for_feature** (`boolean`) - License Notify No License For Feature (Boolean)
+  - **link_cie_link_down** (`boolean`) - Link Cie Link Down (Boolean)
+  - **link_cie_link_up** (`boolean`) - Link Cie Link Up (Boolean)
+  - **link_cisco_xcvr_mon_status_chg** (`boolean`) - Link Cisco Xcvr Mon Status Chg (Boolean)
+  - **link_cmn_mac_move_notification** (`boolean`) - Link Cmn MAC Move Notification (Boolean)
+  - **link_delayed_link_state_change** (`boolean`) - Link Delayed Link State Change (Boolean)
+  - **link_extended_link_down** (`boolean`) - Link Extended Link Down (Boolean)
+  - **link_extended_link_up** (`boolean`) - Link Extended Link Up (Boolean)
+  - **link_link_down** (`boolean`) - Link Link Down (Boolean)
+  - **link_link_up** (`boolean`) - Link Link Up (Boolean)
+  - **link_cerr_disable_interface_event_rev1** (`boolean`) - Link Cerr Disable Interface Event Rev1 (Boolean)
+  - **lldp_rem_tables_change** (`boolean`) - LLDP Rem Tables Change (Boolean)
+  - **mmode_cse_maint_mode_change_notify** (`boolean`) - Mmode Cse Maint Mode Change Notify (Boolean)
+  - **mmode_cse_normal_mode_change_notify** (`boolean`) - Mmode Cse Normal Mode Change Notify (Boolean)
+  - **mpls_ldp** (`boolean`) - Mpls Ldp (Boolean)
+  - **mpls_ldp_session_down** (`boolean`) - Mpls Ldp Session Down (Boolean)
+  - **mpls_ldp_session_up** (`boolean`) - Mpls Ldp Session Up (Boolean)
+  - **mpls_vpn** (`boolean`) - Mpls VPN (Boolean)
+  - **mpls_vpn_vrf_max_thresh_cleared** (`boolean`) - Mpls VPN VRF Max Thresh Cleared (Boolean)
+  - **mpls_vpn_vrf_max_thresh_exceeded** (`boolean`) - Mpls VPN VRF Max Thresh Exceeded (Boolean)
+  - **mpls_vpn_vrf_mid_thresh_exceeded** (`boolean`) - Mpls VPN VRF Mid Thresh Exceeded (Boolean)
+  - **mpls_vpn_vrf_down** (`boolean`) - Mpls VPN VRF Down (Boolean)
+  - **mpls_vpn_vrf_up** (`boolean`) - Mpls VPN VRF Up (Boolean)
+  - **msdp_backward_transition** (`boolean`) - Msdp Backward Transition (Boolean)
+  - **pim_neighbor_loss** (`boolean`) - Pim Neighbor Loss (Boolean)
+  - **port_security_access_secure_mac_violation** (`boolean`) - Port Security Access Secure MAC Violation (Boolean)
+  - **port_security_trunk_secure_mac_violation** (`boolean`) - Port Security Trunk Secure MAC Violation (Boolean)
+  - **rf_redundancy_framework** (`boolean`) - Rf Redundancy Framework (Boolean)
+  - **rmon_rising_alarm** (`boolean`) - Rmon Rising Alarm (Boolean)
+  - **rmon_falling_alarm** (`boolean`) - Rmon Falling Alarm (Boolean)
+  - **rmon_hc_rising_alarm** (`boolean`) - Rmon Hc Rising Alarm (Boolean)
+  - **rmon_hc_falling_alarm** (`boolean`) - Rmon Hc Falling Alarm (Boolean)
+  - **snmp_authentication** (`boolean`) - SNMP Authentication (Boolean)
+  - **storm_control_cpsc_event_rev1** (`boolean`) - Storm Control Cpsc Event Rev1 (Boolean)
+  - **stpx_inconsistency** (`boolean`) - Stpx Inconsistency (Boolean)
+  - **stpx_loop_inconsistency** (`boolean`) - Stpx Loop Inconsistency (Boolean)
+  - **stpx_root_inconsistency** (`boolean`) - Stpx Root Inconsistency (Boolean)
+  - **syslog_message_generated** (`boolean`) - Syslog Message Generated (Boolean)
+  - **sysmgr_cse_fail_sw_core_notify_extended** (`boolean`) - Sysmgr Cse Fail Sw Core Notify Extended (Boolean)
+  - **system_clock_change_notification** (`boolean`) - System Clock Change Notification (Boolean)
+  - **upgrade_job_status_notify** (`boolean`) - Upgrade Job Status Notify (Boolean)
+  - **upgrade_op_notify_on_completion** (`boolean`) - Upgrade Op Notify On Completion (Boolean)
+  - **vtp_notifs** (`boolean`) - Vtp Notifs (Boolean)
+  - **vtp_vlan_create** (`boolean`) - Vtp Vlan Create (Boolean)
+  - **vtp_vlan_delete** (`boolean`) - Vtp Vlan Delete (Boolean)
+- **users** (`array`) - Users (List - Object)
+
+Elements:
+- name (required)
+- groups
+- auth_type
+- auth_password
+- priv_type
+- priv_password
+- en...
+  - **name** (`string`) **(required)** - Name (String)
+  - **groups** (`object`) - Groups (Array, String)
+  - **auth_type** (`object`) - Auth Type (String, String)
+  - **auth_password** (`string`) - Auth Password (String)
+  - **priv_type** (`object`) - Priv Type (String, String)
+  - **priv_password** (`string`) - Priv Password (String)
+  - **enforce_priv** (`boolean`) - Enforce Priv (Boolean)
+  - **localized_key** (`boolean`) - Localized Key (Boolean)
+  - **localized_v2_key** (`boolean`) - Localized V2 Key (Boolean)
+  - **engine_id** (`string`) - Engine ID (String)
+  - **use_ipv4acl** (`string`) - Use Ipv4Acl (String)
+  - **use_ipv6acl** (`string`) - Use Ipv6Acl (String)
+- **hosts** (`array`) - Hosts (List - Object)
+
+Elements:
+- host (required)
+- udp_port
+- version
+- notification_type
+- community
+- security_level...
+  - **host** (`string`) **(required)** - Host (String)
+  - **udp_port** (`object`) - Udp Port (Integer, String)
+  - **version** (`object`) - Version (String, String)
+  - **notification_type** (`object`) - Notification Type (String, String)
+  - **community** (`string`) - Community (String)
+  - **security_level** (`object`) - Security Level (String, String)
+  - **vrf** (`object`) - VRF (String, String)
+- **rmon_events** (`array`) - Rmon Events (List - Object)
+
+Elements:
+- number (required)
+- description
+- log
+- owner
+- trap
+  - **number** (`object`) **(required)** - Number (Integer, String)
+  - **description** (`string`) - Description (String)
+  - **log** (`boolean`) - Log (Boolean)
+  - **owner** (`string`) - Owner (String)
+  - **trap** (`string`) - Trap (String)

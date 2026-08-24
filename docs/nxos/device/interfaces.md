@@ -1,0 +1,2480 @@
+# NXOS: interfaces
+
+Interfaces (Object)
+
+Elements:
+- loopbacks
+- vlans
+- nve
+- ethernets
+- port_channels
+- management
+
+## Attributes
+
+- **loopbacks** (`array`) - Loopbacks (List - Object)
+
+Elements:
+- id (required)
+- interface_groups
+- shutdown
+- description
+- logging_event_port_li...
+  - **id** (`object`) **(required)** - ID (Integer, String)
+  - **interface_groups** (`array`) - Interface Groups (List - String)
+  - **shutdown** (`boolean`) - Shutdown (Boolean)
+  - **description** (`string`) - Description (String)
+  - **logging_event_port_link_status** (`boolean`) - Logging Event Port Link Status (Boolean)
+  - **vrf** (`string`) - VRF (String)
+  - **ip** (`object`) - IP (Object)
+
+Elements:
+- address
+- tag
+- secondary_addresses
+- forward
+- drop_glean
+- unnumbered
+- directed_broadcast
+- ...
+    - **address** (`object`) - Address (String, String)
+    - **tag** (`object`) - Tag (Integer, String)
+    - **secondary_addresses** (`array`) - Secondary Addresses (List - Object)
+
+Elements:
+- address (required)
+- tag
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **tag** (`object`) - Tag (Integer, String)
+    - **forward** (`boolean`) - Forward (Boolean)
+    - **drop_glean** (`boolean`) - Drop Glean (Boolean)
+    - **unnumbered** (`string`) - Unnumbered (String)
+    - **directed_broadcast** (`boolean`) - Directed Broadcast (Boolean)
+    - **directed_broadcast_acl** (`string`) - Directed Broadcast ACL (String)
+    - **redirects** (`boolean`) - Redirects (Boolean)
+    - **unreachables** (`boolean`) - Unreachables (Boolean)
+    - **port_unreachable** (`boolean`) - Port Unreachable (Boolean)
+    - **verify_unicast_source_reachable_via** (`object`) - Verify Unicast Source Reachable Via (String, String)
+    - **access_group_in** (`string`) - Access Group In (String)
+    - **access_group_out** (`string`) - Access Group Out (String)
+    - **dhcp_relay_information_trusted** (`boolean`) - DHCP Relay Information Trusted (Boolean)
+    - **dhcp_relay_smart_relay** (`boolean`) - DHCP Relay Smart Relay (Boolean)
+    - **dhcp_relay_subnet_broadcast** (`boolean`) - DHCP Relay Subnet Broadcast (Boolean)
+    - **dhcp_relay_information_option** (`boolean`) - DHCP Relay Information Option (Boolean)
+    - **dhcp_relay_source_subnet** (`string`) - DHCP Relay Source Subnet (String)
+    - **dhcp_relay_addresses** (`array`) - DHCP Relay Addresses (List - Object)
+
+Elements:
+- address (required)
+- vrf
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **vrf** (`string`) - VRF (String)
+  - **ipv6** (`object`) - IPv6 (Object)
+
+Elements:
+- address_autoconfig
+- nd_default_route
+- forward
+- link_local_use_bia
+- address_use_link_local...
+    - **address_autoconfig** (`boolean`) - Address Autoconfig (Boolean)
+    - **nd_default_route** (`boolean`) - ND Default Route (Boolean)
+    - **forward** (`boolean`) - Forward (Boolean)
+    - **link_local_use_bia** (`boolean`) - Link Local Use Bia (Boolean)
+    - **address_use_link_local_only** (`boolean`) - Address Use Link Local Only (Boolean)
+    - **verify_unicast_source_reachable_via** (`object`) - Verify Unicast Source Reachable Via (String, String)
+    - **address_link_local** (`object`) - Address Link Local (String, String)
+    - **addresses** (`array`) - Addresses (List - Object)
+
+Elements:
+- address (required)
+- type
+- tag
+- eui64
+- route_preference
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **type** (`object`) - Type (String, String)
+      - **tag** (`object`) - Tag (Integer, String)
+      - **eui64** (`boolean`) - Eui64 (Boolean)
+      - **route_preference** (`object`) - Route Preference (Integer, String)
+    - **dhcp_smart_relay** (`boolean`) - DHCP Smart Relay (Boolean)
+    - **dhcp_relay_addresses** (`array`) - DHCP Relay Addresses (List - Object)
+
+Elements:
+- address (required)
+- vrf
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **vrf** (`string`) - VRF (String)
+    - **redirects** (`boolean`) - Redirects (Boolean)
+    - **unreachables** (`boolean`) - Unreachables (Boolean)
+  - **ospf** (`object`) - OSPF (Object)
+
+Elements:
+- process (required)
+- advertise_secondaries
+- advertise_subnet
+- area
+- bfd
+- cost
+- dead_inte...
+    - **process** (`string`) **(required)** - Process (String)
+    - **advertise_secondaries** (`boolean`) - Advertise Secondaries (Boolean)
+    - **advertise_subnet** (`boolean`) - Advertise Subnet (Boolean)
+    - **area** (`object`) - Area (String, Integer)
+    - **bfd** (`boolean`) - BFD (Boolean)
+    - **cost** (`object`) - Cost (Integer, String)
+    - **dead_interval** (`object`) - Dead Interval (Integer, String)
+    - **hello_interval** (`object`) - Hello Interval (Integer, String)
+    - **mtu_ignore** (`boolean`) - MTU Ignore (Boolean)
+    - **network** (`object`) - Network (String, String)
+    - **prefix_attributes_n_flag_clear** (`object`) - Prefix Attributes N Flag Clear (String, String)
+    - **passive_interface** (`boolean`) - Passive Interface (Boolean)
+    - **priority** (`object`) - Priority (Integer, String)
+    - **retransmit_interval** (`object`) - Retransmit Interval (Integer, String)
+    - **transmit_delay** (`object`) - Transmit Delay (Integer, String)
+    - **authentication_key** (`string`) - Authentication Key (String)
+    - **message_digest_key_id** (`object`) - Message Digest Key ID (Integer, String)
+    - **authentication_key_secure_mode** (`boolean`) - Authentication Key Secure Mode (Boolean)
+    - **authentication_key_chain** (`string`) - Authentication Key Chain (String)
+    - **message_digest_key** (`string`) - Message Digest Key (String)
+    - **message_digest_key_secure_mode** (`boolean`) - Message Digest Key Secure Mode (Boolean)
+    - **authentication** (`object`) - Authentication (String, String)
+  - **ospfv3** (`object`) - Ospfv3 (Object)
+
+Elements:
+- process (required)
+- advertise_secondaries
+- area
+- bfd
+- cost
+- dead_interval
+- hello_inte...
+    - **process** (`string`) **(required)** - Process (String)
+    - **advertise_secondaries** (`boolean`) - Advertise Secondaries (Boolean)
+    - **area** (`object`) - Area (String, Integer)
+    - **bfd** (`boolean`) - BFD (Boolean)
+    - **cost** (`object`) - Cost (Integer, String)
+    - **dead_interval** (`object`) - Dead Interval (Integer, String)
+    - **hello_interval** (`object`) - Hello Interval (Integer, String)
+    - **network** (`object`) - Network (String, String)
+    - **passive_interface** (`boolean`) - Passive Interface (Boolean)
+    - **priority** (`object`) - Priority (Integer, String)
+    - **instance_id** (`object`) - Instance ID (Integer, String)
+    - **mtu_ignore** (`boolean`) - MTU Ignore (Boolean)
+    - **retransmit_interval** (`object`) - Retransmit Interval (Integer, String)
+    - **transmit_delay** (`object`) - Transmit Delay (Integer, String)
+  - **pim** (`object`) - Pim (Object)
+
+Elements:
+- bfd_instance
+- dr_priority
+- passive
+- sparse_mode
+- border
+- dr_delay
+- jp_policy
+- neighbor_...
+    - **bfd_instance** (`boolean`) - BFD Instance (Boolean)
+    - **dr_priority** (`object`) - Dr Priority (Integer, String)
+    - **passive** (`boolean`) - Passive (Boolean)
+    - **sparse_mode** (`boolean`) - Sparse Mode (Boolean)
+    - **border** (`boolean`) - Border (Boolean)
+    - **dr_delay** (`object`) - Dr Delay (Integer, String)
+    - **jp_policy** (`string`) - Jp Policy (String)
+    - **neighbor_policy** (`string`) - Neighbor Policy (String)
+    - **neighbor_policy_prefix_list** (`string`) - Neighbor Policy Prefix List (String)
+    - **strict_rfc_compliant** (`boolean`) - Strict Rfc Compliant (Boolean)
+  - **isis** (`object`) - ISIS (Object)
+
+Elements:
+- instance_name (required)
+- circuit_type
+- ipv4
+- ipv6
+- network_point_to_point
+- passive_inte...
+    - **instance_name** (`string`) **(required)** - Instance Name (String)
+    - **circuit_type** (`object`) - Circuit Type (String, String)
+    - **ipv4** (`boolean`) - Ipv4 (Boolean)
+    - **ipv6** (`boolean`) - IPv6 (Boolean)
+    - **network_point_to_point** (`boolean`) - Network Point To Point (Boolean)
+    - **passive_interface** (`object`) - Passive Interface (String, String)
+    - **metric_level_1** (`object`) - Metric Level 1 (Integer, String)
+    - **metric_level_2** (`object`) - Metric Level 2 (Integer, String)
+    - **ipv6_metric_level_1** (`object`) - IPv6 Metric Level 1 (Integer, String)
+    - **ipv6_metric_level_2** (`object`) - IPv6 Metric Level 2 (Integer, String)
+    - **priority_level_1** (`object`) - Priority Level 1 (Integer, String)
+    - **priority_level_2** (`object`) - Priority Level 2 (Integer, String)
+    - **hello_interval** (`object`) - Hello Interval (Integer, String)
+    - **hello_interval_level_1** (`object`) - Hello Interval Level 1 (Integer, String)
+    - **hello_interval_level_2** (`object`) - Hello Interval Level 2 (Integer, String)
+    - **hello_multiplier** (`object`) - Hello Multiplier (Integer, String)
+    - **hello_multiplier_level_1** (`object`) - Hello Multiplier Level 1 (Integer, String)
+    - **hello_multiplier_level_2** (`object`) - Hello Multiplier Level 2 (Integer, String)
+    - **hello_padding** (`object`) - Hello Padding (String, String)
+    - **authentication_check** (`boolean`) - Authentication Check (Boolean)
+    - **authentication_check_level_1** (`boolean`) - Authentication Check Level 1 (Boolean)
+    - **authentication_check_level_2** (`boolean`) - Authentication Check Level 2 (Boolean)
+    - **authentication_key_chain** (`string`) - Authentication Key Chain (String)
+    - **authentication_key_chain_level_1** (`string`) - Authentication Key Chain Level 1 (String)
+    - **authentication_key_chain_level_2** (`string`) - Authentication Key Chain Level 2 (String)
+    - **authentication_type** (`object`) - Authentication Type (String, String)
+    - **authentication_type_level_1** (`object`) - Authentication Type Level 1 (String, String)
+    - **authentication_type_level_2** (`object`) - Authentication Type Level 2 (String, String)
+    - **mtu_check** (`boolean`) - MTU Check (Boolean)
+    - **mtu_check_level_1** (`boolean`) - MTU Check Level 1 (Boolean)
+    - **mtu_check_level_2** (`boolean`) - MTU Check Level 2 (Boolean)
+    - **bfd** (`boolean`) - BFD (Boolean)
+    - **ipv6_bfd** (`boolean`) - IPv6 BFD (Boolean)
+    - **csnp_interval_level_1** (`object`) - Csnp Interval Level 1 (Integer, String)
+    - **csnp_interval_level_2** (`object`) - Csnp Interval Level 2 (Integer, String)
+    - **lsp_interval** (`object`) - Lsp Interval (Integer, String)
+    - **retransmit_interval** (`object`) - Retransmit Interval (Integer, String)
+    - **retransmit_throttle_interval** (`object`) - Retransmit Throttle Interval (Integer, String)
+    - **mesh_group** (`object`) - Mesh Group (Integer, String)
+    - **mesh_group_blocked** (`boolean`) - Mesh Group Blocked (Boolean)
+    - **prefix_attributes_n_flag_clear** (`boolean`) - Prefix Attributes N Flag Clear (Boolean)
+    - **suppressed** (`boolean`) - Suppressed (Boolean)
+  - **bfd** (`object`) - BFD (Object)
+
+Elements:
+- interval
+- min_rx
+- multiplier
+- echo
+- echo_rx_interval
+- optimize_subinterface
+- per_link
+- ...
+    - **interval** (`object`) - Interval (Integer, String)
+    - **min_rx** (`object`) - Min RX (Integer, String)
+    - **multiplier** (`object`) - Multiplier (Integer, String)
+    - **echo** (`boolean`) - Echo (Boolean)
+    - **echo_rx_interval** (`object`) - Echo RX Interval (Integer, String)
+    - **optimize_subinterface** (`boolean`) - Optimize Subinterface (Boolean)
+    - **per_link** (`boolean`) - Per Link (Boolean)
+    - **source_ip** (`object`) - Source IP (String, String)
+    - **vpc_watch** (`boolean`) - vPC Watch (Boolean)
+    - **track_member_link** (`boolean`) - Track Member Link (Boolean)
+    - **authentication_type** (`object`) - Authentication Type (String, String)
+    - **authentication_key_id** (`object`) - Authentication Key ID (Integer, String)
+    - **authentication_key** (`string`) - Authentication Key (String)
+    - **authentication_interop** (`boolean`) - Authentication Interop (Boolean)
+  - **nd** (`object`) - ND (Object)
+
+Elements:
+- ra_bootfile_url
+- suppress_ra
+- suppress_ra_mtu
+- managed_config_flag
+- other_config_flag
+- red...
+    - **ra_bootfile_url** (`string`) - RA Bootfile Url (String)
+    - **suppress_ra** (`boolean`) - Suppress RA (Boolean)
+    - **suppress_ra_mtu** (`boolean`) - Suppress RA MTU (Boolean)
+    - **managed_config_flag** (`boolean`) - Managed Config Flag (Boolean)
+    - **other_config_flag** (`boolean`) - Other Config Flag (Boolean)
+    - **redirects** (`boolean`) - Redirects (Boolean)
+    - **dad_attempts** (`object`) - Dad Attempts (Integer, String)
+    - **dadns_interval** (`object`) - Dadns Interval (Integer, String)
+    - **delete_adj_on_mac_delete** (`boolean`) - Delete Adj On MAC Delete (Boolean)
+    - **ra_dns_search_list_suppress** (`boolean`) - RA DNS Search List Suppress (Boolean)
+    - **ra_dns_server_suppress** (`boolean`) - RA DNS Server Suppress (Boolean)
+    - **hop_limit** (`object`) - Hop Limit (Integer, String)
+    - **mac_extract** (`object`) - MAC Extract (String, String)
+    - **mtu** (`object`) - MTU (Integer, String)
+    - **ns_interval** (`object`) - Ns Interval (Integer, String)
+    - **ra_interval** (`object`) - RA Interval (Integer, String)
+    - **ra_interval_minimum** (`object`) - RA Interval Minimum (Integer, String)
+    - **ra_lifetime** (`object`) - RA Lifetime (Integer, String)
+    - **reachable_time** (`object`) - Reachable Time (Integer, String)
+    - **retrans_timer** (`object`) - Retrans Timer (Integer, String)
+    - **ra_route_suppress** (`boolean`) - RA Route Suppress (Boolean)
+    - **router_preference** (`object`) - Router Preference (String, String)
+- **vlans** (`array`) - Vlans (List - Object)
+
+Elements:
+- id (required)
+- interface_groups
+- shutdown
+- autostate
+- bandwidth
+- carrier_delay
+-...
+  - **id** (`object`) **(required)** - ID (Integer, String)
+  - **interface_groups** (`array`) - Interface Groups (List - String)
+  - **shutdown** (`boolean`) - Shutdown (Boolean)
+  - **autostate** (`boolean`) - Autostate (Boolean)
+  - **bandwidth** (`object`) - Bandwidth (Integer, String)
+  - **carrier_delay** (`object`) - Carrier Delay (Integer, String)
+  - **delay** (`object`) - Delay (Integer, String)
+  - **description** (`string`) - Description (String)
+  - **management** (`boolean`) - Management (Boolean)
+  - **load_interval_counter_1** (`object`) - Load Interval Counter 1 (Integer, String)
+  - **load_interval_counter_2** (`object`) - Load Interval Counter 2 (Integer, String)
+  - **load_interval_counter_3** (`object`) - Load Interval Counter 3 (Integer, String)
+  - **mac_address** (`object`) - MAC Address (String, String)
+  - **medium** (`object`) - Medium (String, String)
+  - **mtu** (`object`) - MTU (Integer, String)
+  - **snmp_trap_link_status** (`boolean`) - SNMP Trap Link Status (Boolean)
+  - **vrf** (`string`) - VRF (String)
+  - **ip** (`object`) - IP (Object)
+
+Elements:
+- address
+- tag
+- secondary_addresses
+- forward
+- drop_glean
+- unnumbered
+- directed_broadcast
+- ...
+    - **address** (`object`) - Address (String, String)
+    - **tag** (`object`) - Tag (Integer, String)
+    - **secondary_addresses** (`array`) - Secondary Addresses (List - Object)
+
+Elements:
+- address (required)
+- tag
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **tag** (`object`) - Tag (Integer, String)
+    - **forward** (`boolean`) - Forward (Boolean)
+    - **drop_glean** (`boolean`) - Drop Glean (Boolean)
+    - **unnumbered** (`string`) - Unnumbered (String)
+    - **directed_broadcast** (`boolean`) - Directed Broadcast (Boolean)
+    - **directed_broadcast_acl** (`string`) - Directed Broadcast ACL (String)
+    - **redirects** (`boolean`) - Redirects (Boolean)
+    - **unreachables** (`boolean`) - Unreachables (Boolean)
+    - **port_unreachable** (`boolean`) - Port Unreachable (Boolean)
+    - **verify_unicast_source_reachable_via** (`object`) - Verify Unicast Source Reachable Via (String, String)
+    - **access_group_in** (`string`) - Access Group In (String)
+    - **access_group_out** (`string`) - Access Group Out (String)
+    - **dhcp_relay_information_trusted** (`boolean`) - DHCP Relay Information Trusted (Boolean)
+    - **dhcp_relay_smart_relay** (`boolean`) - DHCP Relay Smart Relay (Boolean)
+    - **dhcp_relay_subnet_broadcast** (`boolean`) - DHCP Relay Subnet Broadcast (Boolean)
+    - **dhcp_relay_information_option** (`boolean`) - DHCP Relay Information Option (Boolean)
+    - **dhcp_relay_source_subnet** (`string`) - DHCP Relay Source Subnet (String)
+    - **dhcp_relay_addresses** (`array`) - DHCP Relay Addresses (List - Object)
+
+Elements:
+- address (required)
+- vrf
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **vrf** (`string`) - VRF (String)
+  - **ipv6** (`object`) - IPv6 (Object)
+
+Elements:
+- address_autoconfig
+- nd_default_route
+- forward
+- link_local_use_bia
+- address_use_link_local...
+    - **address_autoconfig** (`boolean`) - Address Autoconfig (Boolean)
+    - **nd_default_route** (`boolean`) - ND Default Route (Boolean)
+    - **forward** (`boolean`) - Forward (Boolean)
+    - **link_local_use_bia** (`boolean`) - Link Local Use Bia (Boolean)
+    - **address_use_link_local_only** (`boolean`) - Address Use Link Local Only (Boolean)
+    - **verify_unicast_source_reachable_via** (`object`) - Verify Unicast Source Reachable Via (String, String)
+    - **address_link_local** (`object`) - Address Link Local (String, String)
+    - **addresses** (`array`) - Addresses (List - Object)
+
+Elements:
+- address (required)
+- type
+- tag
+- eui64
+- route_preference
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **type** (`object`) - Type (String, String)
+      - **tag** (`object`) - Tag (Integer, String)
+      - **eui64** (`boolean`) - Eui64 (Boolean)
+      - **route_preference** (`object`) - Route Preference (Integer, String)
+    - **dhcp_smart_relay** (`boolean`) - DHCP Smart Relay (Boolean)
+    - **dhcp_relay_addresses** (`array`) - DHCP Relay Addresses (List - Object)
+
+Elements:
+- address (required)
+- vrf
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **vrf** (`string`) - VRF (String)
+    - **redirects** (`boolean`) - Redirects (Boolean)
+    - **unreachables** (`boolean`) - Unreachables (Boolean)
+  - **fabric_forwarding_mode** (`object`) - Fabric Forwarding Mode (String, String)
+  - **ospf** (`object`) - OSPF (Object)
+
+Elements:
+- process (required)
+- advertise_secondaries
+- advertise_subnet
+- area
+- bfd
+- cost
+- dead_inte...
+    - **process** (`string`) **(required)** - Process (String)
+    - **advertise_secondaries** (`boolean`) - Advertise Secondaries (Boolean)
+    - **advertise_subnet** (`boolean`) - Advertise Subnet (Boolean)
+    - **area** (`object`) - Area (String, Integer)
+    - **bfd** (`boolean`) - BFD (Boolean)
+    - **cost** (`object`) - Cost (Integer, String)
+    - **dead_interval** (`object`) - Dead Interval (Integer, String)
+    - **hello_interval** (`object`) - Hello Interval (Integer, String)
+    - **mtu_ignore** (`boolean`) - MTU Ignore (Boolean)
+    - **network** (`object`) - Network (String, String)
+    - **prefix_attributes_n_flag_clear** (`object`) - Prefix Attributes N Flag Clear (String, String)
+    - **passive_interface** (`boolean`) - Passive Interface (Boolean)
+    - **priority** (`object`) - Priority (Integer, String)
+    - **retransmit_interval** (`object`) - Retransmit Interval (Integer, String)
+    - **transmit_delay** (`object`) - Transmit Delay (Integer, String)
+    - **authentication_key** (`string`) - Authentication Key (String)
+    - **message_digest_key_id** (`object`) - Message Digest Key ID (Integer, String)
+    - **authentication_key_secure_mode** (`boolean`) - Authentication Key Secure Mode (Boolean)
+    - **authentication_key_chain** (`string`) - Authentication Key Chain (String)
+    - **message_digest_key** (`string`) - Message Digest Key (String)
+    - **message_digest_key_secure_mode** (`boolean`) - Message Digest Key Secure Mode (Boolean)
+    - **authentication** (`object`) - Authentication (String, String)
+  - **ospfv3** (`object`) - Ospfv3 (Object)
+
+Elements:
+- process (required)
+- advertise_secondaries
+- area
+- bfd
+- cost
+- dead_interval
+- hello_inte...
+    - **process** (`string`) **(required)** - Process (String)
+    - **advertise_secondaries** (`boolean`) - Advertise Secondaries (Boolean)
+    - **area** (`object`) - Area (String, Integer)
+    - **bfd** (`boolean`) - BFD (Boolean)
+    - **cost** (`object`) - Cost (Integer, String)
+    - **dead_interval** (`object`) - Dead Interval (Integer, String)
+    - **hello_interval** (`object`) - Hello Interval (Integer, String)
+    - **network** (`object`) - Network (String, String)
+    - **passive_interface** (`boolean`) - Passive Interface (Boolean)
+    - **priority** (`object`) - Priority (Integer, String)
+    - **instance_id** (`object`) - Instance ID (Integer, String)
+    - **mtu_ignore** (`boolean`) - MTU Ignore (Boolean)
+    - **retransmit_interval** (`object`) - Retransmit Interval (Integer, String)
+    - **transmit_delay** (`object`) - Transmit Delay (Integer, String)
+  - **pim** (`object`) - Pim (Object)
+
+Elements:
+- bfd_instance
+- dr_priority
+- passive
+- sparse_mode
+- border
+- dr_delay
+- jp_policy
+- neighbor_...
+    - **bfd_instance** (`boolean`) - BFD Instance (Boolean)
+    - **dr_priority** (`object`) - Dr Priority (Integer, String)
+    - **passive** (`boolean`) - Passive (Boolean)
+    - **sparse_mode** (`boolean`) - Sparse Mode (Boolean)
+    - **border** (`boolean`) - Border (Boolean)
+    - **dr_delay** (`object`) - Dr Delay (Integer, String)
+    - **jp_policy** (`string`) - Jp Policy (String)
+    - **neighbor_policy** (`string`) - Neighbor Policy (String)
+    - **neighbor_policy_prefix_list** (`string`) - Neighbor Policy Prefix List (String)
+    - **strict_rfc_compliant** (`boolean`) - Strict Rfc Compliant (Boolean)
+  - **isis** (`object`) - ISIS (Object)
+
+Elements:
+- instance_name (required)
+- circuit_type
+- ipv4
+- ipv6
+- network_point_to_point
+- passive_inte...
+    - **instance_name** (`string`) **(required)** - Instance Name (String)
+    - **circuit_type** (`object`) - Circuit Type (String, String)
+    - **ipv4** (`boolean`) - Ipv4 (Boolean)
+    - **ipv6** (`boolean`) - IPv6 (Boolean)
+    - **network_point_to_point** (`boolean`) - Network Point To Point (Boolean)
+    - **passive_interface** (`object`) - Passive Interface (String, String)
+    - **metric_level_1** (`object`) - Metric Level 1 (Integer, String)
+    - **metric_level_2** (`object`) - Metric Level 2 (Integer, String)
+    - **ipv6_metric_level_1** (`object`) - IPv6 Metric Level 1 (Integer, String)
+    - **ipv6_metric_level_2** (`object`) - IPv6 Metric Level 2 (Integer, String)
+    - **priority_level_1** (`object`) - Priority Level 1 (Integer, String)
+    - **priority_level_2** (`object`) - Priority Level 2 (Integer, String)
+    - **hello_interval** (`object`) - Hello Interval (Integer, String)
+    - **hello_interval_level_1** (`object`) - Hello Interval Level 1 (Integer, String)
+    - **hello_interval_level_2** (`object`) - Hello Interval Level 2 (Integer, String)
+    - **hello_multiplier** (`object`) - Hello Multiplier (Integer, String)
+    - **hello_multiplier_level_1** (`object`) - Hello Multiplier Level 1 (Integer, String)
+    - **hello_multiplier_level_2** (`object`) - Hello Multiplier Level 2 (Integer, String)
+    - **hello_padding** (`object`) - Hello Padding (String, String)
+    - **authentication_check** (`boolean`) - Authentication Check (Boolean)
+    - **authentication_check_level_1** (`boolean`) - Authentication Check Level 1 (Boolean)
+    - **authentication_check_level_2** (`boolean`) - Authentication Check Level 2 (Boolean)
+    - **authentication_key_chain** (`string`) - Authentication Key Chain (String)
+    - **authentication_key_chain_level_1** (`string`) - Authentication Key Chain Level 1 (String)
+    - **authentication_key_chain_level_2** (`string`) - Authentication Key Chain Level 2 (String)
+    - **authentication_type** (`object`) - Authentication Type (String, String)
+    - **authentication_type_level_1** (`object`) - Authentication Type Level 1 (String, String)
+    - **authentication_type_level_2** (`object`) - Authentication Type Level 2 (String, String)
+    - **mtu_check** (`boolean`) - MTU Check (Boolean)
+    - **mtu_check_level_1** (`boolean`) - MTU Check Level 1 (Boolean)
+    - **mtu_check_level_2** (`boolean`) - MTU Check Level 2 (Boolean)
+    - **bfd** (`boolean`) - BFD (Boolean)
+    - **ipv6_bfd** (`boolean`) - IPv6 BFD (Boolean)
+    - **csnp_interval_level_1** (`object`) - Csnp Interval Level 1 (Integer, String)
+    - **csnp_interval_level_2** (`object`) - Csnp Interval Level 2 (Integer, String)
+    - **lsp_interval** (`object`) - Lsp Interval (Integer, String)
+    - **retransmit_interval** (`object`) - Retransmit Interval (Integer, String)
+    - **retransmit_throttle_interval** (`object`) - Retransmit Throttle Interval (Integer, String)
+    - **mesh_group** (`object`) - Mesh Group (Integer, String)
+    - **mesh_group_blocked** (`boolean`) - Mesh Group Blocked (Boolean)
+    - **prefix_attributes_n_flag_clear** (`boolean`) - Prefix Attributes N Flag Clear (Boolean)
+    - **suppressed** (`boolean`) - Suppressed (Boolean)
+  - **hsrp** (`object`) - Hsrp (Object)
+
+Elements:
+- version
+- bfd
+- use_bia
+- use_bia_scope
+- delay_minimum
+- delay_reload
+- mac_refresh
+- groups
+    - **version** (`object`) - Version (Integer, String)
+    - **bfd** (`boolean`) - BFD (Boolean)
+    - **use_bia** (`boolean`) - Use Bia (Boolean)
+    - **use_bia_scope** (`object`) - Use Bia Scope (String, String)
+    - **delay_minimum** (`object`) - Delay Minimum (Integer, String)
+    - **delay_reload** (`object`) - Delay Reload (Integer, String)
+    - **mac_refresh** (`object`) - MAC Refresh (Integer, String)
+    - **groups** (`array`) - Groups (List - Object)
+
+Elements:
+- id (required)
+- address_family (required)
+- authentication_md5_compatibility
+- authe...
+      - **id** (`object`) **(required)** - ID (Integer, String)
+      - **address_family** (`object`) **(required)** - Address Family (String, String)
+      - **authentication_md5_compatibility** (`boolean`) - Authentication MD5 Compatibility (Boolean)
+      - **authentication_md5_key_chain** (`string`) - Authentication MD5 Key Chain (String)
+      - **authentication_md5_key_string** (`string`) - Authentication MD5 Key String (String)
+      - **authentication_md5_key_string_type** (`object`) - Authentication MD5 Key String Type (String, String)
+      - **authentication_md5_timeout** (`object`) - Authentication MD5 Timeout (Integer, String)
+      - **authentication_md5_type** (`object`) - Authentication MD5 Type (String, String)
+      - **authentication_text** (`string`) - Authentication Text (String)
+      - **authentication_type** (`object`) - Authentication Type (String, String)
+      - **follow** (`string`) - Follow (String)
+      - **forwarding_threshold_lower** (`object`) - Forwarding Threshold Lower (Integer, String)
+      - **timers_hello** (`object`) - Timers Hello (Integer, String)
+      - **timers_hold** (`object`) - Timers Hold (Integer, String)
+      - **ip** (`object`) - IP (String, String)
+      - **mac_address** (`object`) - MAC Address (String, String)
+      - **name** (`string`) - Name (String)
+      - **preempt** (`boolean`) - Preempt (Boolean)
+      - **preempt_delay_minimum** (`object`) - Preempt Delay Minimum (Integer, String)
+      - **preempt_delay_reload** (`object`) - Preempt Delay Reload (Integer, String)
+      - **preempt_delay_sync** (`object`) - Preempt Delay Sync (Integer, String)
+      - **priority** (`object`) - Priority (Integer, String)
+  - **bfd** (`object`) - BFD (Object)
+
+Elements:
+- interval
+- min_rx
+- multiplier
+- echo
+- echo_rx_interval
+- optimize_subinterface
+- per_link
+- ...
+    - **interval** (`object`) - Interval (Integer, String)
+    - **min_rx** (`object`) - Min RX (Integer, String)
+    - **multiplier** (`object`) - Multiplier (Integer, String)
+    - **echo** (`boolean`) - Echo (Boolean)
+    - **echo_rx_interval** (`object`) - Echo RX Interval (Integer, String)
+    - **optimize_subinterface** (`boolean`) - Optimize Subinterface (Boolean)
+    - **per_link** (`boolean`) - Per Link (Boolean)
+    - **source_ip** (`object`) - Source IP (String, String)
+    - **vpc_watch** (`boolean`) - vPC Watch (Boolean)
+    - **track_member_link** (`boolean`) - Track Member Link (Boolean)
+    - **authentication_type** (`object`) - Authentication Type (String, String)
+    - **authentication_key_id** (`object`) - Authentication Key ID (Integer, String)
+    - **authentication_key** (`string`) - Authentication Key (String)
+    - **authentication_interop** (`boolean`) - Authentication Interop (Boolean)
+  - **service_policy_type_qos_input** (`string`) - Service Policy Type QoS Input (String)
+  - **service_policy_type_qos_input_statistics** (`boolean`) - Service Policy Type QoS Input Statistics (Boolean)
+  - **nd** (`object`) - ND (Object)
+
+Elements:
+- ra_bootfile_url
+- suppress_ra
+- suppress_ra_mtu
+- managed_config_flag
+- other_config_flag
+- red...
+    - **ra_bootfile_url** (`string`) - RA Bootfile Url (String)
+    - **suppress_ra** (`boolean`) - Suppress RA (Boolean)
+    - **suppress_ra_mtu** (`boolean`) - Suppress RA MTU (Boolean)
+    - **managed_config_flag** (`boolean`) - Managed Config Flag (Boolean)
+    - **other_config_flag** (`boolean`) - Other Config Flag (Boolean)
+    - **redirects** (`boolean`) - Redirects (Boolean)
+    - **dad_attempts** (`object`) - Dad Attempts (Integer, String)
+    - **dadns_interval** (`object`) - Dadns Interval (Integer, String)
+    - **delete_adj_on_mac_delete** (`boolean`) - Delete Adj On MAC Delete (Boolean)
+    - **ra_dns_search_list_suppress** (`boolean`) - RA DNS Search List Suppress (Boolean)
+    - **ra_dns_server_suppress** (`boolean`) - RA DNS Server Suppress (Boolean)
+    - **hop_limit** (`object`) - Hop Limit (Integer, String)
+    - **mac_extract** (`object`) - MAC Extract (String, String)
+    - **mtu** (`object`) - MTU (Integer, String)
+    - **ns_interval** (`object`) - Ns Interval (Integer, String)
+    - **ra_interval** (`object`) - RA Interval (Integer, String)
+    - **ra_interval_minimum** (`object`) - RA Interval Minimum (Integer, String)
+    - **ra_lifetime** (`object`) - RA Lifetime (Integer, String)
+    - **reachable_time** (`object`) - Reachable Time (Integer, String)
+    - **retrans_timer** (`object`) - Retrans Timer (Integer, String)
+    - **ra_route_suppress** (`boolean`) - RA Route Suppress (Boolean)
+    - **router_preference** (`object`) - Router Preference (String, String)
+  - **evpn_multisite_dci_tracking** (`boolean`) - Evpn Multisite Dci Tracking (Boolean)
+  - **evpn_multisite_fabric_tracking** (`boolean`) - Evpn Multisite Fabric Tracking (Boolean)
+- **nve** (`object`) - Nve (Object)
+
+Elements:
+- shutdown
+- advertise_virtual_rmac
+- anycast_source_interface_type
+- anycast_source_interface_i...
+  - **shutdown** (`boolean`) - Shutdown (Boolean)
+  - **advertise_virtual_rmac** (`boolean`) - Advertise Virtual Rmac (Boolean)
+  - **anycast_source_interface_type** (`object`) - Anycast Source Interface Type (String, String)
+  - **anycast_source_interface_id** (`object`) - Anycast Source Interface ID (String, Integer)
+  - **description** (`string`) - Description (String)
+  - **fabric_ready_time** (`object`) - Fabric Ready Time (Integer, String)
+  - **source_interface_hold_down_time** (`object`) - Source Interface Hold Down Time (Integer, String)
+  - **host_reachability_protocol** (`object`) - Host Reachability Protocol (String, String)
+  - **global_ingress_replication_protocol_bgp** (`boolean`) - Global Ingress Replication Protocol BGP (Boolean)
+  - **global_mcast_group_l2** (`object`) - Global Mcast Group L2 (String, String)
+  - **global_mcast_group_l3** (`object`) - Global Mcast Group L3 (String, String)
+  - **multicast_routing_source_interface_type** (`object`) - Multicast Routing Source Interface Type (String, String)
+  - **multicast_routing_source_interface_id** (`object`) - Multicast Routing Source Interface ID (String, Integer)
+  - **multisite_border_gateway_interface_type** (`object`) - Multisite Border Gateway Interface Type (String, String)
+  - **multisite_border_gateway_interface_id** (`object`) - Multisite Border Gateway Interface ID (String, Integer)
+  - **multisite_virtual_rmac** (`string`) - Multisite Virtual Rmac (String)
+  - **source_interface_type** (`object`) - Source Interface Type (String, String)
+  - **source_interface_id** (`object`) - Source Interface ID (String, Integer)
+  - **global_suppress_arp** (`boolean`) - Global Suppress ARP (Boolean)
+  - **suppress_mac_route** (`boolean`) - Suppress MAC Route (Boolean)
+  - **suppress_nd** (`boolean`) - Suppress ND (Boolean)
+  - **virtual_rmac** (`string`) - Virtual Rmac (String)
+  - **vnis** (`array`) - Vnis (List - Object)
+
+Elements:
+- vni (required)
+- associate_vrf
+- mcast_group
+- multisite_ingress_replication
+- multisi...
+    - **vni** (`object`) **(required)** - Vni (Integer, String)
+    - **associate_vrf** (`boolean`) - Associate VRF (Boolean)
+    - **mcast_group** (`object`) - Mcast Group (String, String)
+    - **multisite_ingress_replication** (`object`) - Multisite Ingress Replication (String, String)
+    - **multisite_mcast_group** (`object`) - Multisite Mcast Group (String, String)
+    - **spine_anycast_gateway** (`boolean`) - Spine Anycast Gateway (Boolean)
+    - **suppress_arp** (`boolean`) - Suppress ARP (Boolean)
+    - **ingress_replication_protocol** (`object`) - Ingress Replication Protocol (String, String)
+- **ethernets** (`array`) - Ethernets (List - Object)
+
+Elements:
+- id (required)
+- interface_groups
+- shutdown
+- shutdown_lan
+- negotiate_auto
+- ban...
+  - **id** (`string`) **(required)** - ID (String)
+  - **interface_groups** (`array`) - Interface Groups (List - String)
+  - **shutdown** (`boolean`) - Shutdown (Boolean)
+  - **shutdown_lan** (`boolean`) - Shutdown Lan (Boolean)
+  - **negotiate_auto** (`object`) - Negotiate Auto (String, String)
+  - **bandwidth** (`object`) - Bandwidth (Integer, String)
+  - **beacon** (`boolean`) - Beacon (Boolean)
+  - **buffer_boost** (`boolean`) - Buffer Boost (Boolean)
+  - **delay** (`object`) - Delay (Integer, String)
+  - **description** (`string`) - Description (String)
+  - **dfe_adaptive_tuning** (`boolean`) - Dfe Adaptive Tuning (Boolean)
+  - **dfe_tuning_delay** (`object`) - Dfe Tuning Delay (Integer, String)
+  - **dot1q_ethertype** (`object`) - Dot1Q Ethertype (Integer, String)
+  - **duplex** (`object`) - Duplex (String, String)
+  - **fec** (`object`) - FEC (String, String)
+  - **flowcontrol_receive** (`boolean`) - Flowcontrol Receive (Boolean)
+  - **flowcontrol_send** (`boolean`) - Flowcontrol Send (Boolean)
+  - **itu_channel** (`object`) - Itu Channel (Integer, String)
+  - **link_active_jitter_management** (`boolean`) - Link Active Jitter Management (Boolean)
+  - **link_debounce_time** (`object`) - Link Debounce Time (Integer, String)
+  - **link_debounce_link_up** (`object`) - Link Debounce Link Up (Integer, String)
+  - **link_flap_error_disable** (`boolean`) - Link Flap Error Disable (Boolean)
+  - **link_flap_error_disable_count** (`object`) - Link Flap Error Disable Count (Integer, String)
+  - **link_flap_error_disable_interval** (`object`) - Link Flap Error Disable Interval (Integer, String)
+  - **logging_event_port_link_status** (`boolean`) - Logging Event Port Link Status (Boolean)
+  - **link_loopback** (`boolean`) - Link Loopback (Boolean)
+  - **link_mac_up_timer** (`object`) - Link MAC Up Timer (Integer, String)
+  - **link_max_bring_up_timer** (`object`) - Link Max Bring Up Timer (Integer, String)
+  - **link_transmit_reset** (`boolean`) - Link Transmit Reset (Boolean)
+  - **mac_address** (`object`) - MAC Address (String, String)
+  - **mdix** (`object`) - Mdix (String, String)
+  - **media_type** (`object`) - Media Type (String, String)
+  - **medium** (`object`) - Medium (String, String)
+  - **mtu** (`object`) - MTU (Integer, String)
+  - **packet_timestamp_egress_source_id** (`object`) - Packet Timestamp Egress Source ID (Integer, String)
+  - **packet_timestamp_ingress_source_id** (`object`) - Packet Timestamp Ingress Source ID (Integer, String)
+  - **packet_timestamp** (`object`) - Packet Timestamp (String, String)
+  - **snmp_trap_link_status** (`boolean`) - SNMP Trap Link Status (Boolean)
+  - **speed** (`object`) - Speed (String, String)
+  - **speed_group** (`object`) - Speed Group (String, String)
+  - **squelch** (`boolean`) - Squelch (Boolean)
+  - **logging_event_port_trunk_status** (`boolean`) - Logging Event Port Trunk Status (Boolean)
+  - **uni_directional_ethernet** (`object`) - Uni Directional Ethernet (String, String)
+  - **vrf** (`string`) - VRF (String)
+  - **switchport** (`object`) - Switchport (Object)
+
+Elements:
+- enabled
+- mode
+- access_vlan
+- autostate_exclude_vlans
+- block
+- isolated
+- mac_learnin...
+    - **enabled** (`boolean`) - Enabled (Boolean)
+    - **mode** (`object`) - Mode (String, String)
+    - **access_vlan** (`object`) - Access Vlan (Integer, String)
+    - **autostate_exclude_vlans** (`object`) - Autostate Exclude Vlans (Object)
+
+Elements:
+- ids
+- ranges
+      - **ids** (`object`) - Ids (Array, String)
+      - **ranges** (`array`) - Ranges (List - Object)
+
+Elements:
+- from (required)
+- to (required)
+        - **from** (`object`) **(required)** - From (Integer, String)
+        - **to** (`object`) **(required)** - To (Integer, String)
+    - **block** (`object`) - Block (Array, String)
+    - **isolated** (`boolean`) - Isolated (Boolean)
+    - **mac_learning** (`boolean`) - MAC Learning (Boolean)
+    - **trunk_native_vlan** (`object`) - Trunk Native Vlan (Integer, String)
+    - **trunk_allowed_vlans** (`object`) - Trunk Allowed Vlans (Object)
+
+Elements:
+- ids
+- ranges
+      - **ids** (`object`) - Ids (Array, String)
+      - **ranges** (`array`) - Ranges (List - Object)
+
+Elements:
+- from (required)
+- to (required)
+        - **from** (`object`) **(required)** - From (Integer, String)
+        - **to** (`object`) **(required)** - To (Integer, String)
+    - **monitor** (`boolean`) - Monitor (Boolean)
+    - **priority_extend_cos** (`object`) - Priority Extend CoS (Integer, String)
+    - **priority_extend_trust** (`boolean`) - Priority Extend Trust (Boolean)
+    - **voice_vlan** (`object`) - Voice Vlan (Integer, String)
+    - **voice_vlan_type** (`object`) - Voice Vlan Type (String, String)
+  - **ip** (`object`) - IP (Object)
+
+Elements:
+- address
+- tag
+- secondary_addresses
+- forward
+- drop_glean
+- unnumbered
+- directed_broadcast
+- ...
+    - **address** (`object`) - Address (String, String)
+    - **tag** (`object`) - Tag (Integer, String)
+    - **secondary_addresses** (`array`) - Secondary Addresses (List - Object)
+
+Elements:
+- address (required)
+- tag
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **tag** (`object`) - Tag (Integer, String)
+    - **forward** (`boolean`) - Forward (Boolean)
+    - **drop_glean** (`boolean`) - Drop Glean (Boolean)
+    - **unnumbered** (`string`) - Unnumbered (String)
+    - **directed_broadcast** (`boolean`) - Directed Broadcast (Boolean)
+    - **directed_broadcast_acl** (`string`) - Directed Broadcast ACL (String)
+    - **redirects** (`boolean`) - Redirects (Boolean)
+    - **unreachables** (`boolean`) - Unreachables (Boolean)
+    - **port_unreachable** (`boolean`) - Port Unreachable (Boolean)
+    - **verify_unicast_source_reachable_via** (`object`) - Verify Unicast Source Reachable Via (String, String)
+    - **access_group_in** (`string`) - Access Group In (String)
+    - **access_group_out** (`string`) - Access Group Out (String)
+    - **dhcp_relay_information_trusted** (`boolean`) - DHCP Relay Information Trusted (Boolean)
+    - **dhcp_relay_smart_relay** (`boolean`) - DHCP Relay Smart Relay (Boolean)
+    - **dhcp_relay_subnet_broadcast** (`boolean`) - DHCP Relay Subnet Broadcast (Boolean)
+    - **dhcp_relay_information_option** (`boolean`) - DHCP Relay Information Option (Boolean)
+    - **dhcp_relay_source_subnet** (`string`) - DHCP Relay Source Subnet (String)
+    - **dhcp_relay_addresses** (`array`) - DHCP Relay Addresses (List - Object)
+
+Elements:
+- address (required)
+- vrf
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **vrf** (`string`) - VRF (String)
+  - **ipv6** (`object`) - IPv6 (Object)
+
+Elements:
+- address_autoconfig
+- nd_default_route
+- forward
+- link_local_use_bia
+- address_use_link_local...
+    - **address_autoconfig** (`boolean`) - Address Autoconfig (Boolean)
+    - **nd_default_route** (`boolean`) - ND Default Route (Boolean)
+    - **forward** (`boolean`) - Forward (Boolean)
+    - **link_local_use_bia** (`boolean`) - Link Local Use Bia (Boolean)
+    - **address_use_link_local_only** (`boolean`) - Address Use Link Local Only (Boolean)
+    - **verify_unicast_source_reachable_via** (`object`) - Verify Unicast Source Reachable Via (String, String)
+    - **address_link_local** (`object`) - Address Link Local (String, String)
+    - **addresses** (`array`) - Addresses (List - Object)
+
+Elements:
+- address (required)
+- type
+- tag
+- eui64
+- route_preference
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **type** (`object`) - Type (String, String)
+      - **tag** (`object`) - Tag (Integer, String)
+      - **eui64** (`boolean`) - Eui64 (Boolean)
+      - **route_preference** (`object`) - Route Preference (Integer, String)
+    - **dhcp_smart_relay** (`boolean`) - DHCP Smart Relay (Boolean)
+    - **dhcp_relay_addresses** (`array`) - DHCP Relay Addresses (List - Object)
+
+Elements:
+- address (required)
+- vrf
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **vrf** (`string`) - VRF (String)
+    - **redirects** (`boolean`) - Redirects (Boolean)
+    - **unreachables** (`boolean`) - Unreachables (Boolean)
+  - **channel_group** (`object`) - Channel Group (Integer, String)
+  - **channel_group_mode** (`object`) - Channel Group Mode (String, String)
+  - **channel_group_force** (`boolean`) - Channel Group Force (Boolean)
+  - **ospf** (`object`) - OSPF (Object)
+
+Elements:
+- process (required)
+- advertise_secondaries
+- advertise_subnet
+- area
+- bfd
+- cost
+- dead_inte...
+    - **process** (`string`) **(required)** - Process (String)
+    - **advertise_secondaries** (`boolean`) - Advertise Secondaries (Boolean)
+    - **advertise_subnet** (`boolean`) - Advertise Subnet (Boolean)
+    - **area** (`object`) - Area (String, Integer)
+    - **bfd** (`boolean`) - BFD (Boolean)
+    - **cost** (`object`) - Cost (Integer, String)
+    - **dead_interval** (`object`) - Dead Interval (Integer, String)
+    - **hello_interval** (`object`) - Hello Interval (Integer, String)
+    - **mtu_ignore** (`boolean`) - MTU Ignore (Boolean)
+    - **network** (`object`) - Network (String, String)
+    - **prefix_attributes_n_flag_clear** (`object`) - Prefix Attributes N Flag Clear (String, String)
+    - **passive_interface** (`boolean`) - Passive Interface (Boolean)
+    - **priority** (`object`) - Priority (Integer, String)
+    - **retransmit_interval** (`object`) - Retransmit Interval (Integer, String)
+    - **transmit_delay** (`object`) - Transmit Delay (Integer, String)
+    - **authentication_key** (`string`) - Authentication Key (String)
+    - **message_digest_key_id** (`object`) - Message Digest Key ID (Integer, String)
+    - **authentication_key_secure_mode** (`boolean`) - Authentication Key Secure Mode (Boolean)
+    - **authentication_key_chain** (`string`) - Authentication Key Chain (String)
+    - **message_digest_key** (`string`) - Message Digest Key (String)
+    - **message_digest_key_secure_mode** (`boolean`) - Message Digest Key Secure Mode (Boolean)
+    - **authentication** (`object`) - Authentication (String, String)
+  - **ospfv3** (`object`) - Ospfv3 (Object)
+
+Elements:
+- process (required)
+- advertise_secondaries
+- area
+- bfd
+- cost
+- dead_interval
+- hello_inte...
+    - **process** (`string`) **(required)** - Process (String)
+    - **advertise_secondaries** (`boolean`) - Advertise Secondaries (Boolean)
+    - **area** (`object`) - Area (String, Integer)
+    - **bfd** (`boolean`) - BFD (Boolean)
+    - **cost** (`object`) - Cost (Integer, String)
+    - **dead_interval** (`object`) - Dead Interval (Integer, String)
+    - **hello_interval** (`object`) - Hello Interval (Integer, String)
+    - **network** (`object`) - Network (String, String)
+    - **passive_interface** (`boolean`) - Passive Interface (Boolean)
+    - **priority** (`object`) - Priority (Integer, String)
+    - **instance_id** (`object`) - Instance ID (Integer, String)
+    - **mtu_ignore** (`boolean`) - MTU Ignore (Boolean)
+    - **retransmit_interval** (`object`) - Retransmit Interval (Integer, String)
+    - **transmit_delay** (`object`) - Transmit Delay (Integer, String)
+  - **pim** (`object`) - Pim (Object)
+
+Elements:
+- bfd_instance
+- dr_priority
+- passive
+- sparse_mode
+- border
+- dr_delay
+- jp_policy
+- neighbor_...
+    - **bfd_instance** (`boolean`) - BFD Instance (Boolean)
+    - **dr_priority** (`object`) - Dr Priority (Integer, String)
+    - **passive** (`boolean`) - Passive (Boolean)
+    - **sparse_mode** (`boolean`) - Sparse Mode (Boolean)
+    - **border** (`boolean`) - Border (Boolean)
+    - **dr_delay** (`object`) - Dr Delay (Integer, String)
+    - **jp_policy** (`string`) - Jp Policy (String)
+    - **neighbor_policy** (`string`) - Neighbor Policy (String)
+    - **neighbor_policy_prefix_list** (`string`) - Neighbor Policy Prefix List (String)
+    - **strict_rfc_compliant** (`boolean`) - Strict Rfc Compliant (Boolean)
+  - **isis** (`object`) - ISIS (Object)
+
+Elements:
+- instance_name (required)
+- circuit_type
+- ipv4
+- ipv6
+- network_point_to_point
+- passive_inte...
+    - **instance_name** (`string`) **(required)** - Instance Name (String)
+    - **circuit_type** (`object`) - Circuit Type (String, String)
+    - **ipv4** (`boolean`) - Ipv4 (Boolean)
+    - **ipv6** (`boolean`) - IPv6 (Boolean)
+    - **network_point_to_point** (`boolean`) - Network Point To Point (Boolean)
+    - **passive_interface** (`object`) - Passive Interface (String, String)
+    - **metric_level_1** (`object`) - Metric Level 1 (Integer, String)
+    - **metric_level_2** (`object`) - Metric Level 2 (Integer, String)
+    - **ipv6_metric_level_1** (`object`) - IPv6 Metric Level 1 (Integer, String)
+    - **ipv6_metric_level_2** (`object`) - IPv6 Metric Level 2 (Integer, String)
+    - **priority_level_1** (`object`) - Priority Level 1 (Integer, String)
+    - **priority_level_2** (`object`) - Priority Level 2 (Integer, String)
+    - **hello_interval** (`object`) - Hello Interval (Integer, String)
+    - **hello_interval_level_1** (`object`) - Hello Interval Level 1 (Integer, String)
+    - **hello_interval_level_2** (`object`) - Hello Interval Level 2 (Integer, String)
+    - **hello_multiplier** (`object`) - Hello Multiplier (Integer, String)
+    - **hello_multiplier_level_1** (`object`) - Hello Multiplier Level 1 (Integer, String)
+    - **hello_multiplier_level_2** (`object`) - Hello Multiplier Level 2 (Integer, String)
+    - **hello_padding** (`object`) - Hello Padding (String, String)
+    - **authentication_check** (`boolean`) - Authentication Check (Boolean)
+    - **authentication_check_level_1** (`boolean`) - Authentication Check Level 1 (Boolean)
+    - **authentication_check_level_2** (`boolean`) - Authentication Check Level 2 (Boolean)
+    - **authentication_key_chain** (`string`) - Authentication Key Chain (String)
+    - **authentication_key_chain_level_1** (`string`) - Authentication Key Chain Level 1 (String)
+    - **authentication_key_chain_level_2** (`string`) - Authentication Key Chain Level 2 (String)
+    - **authentication_type** (`object`) - Authentication Type (String, String)
+    - **authentication_type_level_1** (`object`) - Authentication Type Level 1 (String, String)
+    - **authentication_type_level_2** (`object`) - Authentication Type Level 2 (String, String)
+    - **mtu_check** (`boolean`) - MTU Check (Boolean)
+    - **mtu_check_level_1** (`boolean`) - MTU Check Level 1 (Boolean)
+    - **mtu_check_level_2** (`boolean`) - MTU Check Level 2 (Boolean)
+    - **bfd** (`boolean`) - BFD (Boolean)
+    - **ipv6_bfd** (`boolean`) - IPv6 BFD (Boolean)
+    - **csnp_interval_level_1** (`object`) - Csnp Interval Level 1 (Integer, String)
+    - **csnp_interval_level_2** (`object`) - Csnp Interval Level 2 (Integer, String)
+    - **lsp_interval** (`object`) - Lsp Interval (Integer, String)
+    - **retransmit_interval** (`object`) - Retransmit Interval (Integer, String)
+    - **retransmit_throttle_interval** (`object`) - Retransmit Throttle Interval (Integer, String)
+    - **mesh_group** (`object`) - Mesh Group (Integer, String)
+    - **mesh_group_blocked** (`boolean`) - Mesh Group Blocked (Boolean)
+    - **prefix_attributes_n_flag_clear** (`boolean`) - Prefix Attributes N Flag Clear (Boolean)
+    - **suppressed** (`boolean`) - Suppressed (Boolean)
+  - **hsrp** (`object`) - Hsrp (Object)
+
+Elements:
+- version
+- bfd
+- use_bia
+- use_bia_scope
+- delay_minimum
+- delay_reload
+- mac_refresh
+- groups
+    - **version** (`object`) - Version (Integer, String)
+    - **bfd** (`boolean`) - BFD (Boolean)
+    - **use_bia** (`boolean`) - Use Bia (Boolean)
+    - **use_bia_scope** (`object`) - Use Bia Scope (String, String)
+    - **delay_minimum** (`object`) - Delay Minimum (Integer, String)
+    - **delay_reload** (`object`) - Delay Reload (Integer, String)
+    - **mac_refresh** (`object`) - MAC Refresh (Integer, String)
+    - **groups** (`array`) - Groups (List - Object)
+
+Elements:
+- id (required)
+- address_family (required)
+- authentication_md5_compatibility
+- authe...
+      - **id** (`object`) **(required)** - ID (Integer, String)
+      - **address_family** (`object`) **(required)** - Address Family (String, String)
+      - **authentication_md5_compatibility** (`boolean`) - Authentication MD5 Compatibility (Boolean)
+      - **authentication_md5_key_chain** (`string`) - Authentication MD5 Key Chain (String)
+      - **authentication_md5_key_string** (`string`) - Authentication MD5 Key String (String)
+      - **authentication_md5_key_string_type** (`object`) - Authentication MD5 Key String Type (String, String)
+      - **authentication_md5_timeout** (`object`) - Authentication MD5 Timeout (Integer, String)
+      - **authentication_md5_type** (`object`) - Authentication MD5 Type (String, String)
+      - **authentication_text** (`string`) - Authentication Text (String)
+      - **authentication_type** (`object`) - Authentication Type (String, String)
+      - **follow** (`string`) - Follow (String)
+      - **forwarding_threshold_lower** (`object`) - Forwarding Threshold Lower (Integer, String)
+      - **timers_hello** (`object`) - Timers Hello (Integer, String)
+      - **timers_hold** (`object`) - Timers Hold (Integer, String)
+      - **ip** (`object`) - IP (String, String)
+      - **mac_address** (`object`) - MAC Address (String, String)
+      - **name** (`string`) - Name (String)
+      - **preempt** (`boolean`) - Preempt (Boolean)
+      - **preempt_delay_minimum** (`object`) - Preempt Delay Minimum (Integer, String)
+      - **preempt_delay_reload** (`object`) - Preempt Delay Reload (Integer, String)
+      - **preempt_delay_sync** (`object`) - Preempt Delay Sync (Integer, String)
+      - **priority** (`object`) - Priority (Integer, String)
+  - **bfd** (`object`) - BFD (Object)
+
+Elements:
+- interval
+- min_rx
+- multiplier
+- echo
+- echo_rx_interval
+- optimize_subinterface
+- per_link
+- ...
+    - **interval** (`object`) - Interval (Integer, String)
+    - **min_rx** (`object`) - Min RX (Integer, String)
+    - **multiplier** (`object`) - Multiplier (Integer, String)
+    - **echo** (`boolean`) - Echo (Boolean)
+    - **echo_rx_interval** (`object`) - Echo RX Interval (Integer, String)
+    - **optimize_subinterface** (`boolean`) - Optimize Subinterface (Boolean)
+    - **per_link** (`boolean`) - Per Link (Boolean)
+    - **source_ip** (`object`) - Source IP (String, String)
+    - **vpc_watch** (`boolean`) - vPC Watch (Boolean)
+    - **track_member_link** (`boolean`) - Track Member Link (Boolean)
+    - **authentication_type** (`object`) - Authentication Type (String, String)
+    - **authentication_key_id** (`object`) - Authentication Key ID (Integer, String)
+    - **authentication_key** (`string`) - Authentication Key (String)
+    - **authentication_interop** (`boolean`) - Authentication Interop (Boolean)
+  - **ptp** (`object`) - PTP (Object)
+
+Elements:
+- admin_state
+- announce_interval
+- announce_interval_profile
+- announce_timeout
+- announce_time...
+    - **admin_state** (`boolean`) - Admin State (Boolean)
+    - **announce_interval** (`object`) - Announce Interval (Integer, String)
+    - **announce_interval_profile** (`object`) - Announce Interval Profile (String, String)
+    - **announce_timeout** (`object`) - Announce Timeout (Integer, String)
+    - **announce_timeout_profile** (`object`) - Announce Timeout Profile (String, String)
+    - **sync_interval** (`object`) - Sync Interval (Integer, String)
+    - **sync_interval_profile** (`object`) - Sync Interval Profile (String, String)
+    - **delay_request_minimum_interval** (`object`) - Delay Request Minimum Interval (Integer, String)
+    - **delay_request_minimum_interval_profile** (`object`) - Delay Request Minimum Interval Profile (String, String)
+    - **transmission** (`object`) - Transmission (String, String)
+    - **transport** (`object`) - Transport (String, String)
+    - **role** (`object`) - Role (String, String)
+    - **cost** (`object`) - Cost (Integer, String)
+    - **vlan** (`object`) - Vlan (Integer, String)
+    - **domain** (`object`) - Domain (Integer, String)
+    - **profile_override** (`boolean`) - Profile Override (Boolean)
+    - **destination_mac** (`object`) - Destination MAC (String, String)
+    - **receive_no_match** (`object`) - Receive No Match (String, String)
+    - **transmission_unicast_negotiation_schema** (`string`) - Transmission Unicast Negotiation Schema (String)
+    - **neighbor_propagation_delay_threshold** (`object`) - Neighbor Propagation Delay Threshold (Integer, String)
+    - **asymmetric_delay_value** (`object`) - Asymmetric Delay Value (Integer, String)
+    - **asymmetric_delay_direction** (`object`) - Asymmetric Delay Direction (String, String)
+    - **ucast_source** (`object`) - Ucast Source (String, String)
+    - **ucast_source_ipv6** (`object`) - Ucast Source IPv6 (String, String)
+    - **ucast_source_vrf** (`string`) - Ucast Source VRF (String)
+    - **ucast_source_vrf_ipv6** (`string`) - Ucast Source VRF IPv6 (String)
+    - **ipv6_multicast_scope_tx** (`object`) - IPv6 Multicast Scope TX (Integer, String)
+    - **ipv6_multicast_scope_rx** (`object`) - IPv6 Multicast Scope RX (Integer, String)
+    - **ucast_peers** (`array`) - Ucast Peers (List - Object)
+
+Elements:
+- ip (required)
+- transmission_unicast_negotiation_schema
+      - **ip** (`object`) **(required)** - IP (String, String)
+      - **transmission_unicast_negotiation_schema** (`string`) - Transmission Unicast Negotiation Schema (String)
+  - **service_policy_type_qos_input** (`string`) - Service Policy Type QoS Input (String)
+  - **service_policy_type_qos_input_statistics** (`boolean`) - Service Policy Type QoS Input Statistics (Boolean)
+  - **nd** (`object`) - ND (Object)
+
+Elements:
+- ra_bootfile_url
+- suppress_ra
+- suppress_ra_mtu
+- managed_config_flag
+- other_config_flag
+- red...
+    - **ra_bootfile_url** (`string`) - RA Bootfile Url (String)
+    - **suppress_ra** (`boolean`) - Suppress RA (Boolean)
+    - **suppress_ra_mtu** (`boolean`) - Suppress RA MTU (Boolean)
+    - **managed_config_flag** (`boolean`) - Managed Config Flag (Boolean)
+    - **other_config_flag** (`boolean`) - Other Config Flag (Boolean)
+    - **redirects** (`boolean`) - Redirects (Boolean)
+    - **dad_attempts** (`object`) - Dad Attempts (Integer, String)
+    - **dadns_interval** (`object`) - Dadns Interval (Integer, String)
+    - **delete_adj_on_mac_delete** (`boolean`) - Delete Adj On MAC Delete (Boolean)
+    - **ra_dns_search_list_suppress** (`boolean`) - RA DNS Search List Suppress (Boolean)
+    - **ra_dns_server_suppress** (`boolean`) - RA DNS Server Suppress (Boolean)
+    - **hop_limit** (`object`) - Hop Limit (Integer, String)
+    - **mac_extract** (`object`) - MAC Extract (String, String)
+    - **mtu** (`object`) - MTU (Integer, String)
+    - **ns_interval** (`object`) - Ns Interval (Integer, String)
+    - **ra_interval** (`object`) - RA Interval (Integer, String)
+    - **ra_interval_minimum** (`object`) - RA Interval Minimum (Integer, String)
+    - **ra_lifetime** (`object`) - RA Lifetime (Integer, String)
+    - **reachable_time** (`object`) - Reachable Time (Integer, String)
+    - **retrans_timer** (`object`) - Retrans Timer (Integer, String)
+    - **ra_route_suppress** (`boolean`) - RA Route Suppress (Boolean)
+    - **router_preference** (`object`) - Router Preference (String, String)
+  - **subinterfaces** (`array`) - Subinterfaces (List - Object)
+
+Elements:
+- id (required)
+- interface_groups
+- shutdown
+- bandwidth
+- delay
+- description...
+    - **id** (`object`) **(required)** - ID (Integer, String)
+    - **interface_groups** (`array`) - Interface Groups (List - String)
+    - **shutdown** (`boolean`) - Shutdown (Boolean)
+    - **bandwidth** (`object`) - Bandwidth (Integer, String)
+    - **delay** (`object`) - Delay (Integer, String)
+    - **description** (`string`) - Description (String)
+    - **encapsulation** (`string`) - Encapsulation (String)
+    - **logging_event_port_link_status** (`boolean`) - Logging Event Port Link Status (Boolean)
+    - **medium** (`object`) - Medium (String, String)
+    - **mtu** (`object`) - MTU (Integer, String)
+    - **mac_address** (`object`) - MAC Address (String, String)
+    - **mac_address_ipv6_extract** (`boolean`) - MAC Address IPv6 Extract (Boolean)
+    - **snmp_trap_link_status** (`boolean`) - SNMP Trap Link Status (Boolean)
+    - **vrf** (`string`) - VRF (String)
+    - **ip** (`object`) - IP (Object)
+
+Elements:
+- address
+- tag
+- secondary_addresses
+- forward
+- drop_glean
+- unnumbered
+- directed_broadcast
+- ...
+      - **address** (`object`) - Address (String, String)
+      - **tag** (`object`) - Tag (Integer, String)
+      - **secondary_addresses** (`array`) - Secondary Addresses (List - Object)
+
+Elements:
+- address (required)
+- tag
+        - **address** (`object`) **(required)** - Address (String, String)
+        - **tag** (`object`) - Tag (Integer, String)
+      - **forward** (`boolean`) - Forward (Boolean)
+      - **drop_glean** (`boolean`) - Drop Glean (Boolean)
+      - **unnumbered** (`string`) - Unnumbered (String)
+      - **directed_broadcast** (`boolean`) - Directed Broadcast (Boolean)
+      - **directed_broadcast_acl** (`string`) - Directed Broadcast ACL (String)
+      - **redirects** (`boolean`) - Redirects (Boolean)
+      - **unreachables** (`boolean`) - Unreachables (Boolean)
+      - **port_unreachable** (`boolean`) - Port Unreachable (Boolean)
+      - **verify_unicast_source_reachable_via** (`object`) - Verify Unicast Source Reachable Via (String, String)
+      - **access_group_in** (`string`) - Access Group In (String)
+      - **access_group_out** (`string`) - Access Group Out (String)
+      - **dhcp_relay_information_trusted** (`boolean`) - DHCP Relay Information Trusted (Boolean)
+      - **dhcp_relay_smart_relay** (`boolean`) - DHCP Relay Smart Relay (Boolean)
+      - **dhcp_relay_subnet_broadcast** (`boolean`) - DHCP Relay Subnet Broadcast (Boolean)
+      - **dhcp_relay_information_option** (`boolean`) - DHCP Relay Information Option (Boolean)
+      - **dhcp_relay_source_subnet** (`string`) - DHCP Relay Source Subnet (String)
+      - **dhcp_relay_addresses** (`array`) - DHCP Relay Addresses (List - Object)
+
+Elements:
+- address (required)
+- vrf
+        - **address** (`object`) **(required)** - Address (String, String)
+        - **vrf** (`string`) - VRF (String)
+    - **ipv6** (`object`) - IPv6 (Object)
+
+Elements:
+- address_autoconfig
+- nd_default_route
+- forward
+- link_local_use_bia
+- address_use_link_local...
+      - **address_autoconfig** (`boolean`) - Address Autoconfig (Boolean)
+      - **nd_default_route** (`boolean`) - ND Default Route (Boolean)
+      - **forward** (`boolean`) - Forward (Boolean)
+      - **link_local_use_bia** (`boolean`) - Link Local Use Bia (Boolean)
+      - **address_use_link_local_only** (`boolean`) - Address Use Link Local Only (Boolean)
+      - **verify_unicast_source_reachable_via** (`object`) - Verify Unicast Source Reachable Via (String, String)
+      - **address_link_local** (`object`) - Address Link Local (String, String)
+      - **addresses** (`array`) - Addresses (List - Object)
+
+Elements:
+- address (required)
+- type
+- tag
+- eui64
+- route_preference
+        - **address** (`object`) **(required)** - Address (String, String)
+        - **type** (`object`) - Type (String, String)
+        - **tag** (`object`) - Tag (Integer, String)
+        - **eui64** (`boolean`) - Eui64 (Boolean)
+        - **route_preference** (`object`) - Route Preference (Integer, String)
+      - **dhcp_smart_relay** (`boolean`) - DHCP Smart Relay (Boolean)
+      - **dhcp_relay_addresses** (`array`) - DHCP Relay Addresses (List - Object)
+
+Elements:
+- address (required)
+- vrf
+        - **address** (`object`) **(required)** - Address (String, String)
+        - **vrf** (`string`) - VRF (String)
+      - **redirects** (`boolean`) - Redirects (Boolean)
+      - **unreachables** (`boolean`) - Unreachables (Boolean)
+    - **ospf** (`object`) - OSPF (Object)
+
+Elements:
+- process (required)
+- advertise_secondaries
+- advertise_subnet
+- area
+- bfd
+- cost
+- dead_inte...
+      - **process** (`string`) **(required)** - Process (String)
+      - **advertise_secondaries** (`boolean`) - Advertise Secondaries (Boolean)
+      - **advertise_subnet** (`boolean`) - Advertise Subnet (Boolean)
+      - **area** (`object`) - Area (String, Integer)
+      - **bfd** (`boolean`) - BFD (Boolean)
+      - **cost** (`object`) - Cost (Integer, String)
+      - **dead_interval** (`object`) - Dead Interval (Integer, String)
+      - **hello_interval** (`object`) - Hello Interval (Integer, String)
+      - **mtu_ignore** (`boolean`) - MTU Ignore (Boolean)
+      - **network** (`object`) - Network (String, String)
+      - **prefix_attributes_n_flag_clear** (`object`) - Prefix Attributes N Flag Clear (String, String)
+      - **passive_interface** (`boolean`) - Passive Interface (Boolean)
+      - **priority** (`object`) - Priority (Integer, String)
+      - **retransmit_interval** (`object`) - Retransmit Interval (Integer, String)
+      - **transmit_delay** (`object`) - Transmit Delay (Integer, String)
+      - **authentication_key** (`string`) - Authentication Key (String)
+      - **message_digest_key_id** (`object`) - Message Digest Key ID (Integer, String)
+      - **authentication_key_secure_mode** (`boolean`) - Authentication Key Secure Mode (Boolean)
+      - **authentication_key_chain** (`string`) - Authentication Key Chain (String)
+      - **message_digest_key** (`string`) - Message Digest Key (String)
+      - **message_digest_key_secure_mode** (`boolean`) - Message Digest Key Secure Mode (Boolean)
+      - **authentication** (`object`) - Authentication (String, String)
+    - **ospfv3** (`object`) - Ospfv3 (Object)
+
+Elements:
+- process (required)
+- advertise_secondaries
+- area
+- bfd
+- cost
+- dead_interval
+- hello_inte...
+      - **process** (`string`) **(required)** - Process (String)
+      - **advertise_secondaries** (`boolean`) - Advertise Secondaries (Boolean)
+      - **area** (`object`) - Area (String, Integer)
+      - **bfd** (`boolean`) - BFD (Boolean)
+      - **cost** (`object`) - Cost (Integer, String)
+      - **dead_interval** (`object`) - Dead Interval (Integer, String)
+      - **hello_interval** (`object`) - Hello Interval (Integer, String)
+      - **network** (`object`) - Network (String, String)
+      - **passive_interface** (`boolean`) - Passive Interface (Boolean)
+      - **priority** (`object`) - Priority (Integer, String)
+      - **instance_id** (`object`) - Instance ID (Integer, String)
+      - **mtu_ignore** (`boolean`) - MTU Ignore (Boolean)
+      - **retransmit_interval** (`object`) - Retransmit Interval (Integer, String)
+      - **transmit_delay** (`object`) - Transmit Delay (Integer, String)
+    - **pim** (`object`) - Pim (Object)
+
+Elements:
+- bfd_instance
+- dr_priority
+- passive
+- sparse_mode
+- border
+- dr_delay
+- jp_policy
+- neighbor_...
+      - **bfd_instance** (`boolean`) - BFD Instance (Boolean)
+      - **dr_priority** (`object`) - Dr Priority (Integer, String)
+      - **passive** (`boolean`) - Passive (Boolean)
+      - **sparse_mode** (`boolean`) - Sparse Mode (Boolean)
+      - **border** (`boolean`) - Border (Boolean)
+      - **dr_delay** (`object`) - Dr Delay (Integer, String)
+      - **jp_policy** (`string`) - Jp Policy (String)
+      - **neighbor_policy** (`string`) - Neighbor Policy (String)
+      - **neighbor_policy_prefix_list** (`string`) - Neighbor Policy Prefix List (String)
+      - **strict_rfc_compliant** (`boolean`) - Strict Rfc Compliant (Boolean)
+    - **isis** (`object`) - ISIS (Object)
+
+Elements:
+- instance_name (required)
+- circuit_type
+- ipv4
+- ipv6
+- network_point_to_point
+- passive_inte...
+      - **instance_name** (`string`) **(required)** - Instance Name (String)
+      - **circuit_type** (`object`) - Circuit Type (String, String)
+      - **ipv4** (`boolean`) - Ipv4 (Boolean)
+      - **ipv6** (`boolean`) - IPv6 (Boolean)
+      - **network_point_to_point** (`boolean`) - Network Point To Point (Boolean)
+      - **passive_interface** (`object`) - Passive Interface (String, String)
+      - **metric_level_1** (`object`) - Metric Level 1 (Integer, String)
+      - **metric_level_2** (`object`) - Metric Level 2 (Integer, String)
+      - **ipv6_metric_level_1** (`object`) - IPv6 Metric Level 1 (Integer, String)
+      - **ipv6_metric_level_2** (`object`) - IPv6 Metric Level 2 (Integer, String)
+      - **priority_level_1** (`object`) - Priority Level 1 (Integer, String)
+      - **priority_level_2** (`object`) - Priority Level 2 (Integer, String)
+      - **hello_interval** (`object`) - Hello Interval (Integer, String)
+      - **hello_interval_level_1** (`object`) - Hello Interval Level 1 (Integer, String)
+      - **hello_interval_level_2** (`object`) - Hello Interval Level 2 (Integer, String)
+      - **hello_multiplier** (`object`) - Hello Multiplier (Integer, String)
+      - **hello_multiplier_level_1** (`object`) - Hello Multiplier Level 1 (Integer, String)
+      - **hello_multiplier_level_2** (`object`) - Hello Multiplier Level 2 (Integer, String)
+      - **hello_padding** (`object`) - Hello Padding (String, String)
+      - **authentication_check** (`boolean`) - Authentication Check (Boolean)
+      - **authentication_check_level_1** (`boolean`) - Authentication Check Level 1 (Boolean)
+      - **authentication_check_level_2** (`boolean`) - Authentication Check Level 2 (Boolean)
+      - **authentication_key_chain** (`string`) - Authentication Key Chain (String)
+      - **authentication_key_chain_level_1** (`string`) - Authentication Key Chain Level 1 (String)
+      - **authentication_key_chain_level_2** (`string`) - Authentication Key Chain Level 2 (String)
+      - **authentication_type** (`object`) - Authentication Type (String, String)
+      - **authentication_type_level_1** (`object`) - Authentication Type Level 1 (String, String)
+      - **authentication_type_level_2** (`object`) - Authentication Type Level 2 (String, String)
+      - **mtu_check** (`boolean`) - MTU Check (Boolean)
+      - **mtu_check_level_1** (`boolean`) - MTU Check Level 1 (Boolean)
+      - **mtu_check_level_2** (`boolean`) - MTU Check Level 2 (Boolean)
+      - **bfd** (`boolean`) - BFD (Boolean)
+      - **ipv6_bfd** (`boolean`) - IPv6 BFD (Boolean)
+      - **csnp_interval_level_1** (`object`) - Csnp Interval Level 1 (Integer, String)
+      - **csnp_interval_level_2** (`object`) - Csnp Interval Level 2 (Integer, String)
+      - **lsp_interval** (`object`) - Lsp Interval (Integer, String)
+      - **retransmit_interval** (`object`) - Retransmit Interval (Integer, String)
+      - **retransmit_throttle_interval** (`object`) - Retransmit Throttle Interval (Integer, String)
+      - **mesh_group** (`object`) - Mesh Group (Integer, String)
+      - **mesh_group_blocked** (`boolean`) - Mesh Group Blocked (Boolean)
+      - **prefix_attributes_n_flag_clear** (`boolean`) - Prefix Attributes N Flag Clear (Boolean)
+      - **suppressed** (`boolean`) - Suppressed (Boolean)
+    - **hsrp** (`object`) - Hsrp (Object)
+
+Elements:
+- version
+- bfd
+- use_bia
+- use_bia_scope
+- delay_minimum
+- delay_reload
+- mac_refresh
+- groups
+      - **version** (`object`) - Version (Integer, String)
+      - **bfd** (`boolean`) - BFD (Boolean)
+      - **use_bia** (`boolean`) - Use Bia (Boolean)
+      - **use_bia_scope** (`object`) - Use Bia Scope (String, String)
+      - **delay_minimum** (`object`) - Delay Minimum (Integer, String)
+      - **delay_reload** (`object`) - Delay Reload (Integer, String)
+      - **mac_refresh** (`object`) - MAC Refresh (Integer, String)
+      - **groups** (`array`) - Groups (List - Object)
+
+Elements:
+- id (required)
+- address_family (required)
+- authentication_md5_compatibility
+- authe...
+        - **id** (`object`) **(required)** - ID (Integer, String)
+        - **address_family** (`object`) **(required)** - Address Family (String, String)
+        - **authentication_md5_compatibility** (`boolean`) - Authentication MD5 Compatibility (Boolean)
+        - **authentication_md5_key_chain** (`string`) - Authentication MD5 Key Chain (String)
+        - **authentication_md5_key_string** (`string`) - Authentication MD5 Key String (String)
+        - **authentication_md5_key_string_type** (`object`) - Authentication MD5 Key String Type (String, String)
+        - **authentication_md5_timeout** (`object`) - Authentication MD5 Timeout (Integer, String)
+        - **authentication_md5_type** (`object`) - Authentication MD5 Type (String, String)
+        - **authentication_text** (`string`) - Authentication Text (String)
+        - **authentication_type** (`object`) - Authentication Type (String, String)
+        - **follow** (`string`) - Follow (String)
+        - **forwarding_threshold_lower** (`object`) - Forwarding Threshold Lower (Integer, String)
+        - **timers_hello** (`object`) - Timers Hello (Integer, String)
+        - **timers_hold** (`object`) - Timers Hold (Integer, String)
+        - **ip** (`object`) - IP (String, String)
+        - **mac_address** (`object`) - MAC Address (String, String)
+        - **name** (`string`) - Name (String)
+        - **preempt** (`boolean`) - Preempt (Boolean)
+        - **preempt_delay_minimum** (`object`) - Preempt Delay Minimum (Integer, String)
+        - **preempt_delay_reload** (`object`) - Preempt Delay Reload (Integer, String)
+        - **preempt_delay_sync** (`object`) - Preempt Delay Sync (Integer, String)
+        - **priority** (`object`) - Priority (Integer, String)
+    - **bfd** (`object`) - BFD (Object)
+
+Elements:
+- interval
+- min_rx
+- multiplier
+- echo
+- echo_rx_interval
+- optimize_subinterface
+- per_link
+- ...
+      - **interval** (`object`) - Interval (Integer, String)
+      - **min_rx** (`object`) - Min RX (Integer, String)
+      - **multiplier** (`object`) - Multiplier (Integer, String)
+      - **echo** (`boolean`) - Echo (Boolean)
+      - **echo_rx_interval** (`object`) - Echo RX Interval (Integer, String)
+      - **optimize_subinterface** (`boolean`) - Optimize Subinterface (Boolean)
+      - **per_link** (`boolean`) - Per Link (Boolean)
+      - **source_ip** (`object`) - Source IP (String, String)
+      - **vpc_watch** (`boolean`) - vPC Watch (Boolean)
+      - **track_member_link** (`boolean`) - Track Member Link (Boolean)
+      - **authentication_type** (`object`) - Authentication Type (String, String)
+      - **authentication_key_id** (`object`) - Authentication Key ID (Integer, String)
+      - **authentication_key** (`string`) - Authentication Key (String)
+      - **authentication_interop** (`boolean`) - Authentication Interop (Boolean)
+    - **nd** (`object`) - ND (Object)
+
+Elements:
+- ra_bootfile_url
+- suppress_ra
+- suppress_ra_mtu
+- managed_config_flag
+- other_config_flag
+- red...
+      - **ra_bootfile_url** (`string`) - RA Bootfile Url (String)
+      - **suppress_ra** (`boolean`) - Suppress RA (Boolean)
+      - **suppress_ra_mtu** (`boolean`) - Suppress RA MTU (Boolean)
+      - **managed_config_flag** (`boolean`) - Managed Config Flag (Boolean)
+      - **other_config_flag** (`boolean`) - Other Config Flag (Boolean)
+      - **redirects** (`boolean`) - Redirects (Boolean)
+      - **dad_attempts** (`object`) - Dad Attempts (Integer, String)
+      - **dadns_interval** (`object`) - Dadns Interval (Integer, String)
+      - **delete_adj_on_mac_delete** (`boolean`) - Delete Adj On MAC Delete (Boolean)
+      - **ra_dns_search_list_suppress** (`boolean`) - RA DNS Search List Suppress (Boolean)
+      - **ra_dns_server_suppress** (`boolean`) - RA DNS Server Suppress (Boolean)
+      - **hop_limit** (`object`) - Hop Limit (Integer, String)
+      - **mac_extract** (`object`) - MAC Extract (String, String)
+      - **mtu** (`object`) - MTU (Integer, String)
+      - **ns_interval** (`object`) - Ns Interval (Integer, String)
+      - **ra_interval** (`object`) - RA Interval (Integer, String)
+      - **ra_interval_minimum** (`object`) - RA Interval Minimum (Integer, String)
+      - **ra_lifetime** (`object`) - RA Lifetime (Integer, String)
+      - **reachable_time** (`object`) - Reachable Time (Integer, String)
+      - **retrans_timer** (`object`) - Retrans Timer (Integer, String)
+      - **ra_route_suppress** (`boolean`) - RA Route Suppress (Boolean)
+      - **router_preference** (`object`) - Router Preference (String, String)
+  - **spanning_tree** (`object`) - Spanning Tree (Object)
+
+Elements:
+- bpdufilter
+- bpduguard
+- cost
+- guard
+- link_type
+- port_type
+- port_priority
+- mst_...
+    - **bpdufilter** (`boolean`) - Bpdufilter (Boolean)
+    - **bpduguard** (`boolean`) - Bpduguard (Boolean)
+    - **cost** (`object`) - Cost (Integer, String)
+    - **guard** (`object`) - Guard (String, String)
+    - **link_type** (`object`) - Link Type (String, String)
+    - **port_type** (`object`) - Port Type (String, String)
+    - **port_priority** (`object`) - Port Priority (Integer, String)
+    - **mst_pre_standard** (`boolean`) - MST Pre Standard (Boolean)
+    - **mst_simulate_pvst** (`boolean`) - MST Simulate Pvst (Boolean)
+  - **storm_control** (`object`) - Storm Control (Object)
+
+Elements:
+- action
+- broadcast_level
+- broadcast_pps
+- multicast_level
+- multicast_pps
+- unicast...
+    - **action** (`object`) - Action (Array, String)
+    - **broadcast_level** (`object`) - Broadcast Level (Array, String)
+    - **broadcast_pps** (`object`) - Broadcast PPS (Integer, String)
+    - **multicast_level** (`object`) - Multicast Level (Array, String)
+    - **multicast_pps** (`object`) - Multicast PPS (Integer, String)
+    - **unicast_level** (`object`) - Unicast Level (Array, String)
+    - **unicast_pps** (`object`) - Unicast PPS (Integer, String)
+  - **cdp** (`boolean`) - CDP (Boolean)
+  - **lldp_receive** (`boolean`) - LLDP Receive (Boolean)
+  - **lldp_transmit** (`boolean`) - LLDP Transmit (Boolean)
+  - **lldp_tlv_set_management_address** (`object`) - LLDP Tlv Set Management Address (String, String)
+  - **lldp_tlv_set_management_address_ipv6** (`object`) - LLDP Tlv Set Management Address IPv6 (String, String)
+  - **lldp_tlv_set_vlan** (`object`) - LLDP Tlv Set Vlan (Integer, String)
+  - **lldp_dcbx_version** (`object`) - LLDP Dcbx Version (String, String)
+  - **udld** (`boolean`) - Udld (Boolean)
+  - **udld_aggressive** (`boolean`) - Udld Aggressive (Boolean)
+  - **evpn_multisite_dci_tracking** (`boolean`) - Evpn Multisite Dci Tracking (Boolean)
+  - **evpn_multisite_fabric_tracking** (`boolean`) - Evpn Multisite Fabric Tracking (Boolean)
+  - **ttag** (`boolean`) - Ttag (Boolean)
+  - **ttag_inner** (`boolean`) - Ttag Inner (Boolean)
+  - **ttag_marker** (`boolean`) - Ttag Marker (Boolean)
+  - **ttag_strip** (`boolean`) - Ttag Strip (Boolean)
+  - **port_type_fabric** (`boolean`) - Port Type Fabric (Boolean)
+  - **priority_flow_control_mode** (`object`) - Priority Flow Control Mode (String, String)
+  - **priority_flow_control_send_tlv** (`boolean`) - Priority Flow Control Send Tlv (Boolean)
+  - **priority_flow_control_watch_dog_interval** (`boolean`) - Priority Flow Control Watch Dog Interval (Boolean)
+  - **priority_flow_control_watch_dog_disable_action** (`boolean`) - Priority Flow Control Watch Dog Disable Action (Boolean)
+  - **priority_flow_control_watch_dog_interface_multiplier** (`object`) - Priority Flow Control Watch Dog Interface Multiplier (Integer, String)
+- **port_channels** (`array`) - Port Channels (List - Object)
+
+Elements:
+- id (required)
+- interface_groups
+- lacp_min_links
+- lacp_max_bundle
+- lacp_su...
+  - **id** (`object`) **(required)** - ID (Integer, String)
+  - **interface_groups** (`array`) - Interface Groups (List - String)
+  - **lacp_min_links** (`object`) - Lacp Min Links (Integer, String)
+  - **lacp_max_bundle** (`object`) - Lacp Max Bundle (Integer, String)
+  - **lacp_suspend_individual** (`boolean`) - Lacp Suspend Individual (Boolean)
+  - **lacp_graceful_convergence** (`boolean`) - Lacp Graceful Convergence (Boolean)
+  - **port_channel_hash_distribution** (`object`) - Port Channel Hash Distribution (String, String)
+  - **lacp_mode_delay** (`boolean`) - Lacp Mode Delay (Boolean)
+  - **lacp_vpc_convergence** (`boolean`) - Lacp vPC Convergence (Boolean)
+  - **port_channel_load_defer** (`boolean`) - Port Channel Load Defer (Boolean)
+  - **shutdown** (`boolean`) - Shutdown (Boolean)
+  - **shutdown_lan** (`boolean`) - Shutdown Lan (Boolean)
+  - **negotiate_auto** (`object`) - Negotiate Auto (String, String)
+  - **bandwidth** (`object`) - Bandwidth (Integer, String)
+  - **buffer_boost** (`boolean`) - Buffer Boost (Boolean)
+  - **delay** (`object`) - Delay (Integer, String)
+  - **description** (`string`) - Description (String)
+  - **dot1q_ethertype** (`object`) - Dot1Q Ethertype (Integer, String)
+  - **duplex** (`object`) - Duplex (String, String)
+  - **flowcontrol_receive** (`boolean`) - Flowcontrol Receive (Boolean)
+  - **flowcontrol_send** (`boolean`) - Flowcontrol Send (Boolean)
+  - **itu_channel** (`object`) - Itu Channel (Integer, String)
+  - **link_debounce_time** (`object`) - Link Debounce Time (Integer, String)
+  - **logging_event_port_link_status** (`boolean`) - Logging Event Port Link Status (Boolean)
+  - **mdix** (`object`) - Mdix (String, String)
+  - **medium** (`object`) - Medium (String, String)
+  - **mtu** (`object`) - MTU (Integer, String)
+  - **mac_address** (`object`) - MAC Address (String, String)
+  - **snmp_trap_link_status** (`boolean`) - SNMP Trap Link Status (Boolean)
+  - **speed** (`object`) - Speed (String, String)
+  - **squelch** (`boolean`) - Squelch (Boolean)
+  - **logging_event_port_trunk_status** (`boolean`) - Logging Event Port Trunk Status (Boolean)
+  - **vrf** (`string`) - VRF (String)
+  - **switchport** (`object`) - Switchport (Object)
+
+Elements:
+- enabled
+- mode
+- access_vlan
+- autostate_exclude_vlans
+- block
+- isolated
+- mac_learnin...
+    - **enabled** (`boolean`) - Enabled (Boolean)
+    - **mode** (`object`) - Mode (String, String)
+    - **access_vlan** (`object`) - Access Vlan (Integer, String)
+    - **autostate_exclude_vlans** (`object`) - Autostate Exclude Vlans (Object)
+
+Elements:
+- ids
+- ranges
+      - **ids** (`object`) - Ids (Array, String)
+      - **ranges** (`array`) - Ranges (List - Object)
+
+Elements:
+- from (required)
+- to (required)
+        - **from** (`object`) **(required)** - From (Integer, String)
+        - **to** (`object`) **(required)** - To (Integer, String)
+    - **block** (`object`) - Block (Array, String)
+    - **isolated** (`boolean`) - Isolated (Boolean)
+    - **mac_learning** (`boolean`) - MAC Learning (Boolean)
+    - **trunk_native_vlan** (`object`) - Trunk Native Vlan (Integer, String)
+    - **trunk_allowed_vlans** (`object`) - Trunk Allowed Vlans (Object)
+
+Elements:
+- ids
+- ranges
+      - **ids** (`object`) - Ids (Array, String)
+      - **ranges** (`array`) - Ranges (List - Object)
+
+Elements:
+- from (required)
+- to (required)
+        - **from** (`object`) **(required)** - From (Integer, String)
+        - **to** (`object`) **(required)** - To (Integer, String)
+    - **monitor** (`boolean`) - Monitor (Boolean)
+    - **priority_extend_cos** (`object`) - Priority Extend CoS (Integer, String)
+    - **priority_extend_trust** (`boolean`) - Priority Extend Trust (Boolean)
+    - **voice_vlan** (`object`) - Voice Vlan (Integer, String)
+    - **voice_vlan_type** (`object`) - Voice Vlan Type (String, String)
+  - **ip** (`object`) - IP (Object)
+
+Elements:
+- address
+- tag
+- secondary_addresses
+- forward
+- drop_glean
+- unnumbered
+- directed_broadcast
+- ...
+    - **address** (`object`) - Address (String, String)
+    - **tag** (`object`) - Tag (Integer, String)
+    - **secondary_addresses** (`array`) - Secondary Addresses (List - Object)
+
+Elements:
+- address (required)
+- tag
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **tag** (`object`) - Tag (Integer, String)
+    - **forward** (`boolean`) - Forward (Boolean)
+    - **drop_glean** (`boolean`) - Drop Glean (Boolean)
+    - **unnumbered** (`string`) - Unnumbered (String)
+    - **directed_broadcast** (`boolean`) - Directed Broadcast (Boolean)
+    - **directed_broadcast_acl** (`string`) - Directed Broadcast ACL (String)
+    - **redirects** (`boolean`) - Redirects (Boolean)
+    - **unreachables** (`boolean`) - Unreachables (Boolean)
+    - **port_unreachable** (`boolean`) - Port Unreachable (Boolean)
+    - **verify_unicast_source_reachable_via** (`object`) - Verify Unicast Source Reachable Via (String, String)
+    - **access_group_in** (`string`) - Access Group In (String)
+    - **access_group_out** (`string`) - Access Group Out (String)
+    - **dhcp_relay_information_trusted** (`boolean`) - DHCP Relay Information Trusted (Boolean)
+    - **dhcp_relay_smart_relay** (`boolean`) - DHCP Relay Smart Relay (Boolean)
+    - **dhcp_relay_subnet_broadcast** (`boolean`) - DHCP Relay Subnet Broadcast (Boolean)
+    - **dhcp_relay_information_option** (`boolean`) - DHCP Relay Information Option (Boolean)
+    - **dhcp_relay_source_subnet** (`string`) - DHCP Relay Source Subnet (String)
+    - **dhcp_relay_addresses** (`array`) - DHCP Relay Addresses (List - Object)
+
+Elements:
+- address (required)
+- vrf
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **vrf** (`string`) - VRF (String)
+  - **ipv6** (`object`) - IPv6 (Object)
+
+Elements:
+- address_autoconfig
+- nd_default_route
+- forward
+- link_local_use_bia
+- address_use_link_local...
+    - **address_autoconfig** (`boolean`) - Address Autoconfig (Boolean)
+    - **nd_default_route** (`boolean`) - ND Default Route (Boolean)
+    - **forward** (`boolean`) - Forward (Boolean)
+    - **link_local_use_bia** (`boolean`) - Link Local Use Bia (Boolean)
+    - **address_use_link_local_only** (`boolean`) - Address Use Link Local Only (Boolean)
+    - **verify_unicast_source_reachable_via** (`object`) - Verify Unicast Source Reachable Via (String, String)
+    - **address_link_local** (`object`) - Address Link Local (String, String)
+    - **addresses** (`array`) - Addresses (List - Object)
+
+Elements:
+- address (required)
+- type
+- tag
+- eui64
+- route_preference
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **type** (`object`) - Type (String, String)
+      - **tag** (`object`) - Tag (Integer, String)
+      - **eui64** (`boolean`) - Eui64 (Boolean)
+      - **route_preference** (`object`) - Route Preference (Integer, String)
+    - **dhcp_smart_relay** (`boolean`) - DHCP Smart Relay (Boolean)
+    - **dhcp_relay_addresses** (`array`) - DHCP Relay Addresses (List - Object)
+
+Elements:
+- address (required)
+- vrf
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **vrf** (`string`) - VRF (String)
+    - **redirects** (`boolean`) - Redirects (Boolean)
+    - **unreachables** (`boolean`) - Unreachables (Boolean)
+  - **ospf** (`object`) - OSPF (Object)
+
+Elements:
+- process (required)
+- advertise_secondaries
+- advertise_subnet
+- area
+- bfd
+- cost
+- dead_inte...
+    - **process** (`string`) **(required)** - Process (String)
+    - **advertise_secondaries** (`boolean`) - Advertise Secondaries (Boolean)
+    - **advertise_subnet** (`boolean`) - Advertise Subnet (Boolean)
+    - **area** (`object`) - Area (String, Integer)
+    - **bfd** (`boolean`) - BFD (Boolean)
+    - **cost** (`object`) - Cost (Integer, String)
+    - **dead_interval** (`object`) - Dead Interval (Integer, String)
+    - **hello_interval** (`object`) - Hello Interval (Integer, String)
+    - **mtu_ignore** (`boolean`) - MTU Ignore (Boolean)
+    - **network** (`object`) - Network (String, String)
+    - **prefix_attributes_n_flag_clear** (`object`) - Prefix Attributes N Flag Clear (String, String)
+    - **passive_interface** (`boolean`) - Passive Interface (Boolean)
+    - **priority** (`object`) - Priority (Integer, String)
+    - **retransmit_interval** (`object`) - Retransmit Interval (Integer, String)
+    - **transmit_delay** (`object`) - Transmit Delay (Integer, String)
+    - **authentication_key** (`string`) - Authentication Key (String)
+    - **message_digest_key_id** (`object`) - Message Digest Key ID (Integer, String)
+    - **authentication_key_secure_mode** (`boolean`) - Authentication Key Secure Mode (Boolean)
+    - **authentication_key_chain** (`string`) - Authentication Key Chain (String)
+    - **message_digest_key** (`string`) - Message Digest Key (String)
+    - **message_digest_key_secure_mode** (`boolean`) - Message Digest Key Secure Mode (Boolean)
+    - **authentication** (`object`) - Authentication (String, String)
+  - **ospfv3** (`object`) - Ospfv3 (Object)
+
+Elements:
+- process (required)
+- advertise_secondaries
+- area
+- bfd
+- cost
+- dead_interval
+- hello_inte...
+    - **process** (`string`) **(required)** - Process (String)
+    - **advertise_secondaries** (`boolean`) - Advertise Secondaries (Boolean)
+    - **area** (`object`) - Area (String, Integer)
+    - **bfd** (`boolean`) - BFD (Boolean)
+    - **cost** (`object`) - Cost (Integer, String)
+    - **dead_interval** (`object`) - Dead Interval (Integer, String)
+    - **hello_interval** (`object`) - Hello Interval (Integer, String)
+    - **network** (`object`) - Network (String, String)
+    - **passive_interface** (`boolean`) - Passive Interface (Boolean)
+    - **priority** (`object`) - Priority (Integer, String)
+    - **instance_id** (`object`) - Instance ID (Integer, String)
+    - **mtu_ignore** (`boolean`) - MTU Ignore (Boolean)
+    - **retransmit_interval** (`object`) - Retransmit Interval (Integer, String)
+    - **transmit_delay** (`object`) - Transmit Delay (Integer, String)
+  - **pim** (`object`) - Pim (Object)
+
+Elements:
+- bfd_instance
+- dr_priority
+- passive
+- sparse_mode
+- border
+- dr_delay
+- jp_policy
+- neighbor_...
+    - **bfd_instance** (`boolean`) - BFD Instance (Boolean)
+    - **dr_priority** (`object`) - Dr Priority (Integer, String)
+    - **passive** (`boolean`) - Passive (Boolean)
+    - **sparse_mode** (`boolean`) - Sparse Mode (Boolean)
+    - **border** (`boolean`) - Border (Boolean)
+    - **dr_delay** (`object`) - Dr Delay (Integer, String)
+    - **jp_policy** (`string`) - Jp Policy (String)
+    - **neighbor_policy** (`string`) - Neighbor Policy (String)
+    - **neighbor_policy_prefix_list** (`string`) - Neighbor Policy Prefix List (String)
+    - **strict_rfc_compliant** (`boolean`) - Strict Rfc Compliant (Boolean)
+  - **isis** (`object`) - ISIS (Object)
+
+Elements:
+- instance_name (required)
+- circuit_type
+- ipv4
+- ipv6
+- network_point_to_point
+- passive_inte...
+    - **instance_name** (`string`) **(required)** - Instance Name (String)
+    - **circuit_type** (`object`) - Circuit Type (String, String)
+    - **ipv4** (`boolean`) - Ipv4 (Boolean)
+    - **ipv6** (`boolean`) - IPv6 (Boolean)
+    - **network_point_to_point** (`boolean`) - Network Point To Point (Boolean)
+    - **passive_interface** (`object`) - Passive Interface (String, String)
+    - **metric_level_1** (`object`) - Metric Level 1 (Integer, String)
+    - **metric_level_2** (`object`) - Metric Level 2 (Integer, String)
+    - **ipv6_metric_level_1** (`object`) - IPv6 Metric Level 1 (Integer, String)
+    - **ipv6_metric_level_2** (`object`) - IPv6 Metric Level 2 (Integer, String)
+    - **priority_level_1** (`object`) - Priority Level 1 (Integer, String)
+    - **priority_level_2** (`object`) - Priority Level 2 (Integer, String)
+    - **hello_interval** (`object`) - Hello Interval (Integer, String)
+    - **hello_interval_level_1** (`object`) - Hello Interval Level 1 (Integer, String)
+    - **hello_interval_level_2** (`object`) - Hello Interval Level 2 (Integer, String)
+    - **hello_multiplier** (`object`) - Hello Multiplier (Integer, String)
+    - **hello_multiplier_level_1** (`object`) - Hello Multiplier Level 1 (Integer, String)
+    - **hello_multiplier_level_2** (`object`) - Hello Multiplier Level 2 (Integer, String)
+    - **hello_padding** (`object`) - Hello Padding (String, String)
+    - **authentication_check** (`boolean`) - Authentication Check (Boolean)
+    - **authentication_check_level_1** (`boolean`) - Authentication Check Level 1 (Boolean)
+    - **authentication_check_level_2** (`boolean`) - Authentication Check Level 2 (Boolean)
+    - **authentication_key_chain** (`string`) - Authentication Key Chain (String)
+    - **authentication_key_chain_level_1** (`string`) - Authentication Key Chain Level 1 (String)
+    - **authentication_key_chain_level_2** (`string`) - Authentication Key Chain Level 2 (String)
+    - **authentication_type** (`object`) - Authentication Type (String, String)
+    - **authentication_type_level_1** (`object`) - Authentication Type Level 1 (String, String)
+    - **authentication_type_level_2** (`object`) - Authentication Type Level 2 (String, String)
+    - **mtu_check** (`boolean`) - MTU Check (Boolean)
+    - **mtu_check_level_1** (`boolean`) - MTU Check Level 1 (Boolean)
+    - **mtu_check_level_2** (`boolean`) - MTU Check Level 2 (Boolean)
+    - **bfd** (`boolean`) - BFD (Boolean)
+    - **ipv6_bfd** (`boolean`) - IPv6 BFD (Boolean)
+    - **csnp_interval_level_1** (`object`) - Csnp Interval Level 1 (Integer, String)
+    - **csnp_interval_level_2** (`object`) - Csnp Interval Level 2 (Integer, String)
+    - **lsp_interval** (`object`) - Lsp Interval (Integer, String)
+    - **retransmit_interval** (`object`) - Retransmit Interval (Integer, String)
+    - **retransmit_throttle_interval** (`object`) - Retransmit Throttle Interval (Integer, String)
+    - **mesh_group** (`object`) - Mesh Group (Integer, String)
+    - **mesh_group_blocked** (`boolean`) - Mesh Group Blocked (Boolean)
+    - **prefix_attributes_n_flag_clear** (`boolean`) - Prefix Attributes N Flag Clear (Boolean)
+    - **suppressed** (`boolean`) - Suppressed (Boolean)
+  - **hsrp** (`object`) - Hsrp (Object)
+
+Elements:
+- version
+- bfd
+- use_bia
+- use_bia_scope
+- delay_minimum
+- delay_reload
+- mac_refresh
+- groups
+    - **version** (`object`) - Version (Integer, String)
+    - **bfd** (`boolean`) - BFD (Boolean)
+    - **use_bia** (`boolean`) - Use Bia (Boolean)
+    - **use_bia_scope** (`object`) - Use Bia Scope (String, String)
+    - **delay_minimum** (`object`) - Delay Minimum (Integer, String)
+    - **delay_reload** (`object`) - Delay Reload (Integer, String)
+    - **mac_refresh** (`object`) - MAC Refresh (Integer, String)
+    - **groups** (`array`) - Groups (List - Object)
+
+Elements:
+- id (required)
+- address_family (required)
+- authentication_md5_compatibility
+- authe...
+      - **id** (`object`) **(required)** - ID (Integer, String)
+      - **address_family** (`object`) **(required)** - Address Family (String, String)
+      - **authentication_md5_compatibility** (`boolean`) - Authentication MD5 Compatibility (Boolean)
+      - **authentication_md5_key_chain** (`string`) - Authentication MD5 Key Chain (String)
+      - **authentication_md5_key_string** (`string`) - Authentication MD5 Key String (String)
+      - **authentication_md5_key_string_type** (`object`) - Authentication MD5 Key String Type (String, String)
+      - **authentication_md5_timeout** (`object`) - Authentication MD5 Timeout (Integer, String)
+      - **authentication_md5_type** (`object`) - Authentication MD5 Type (String, String)
+      - **authentication_text** (`string`) - Authentication Text (String)
+      - **authentication_type** (`object`) - Authentication Type (String, String)
+      - **follow** (`string`) - Follow (String)
+      - **forwarding_threshold_lower** (`object`) - Forwarding Threshold Lower (Integer, String)
+      - **timers_hello** (`object`) - Timers Hello (Integer, String)
+      - **timers_hold** (`object`) - Timers Hold (Integer, String)
+      - **ip** (`object`) - IP (String, String)
+      - **mac_address** (`object`) - MAC Address (String, String)
+      - **name** (`string`) - Name (String)
+      - **preempt** (`boolean`) - Preempt (Boolean)
+      - **preempt_delay_minimum** (`object`) - Preempt Delay Minimum (Integer, String)
+      - **preempt_delay_reload** (`object`) - Preempt Delay Reload (Integer, String)
+      - **preempt_delay_sync** (`object`) - Preempt Delay Sync (Integer, String)
+      - **priority** (`object`) - Priority (Integer, String)
+  - **bfd** (`object`) - BFD (Object)
+
+Elements:
+- interval
+- min_rx
+- multiplier
+- echo
+- echo_rx_interval
+- optimize_subinterface
+- per_link
+- ...
+    - **interval** (`object`) - Interval (Integer, String)
+    - **min_rx** (`object`) - Min RX (Integer, String)
+    - **multiplier** (`object`) - Multiplier (Integer, String)
+    - **echo** (`boolean`) - Echo (Boolean)
+    - **echo_rx_interval** (`object`) - Echo RX Interval (Integer, String)
+    - **optimize_subinterface** (`boolean`) - Optimize Subinterface (Boolean)
+    - **per_link** (`boolean`) - Per Link (Boolean)
+    - **source_ip** (`object`) - Source IP (String, String)
+    - **vpc_watch** (`boolean`) - vPC Watch (Boolean)
+    - **track_member_link** (`boolean`) - Track Member Link (Boolean)
+    - **authentication_type** (`object`) - Authentication Type (String, String)
+    - **authentication_key_id** (`object`) - Authentication Key ID (Integer, String)
+    - **authentication_key** (`string`) - Authentication Key (String)
+    - **authentication_interop** (`boolean`) - Authentication Interop (Boolean)
+  - **ptp** (`object`) - PTP (Object)
+
+Elements:
+- admin_state
+- announce_interval
+- announce_interval_profile
+- announce_timeout
+- announce_time...
+    - **admin_state** (`boolean`) - Admin State (Boolean)
+    - **announce_interval** (`object`) - Announce Interval (Integer, String)
+    - **announce_interval_profile** (`object`) - Announce Interval Profile (String, String)
+    - **announce_timeout** (`object`) - Announce Timeout (Integer, String)
+    - **announce_timeout_profile** (`object`) - Announce Timeout Profile (String, String)
+    - **sync_interval** (`object`) - Sync Interval (Integer, String)
+    - **sync_interval_profile** (`object`) - Sync Interval Profile (String, String)
+    - **delay_request_minimum_interval** (`object`) - Delay Request Minimum Interval (Integer, String)
+    - **delay_request_minimum_interval_profile** (`object`) - Delay Request Minimum Interval Profile (String, String)
+    - **transmission** (`object`) - Transmission (String, String)
+    - **transport** (`object`) - Transport (String, String)
+    - **role** (`object`) - Role (String, String)
+    - **cost** (`object`) - Cost (Integer, String)
+    - **vlan** (`object`) - Vlan (Integer, String)
+    - **domain** (`object`) - Domain (Integer, String)
+    - **profile_override** (`boolean`) - Profile Override (Boolean)
+    - **destination_mac** (`object`) - Destination MAC (String, String)
+    - **receive_no_match** (`object`) - Receive No Match (String, String)
+    - **transmission_unicast_negotiation_schema** (`string`) - Transmission Unicast Negotiation Schema (String)
+    - **neighbor_propagation_delay_threshold** (`object`) - Neighbor Propagation Delay Threshold (Integer, String)
+    - **asymmetric_delay_value** (`object`) - Asymmetric Delay Value (Integer, String)
+    - **asymmetric_delay_direction** (`object`) - Asymmetric Delay Direction (String, String)
+    - **ucast_source** (`object`) - Ucast Source (String, String)
+    - **ucast_source_ipv6** (`object`) - Ucast Source IPv6 (String, String)
+    - **ucast_source_vrf** (`string`) - Ucast Source VRF (String)
+    - **ucast_source_vrf_ipv6** (`string`) - Ucast Source VRF IPv6 (String)
+    - **ipv6_multicast_scope_tx** (`object`) - IPv6 Multicast Scope TX (Integer, String)
+    - **ipv6_multicast_scope_rx** (`object`) - IPv6 Multicast Scope RX (Integer, String)
+    - **ucast_peers** (`array`) - Ucast Peers (List - Object)
+
+Elements:
+- ip (required)
+- transmission_unicast_negotiation_schema
+      - **ip** (`object`) **(required)** - IP (String, String)
+      - **transmission_unicast_negotiation_schema** (`string`) - Transmission Unicast Negotiation Schema (String)
+  - **nd** (`object`) - ND (Object)
+
+Elements:
+- ra_bootfile_url
+- suppress_ra
+- suppress_ra_mtu
+- managed_config_flag
+- other_config_flag
+- red...
+    - **ra_bootfile_url** (`string`) - RA Bootfile Url (String)
+    - **suppress_ra** (`boolean`) - Suppress RA (Boolean)
+    - **suppress_ra_mtu** (`boolean`) - Suppress RA MTU (Boolean)
+    - **managed_config_flag** (`boolean`) - Managed Config Flag (Boolean)
+    - **other_config_flag** (`boolean`) - Other Config Flag (Boolean)
+    - **redirects** (`boolean`) - Redirects (Boolean)
+    - **dad_attempts** (`object`) - Dad Attempts (Integer, String)
+    - **dadns_interval** (`object`) - Dadns Interval (Integer, String)
+    - **delete_adj_on_mac_delete** (`boolean`) - Delete Adj On MAC Delete (Boolean)
+    - **ra_dns_search_list_suppress** (`boolean`) - RA DNS Search List Suppress (Boolean)
+    - **ra_dns_server_suppress** (`boolean`) - RA DNS Server Suppress (Boolean)
+    - **hop_limit** (`object`) - Hop Limit (Integer, String)
+    - **mac_extract** (`object`) - MAC Extract (String, String)
+    - **mtu** (`object`) - MTU (Integer, String)
+    - **ns_interval** (`object`) - Ns Interval (Integer, String)
+    - **ra_interval** (`object`) - RA Interval (Integer, String)
+    - **ra_interval_minimum** (`object`) - RA Interval Minimum (Integer, String)
+    - **ra_lifetime** (`object`) - RA Lifetime (Integer, String)
+    - **reachable_time** (`object`) - Reachable Time (Integer, String)
+    - **retrans_timer** (`object`) - Retrans Timer (Integer, String)
+    - **ra_route_suppress** (`boolean`) - RA Route Suppress (Boolean)
+    - **router_preference** (`object`) - Router Preference (String, String)
+  - **vpc_id** (`object`) - vPC ID (Integer, String)
+  - **service_policy_type_qos_input** (`string`) - Service Policy Type QoS Input (String)
+  - **service_policy_type_qos_input_statistics** (`boolean`) - Service Policy Type QoS Input Statistics (Boolean)
+  - **subinterfaces** (`array`) - Subinterfaces (List - Object)
+
+Elements:
+- id (required)
+- interface_groups
+- shutdown
+- bandwidth
+- delay
+- description...
+    - **id** (`object`) **(required)** - ID (Integer, String)
+    - **interface_groups** (`array`) - Interface Groups (List - String)
+    - **shutdown** (`boolean`) - Shutdown (Boolean)
+    - **bandwidth** (`object`) - Bandwidth (Integer, String)
+    - **delay** (`object`) - Delay (Integer, String)
+    - **description** (`string`) - Description (String)
+    - **encapsulation** (`string`) - Encapsulation (String)
+    - **logging_event_port_link_status** (`boolean`) - Logging Event Port Link Status (Boolean)
+    - **medium** (`object`) - Medium (String, String)
+    - **mtu** (`object`) - MTU (Integer, String)
+    - **mac_address** (`object`) - MAC Address (String, String)
+    - **mac_address_ipv6_extract** (`boolean`) - MAC Address IPv6 Extract (Boolean)
+    - **snmp_trap_link_status** (`boolean`) - SNMP Trap Link Status (Boolean)
+    - **vrf** (`string`) - VRF (String)
+    - **ip** (`object`) - IP (Object)
+
+Elements:
+- address
+- tag
+- secondary_addresses
+- forward
+- drop_glean
+- unnumbered
+- directed_broadcast
+- ...
+      - **address** (`object`) - Address (String, String)
+      - **tag** (`object`) - Tag (Integer, String)
+      - **secondary_addresses** (`array`) - Secondary Addresses (List - Object)
+
+Elements:
+- address (required)
+- tag
+        - **address** (`object`) **(required)** - Address (String, String)
+        - **tag** (`object`) - Tag (Integer, String)
+      - **forward** (`boolean`) - Forward (Boolean)
+      - **drop_glean** (`boolean`) - Drop Glean (Boolean)
+      - **unnumbered** (`string`) - Unnumbered (String)
+      - **directed_broadcast** (`boolean`) - Directed Broadcast (Boolean)
+      - **directed_broadcast_acl** (`string`) - Directed Broadcast ACL (String)
+      - **redirects** (`boolean`) - Redirects (Boolean)
+      - **unreachables** (`boolean`) - Unreachables (Boolean)
+      - **port_unreachable** (`boolean`) - Port Unreachable (Boolean)
+      - **verify_unicast_source_reachable_via** (`object`) - Verify Unicast Source Reachable Via (String, String)
+      - **access_group_in** (`string`) - Access Group In (String)
+      - **access_group_out** (`string`) - Access Group Out (String)
+      - **dhcp_relay_information_trusted** (`boolean`) - DHCP Relay Information Trusted (Boolean)
+      - **dhcp_relay_smart_relay** (`boolean`) - DHCP Relay Smart Relay (Boolean)
+      - **dhcp_relay_subnet_broadcast** (`boolean`) - DHCP Relay Subnet Broadcast (Boolean)
+      - **dhcp_relay_information_option** (`boolean`) - DHCP Relay Information Option (Boolean)
+      - **dhcp_relay_source_subnet** (`string`) - DHCP Relay Source Subnet (String)
+      - **dhcp_relay_addresses** (`array`) - DHCP Relay Addresses (List - Object)
+
+Elements:
+- address (required)
+- vrf
+        - **address** (`object`) **(required)** - Address (String, String)
+        - **vrf** (`string`) - VRF (String)
+    - **ipv6** (`object`) - IPv6 (Object)
+
+Elements:
+- address_autoconfig
+- nd_default_route
+- forward
+- link_local_use_bia
+- address_use_link_local...
+      - **address_autoconfig** (`boolean`) - Address Autoconfig (Boolean)
+      - **nd_default_route** (`boolean`) - ND Default Route (Boolean)
+      - **forward** (`boolean`) - Forward (Boolean)
+      - **link_local_use_bia** (`boolean`) - Link Local Use Bia (Boolean)
+      - **address_use_link_local_only** (`boolean`) - Address Use Link Local Only (Boolean)
+      - **verify_unicast_source_reachable_via** (`object`) - Verify Unicast Source Reachable Via (String, String)
+      - **address_link_local** (`object`) - Address Link Local (String, String)
+      - **addresses** (`array`) - Addresses (List - Object)
+
+Elements:
+- address (required)
+- type
+- tag
+- eui64
+- route_preference
+        - **address** (`object`) **(required)** - Address (String, String)
+        - **type** (`object`) - Type (String, String)
+        - **tag** (`object`) - Tag (Integer, String)
+        - **eui64** (`boolean`) - Eui64 (Boolean)
+        - **route_preference** (`object`) - Route Preference (Integer, String)
+      - **dhcp_smart_relay** (`boolean`) - DHCP Smart Relay (Boolean)
+      - **dhcp_relay_addresses** (`array`) - DHCP Relay Addresses (List - Object)
+
+Elements:
+- address (required)
+- vrf
+        - **address** (`object`) **(required)** - Address (String, String)
+        - **vrf** (`string`) - VRF (String)
+      - **redirects** (`boolean`) - Redirects (Boolean)
+      - **unreachables** (`boolean`) - Unreachables (Boolean)
+    - **ospf** (`object`) - OSPF (Object)
+
+Elements:
+- process (required)
+- advertise_secondaries
+- advertise_subnet
+- area
+- bfd
+- cost
+- dead_inte...
+      - **process** (`string`) **(required)** - Process (String)
+      - **advertise_secondaries** (`boolean`) - Advertise Secondaries (Boolean)
+      - **advertise_subnet** (`boolean`) - Advertise Subnet (Boolean)
+      - **area** (`object`) - Area (String, Integer)
+      - **bfd** (`boolean`) - BFD (Boolean)
+      - **cost** (`object`) - Cost (Integer, String)
+      - **dead_interval** (`object`) - Dead Interval (Integer, String)
+      - **hello_interval** (`object`) - Hello Interval (Integer, String)
+      - **mtu_ignore** (`boolean`) - MTU Ignore (Boolean)
+      - **network** (`object`) - Network (String, String)
+      - **prefix_attributes_n_flag_clear** (`object`) - Prefix Attributes N Flag Clear (String, String)
+      - **passive_interface** (`boolean`) - Passive Interface (Boolean)
+      - **priority** (`object`) - Priority (Integer, String)
+      - **retransmit_interval** (`object`) - Retransmit Interval (Integer, String)
+      - **transmit_delay** (`object`) - Transmit Delay (Integer, String)
+      - **authentication_key** (`string`) - Authentication Key (String)
+      - **message_digest_key_id** (`object`) - Message Digest Key ID (Integer, String)
+      - **authentication_key_secure_mode** (`boolean`) - Authentication Key Secure Mode (Boolean)
+      - **authentication_key_chain** (`string`) - Authentication Key Chain (String)
+      - **message_digest_key** (`string`) - Message Digest Key (String)
+      - **message_digest_key_secure_mode** (`boolean`) - Message Digest Key Secure Mode (Boolean)
+      - **authentication** (`object`) - Authentication (String, String)
+    - **ospfv3** (`object`) - Ospfv3 (Object)
+
+Elements:
+- process (required)
+- advertise_secondaries
+- area
+- bfd
+- cost
+- dead_interval
+- hello_inte...
+      - **process** (`string`) **(required)** - Process (String)
+      - **advertise_secondaries** (`boolean`) - Advertise Secondaries (Boolean)
+      - **area** (`object`) - Area (String, Integer)
+      - **bfd** (`boolean`) - BFD (Boolean)
+      - **cost** (`object`) - Cost (Integer, String)
+      - **dead_interval** (`object`) - Dead Interval (Integer, String)
+      - **hello_interval** (`object`) - Hello Interval (Integer, String)
+      - **network** (`object`) - Network (String, String)
+      - **passive_interface** (`boolean`) - Passive Interface (Boolean)
+      - **priority** (`object`) - Priority (Integer, String)
+      - **instance_id** (`object`) - Instance ID (Integer, String)
+      - **mtu_ignore** (`boolean`) - MTU Ignore (Boolean)
+      - **retransmit_interval** (`object`) - Retransmit Interval (Integer, String)
+      - **transmit_delay** (`object`) - Transmit Delay (Integer, String)
+    - **pim** (`object`) - Pim (Object)
+
+Elements:
+- bfd_instance
+- dr_priority
+- passive
+- sparse_mode
+- border
+- dr_delay
+- jp_policy
+- neighbor_...
+      - **bfd_instance** (`boolean`) - BFD Instance (Boolean)
+      - **dr_priority** (`object`) - Dr Priority (Integer, String)
+      - **passive** (`boolean`) - Passive (Boolean)
+      - **sparse_mode** (`boolean`) - Sparse Mode (Boolean)
+      - **border** (`boolean`) - Border (Boolean)
+      - **dr_delay** (`object`) - Dr Delay (Integer, String)
+      - **jp_policy** (`string`) - Jp Policy (String)
+      - **neighbor_policy** (`string`) - Neighbor Policy (String)
+      - **neighbor_policy_prefix_list** (`string`) - Neighbor Policy Prefix List (String)
+      - **strict_rfc_compliant** (`boolean`) - Strict Rfc Compliant (Boolean)
+    - **isis** (`object`) - ISIS (Object)
+
+Elements:
+- instance_name (required)
+- circuit_type
+- ipv4
+- ipv6
+- network_point_to_point
+- passive_inte...
+      - **instance_name** (`string`) **(required)** - Instance Name (String)
+      - **circuit_type** (`object`) - Circuit Type (String, String)
+      - **ipv4** (`boolean`) - Ipv4 (Boolean)
+      - **ipv6** (`boolean`) - IPv6 (Boolean)
+      - **network_point_to_point** (`boolean`) - Network Point To Point (Boolean)
+      - **passive_interface** (`object`) - Passive Interface (String, String)
+      - **metric_level_1** (`object`) - Metric Level 1 (Integer, String)
+      - **metric_level_2** (`object`) - Metric Level 2 (Integer, String)
+      - **ipv6_metric_level_1** (`object`) - IPv6 Metric Level 1 (Integer, String)
+      - **ipv6_metric_level_2** (`object`) - IPv6 Metric Level 2 (Integer, String)
+      - **priority_level_1** (`object`) - Priority Level 1 (Integer, String)
+      - **priority_level_2** (`object`) - Priority Level 2 (Integer, String)
+      - **hello_interval** (`object`) - Hello Interval (Integer, String)
+      - **hello_interval_level_1** (`object`) - Hello Interval Level 1 (Integer, String)
+      - **hello_interval_level_2** (`object`) - Hello Interval Level 2 (Integer, String)
+      - **hello_multiplier** (`object`) - Hello Multiplier (Integer, String)
+      - **hello_multiplier_level_1** (`object`) - Hello Multiplier Level 1 (Integer, String)
+      - **hello_multiplier_level_2** (`object`) - Hello Multiplier Level 2 (Integer, String)
+      - **hello_padding** (`object`) - Hello Padding (String, String)
+      - **authentication_check** (`boolean`) - Authentication Check (Boolean)
+      - **authentication_check_level_1** (`boolean`) - Authentication Check Level 1 (Boolean)
+      - **authentication_check_level_2** (`boolean`) - Authentication Check Level 2 (Boolean)
+      - **authentication_key_chain** (`string`) - Authentication Key Chain (String)
+      - **authentication_key_chain_level_1** (`string`) - Authentication Key Chain Level 1 (String)
+      - **authentication_key_chain_level_2** (`string`) - Authentication Key Chain Level 2 (String)
+      - **authentication_type** (`object`) - Authentication Type (String, String)
+      - **authentication_type_level_1** (`object`) - Authentication Type Level 1 (String, String)
+      - **authentication_type_level_2** (`object`) - Authentication Type Level 2 (String, String)
+      - **mtu_check** (`boolean`) - MTU Check (Boolean)
+      - **mtu_check_level_1** (`boolean`) - MTU Check Level 1 (Boolean)
+      - **mtu_check_level_2** (`boolean`) - MTU Check Level 2 (Boolean)
+      - **bfd** (`boolean`) - BFD (Boolean)
+      - **ipv6_bfd** (`boolean`) - IPv6 BFD (Boolean)
+      - **csnp_interval_level_1** (`object`) - Csnp Interval Level 1 (Integer, String)
+      - **csnp_interval_level_2** (`object`) - Csnp Interval Level 2 (Integer, String)
+      - **lsp_interval** (`object`) - Lsp Interval (Integer, String)
+      - **retransmit_interval** (`object`) - Retransmit Interval (Integer, String)
+      - **retransmit_throttle_interval** (`object`) - Retransmit Throttle Interval (Integer, String)
+      - **mesh_group** (`object`) - Mesh Group (Integer, String)
+      - **mesh_group_blocked** (`boolean`) - Mesh Group Blocked (Boolean)
+      - **prefix_attributes_n_flag_clear** (`boolean`) - Prefix Attributes N Flag Clear (Boolean)
+      - **suppressed** (`boolean`) - Suppressed (Boolean)
+    - **hsrp** (`object`) - Hsrp (Object)
+
+Elements:
+- version
+- bfd
+- use_bia
+- use_bia_scope
+- delay_minimum
+- delay_reload
+- mac_refresh
+- groups
+      - **version** (`object`) - Version (Integer, String)
+      - **bfd** (`boolean`) - BFD (Boolean)
+      - **use_bia** (`boolean`) - Use Bia (Boolean)
+      - **use_bia_scope** (`object`) - Use Bia Scope (String, String)
+      - **delay_minimum** (`object`) - Delay Minimum (Integer, String)
+      - **delay_reload** (`object`) - Delay Reload (Integer, String)
+      - **mac_refresh** (`object`) - MAC Refresh (Integer, String)
+      - **groups** (`array`) - Groups (List - Object)
+
+Elements:
+- id (required)
+- address_family (required)
+- authentication_md5_compatibility
+- authe...
+        - **id** (`object`) **(required)** - ID (Integer, String)
+        - **address_family** (`object`) **(required)** - Address Family (String, String)
+        - **authentication_md5_compatibility** (`boolean`) - Authentication MD5 Compatibility (Boolean)
+        - **authentication_md5_key_chain** (`string`) - Authentication MD5 Key Chain (String)
+        - **authentication_md5_key_string** (`string`) - Authentication MD5 Key String (String)
+        - **authentication_md5_key_string_type** (`object`) - Authentication MD5 Key String Type (String, String)
+        - **authentication_md5_timeout** (`object`) - Authentication MD5 Timeout (Integer, String)
+        - **authentication_md5_type** (`object`) - Authentication MD5 Type (String, String)
+        - **authentication_text** (`string`) - Authentication Text (String)
+        - **authentication_type** (`object`) - Authentication Type (String, String)
+        - **follow** (`string`) - Follow (String)
+        - **forwarding_threshold_lower** (`object`) - Forwarding Threshold Lower (Integer, String)
+        - **timers_hello** (`object`) - Timers Hello (Integer, String)
+        - **timers_hold** (`object`) - Timers Hold (Integer, String)
+        - **ip** (`object`) - IP (String, String)
+        - **mac_address** (`object`) - MAC Address (String, String)
+        - **name** (`string`) - Name (String)
+        - **preempt** (`boolean`) - Preempt (Boolean)
+        - **preempt_delay_minimum** (`object`) - Preempt Delay Minimum (Integer, String)
+        - **preempt_delay_reload** (`object`) - Preempt Delay Reload (Integer, String)
+        - **preempt_delay_sync** (`object`) - Preempt Delay Sync (Integer, String)
+        - **priority** (`object`) - Priority (Integer, String)
+    - **bfd** (`object`) - BFD (Object)
+
+Elements:
+- interval
+- min_rx
+- multiplier
+- echo
+- echo_rx_interval
+- optimize_subinterface
+- per_link
+- ...
+      - **interval** (`object`) - Interval (Integer, String)
+      - **min_rx** (`object`) - Min RX (Integer, String)
+      - **multiplier** (`object`) - Multiplier (Integer, String)
+      - **echo** (`boolean`) - Echo (Boolean)
+      - **echo_rx_interval** (`object`) - Echo RX Interval (Integer, String)
+      - **optimize_subinterface** (`boolean`) - Optimize Subinterface (Boolean)
+      - **per_link** (`boolean`) - Per Link (Boolean)
+      - **source_ip** (`object`) - Source IP (String, String)
+      - **vpc_watch** (`boolean`) - vPC Watch (Boolean)
+      - **track_member_link** (`boolean`) - Track Member Link (Boolean)
+      - **authentication_type** (`object`) - Authentication Type (String, String)
+      - **authentication_key_id** (`object`) - Authentication Key ID (Integer, String)
+      - **authentication_key** (`string`) - Authentication Key (String)
+      - **authentication_interop** (`boolean`) - Authentication Interop (Boolean)
+    - **nd** (`object`) - ND (Object)
+
+Elements:
+- ra_bootfile_url
+- suppress_ra
+- suppress_ra_mtu
+- managed_config_flag
+- other_config_flag
+- red...
+      - **ra_bootfile_url** (`string`) - RA Bootfile Url (String)
+      - **suppress_ra** (`boolean`) - Suppress RA (Boolean)
+      - **suppress_ra_mtu** (`boolean`) - Suppress RA MTU (Boolean)
+      - **managed_config_flag** (`boolean`) - Managed Config Flag (Boolean)
+      - **other_config_flag** (`boolean`) - Other Config Flag (Boolean)
+      - **redirects** (`boolean`) - Redirects (Boolean)
+      - **dad_attempts** (`object`) - Dad Attempts (Integer, String)
+      - **dadns_interval** (`object`) - Dadns Interval (Integer, String)
+      - **delete_adj_on_mac_delete** (`boolean`) - Delete Adj On MAC Delete (Boolean)
+      - **ra_dns_search_list_suppress** (`boolean`) - RA DNS Search List Suppress (Boolean)
+      - **ra_dns_server_suppress** (`boolean`) - RA DNS Server Suppress (Boolean)
+      - **hop_limit** (`object`) - Hop Limit (Integer, String)
+      - **mac_extract** (`object`) - MAC Extract (String, String)
+      - **mtu** (`object`) - MTU (Integer, String)
+      - **ns_interval** (`object`) - Ns Interval (Integer, String)
+      - **ra_interval** (`object`) - RA Interval (Integer, String)
+      - **ra_interval_minimum** (`object`) - RA Interval Minimum (Integer, String)
+      - **ra_lifetime** (`object`) - RA Lifetime (Integer, String)
+      - **reachable_time** (`object`) - Reachable Time (Integer, String)
+      - **retrans_timer** (`object`) - Retrans Timer (Integer, String)
+      - **ra_route_suppress** (`boolean`) - RA Route Suppress (Boolean)
+      - **router_preference** (`object`) - Router Preference (String, String)
+  - **spanning_tree** (`object`) - Spanning Tree (Object)
+
+Elements:
+- bpdufilter
+- bpduguard
+- cost
+- guard
+- link_type
+- port_type
+- port_priority
+- mst_...
+    - **bpdufilter** (`boolean`) - Bpdufilter (Boolean)
+    - **bpduguard** (`boolean`) - Bpduguard (Boolean)
+    - **cost** (`object`) - Cost (Integer, String)
+    - **guard** (`object`) - Guard (String, String)
+    - **link_type** (`object`) - Link Type (String, String)
+    - **port_type** (`object`) - Port Type (String, String)
+    - **port_priority** (`object`) - Port Priority (Integer, String)
+    - **mst_pre_standard** (`boolean`) - MST Pre Standard (Boolean)
+    - **mst_simulate_pvst** (`boolean`) - MST Simulate Pvst (Boolean)
+  - **storm_control** (`object`) - Storm Control (Object)
+
+Elements:
+- action
+- broadcast_level
+- broadcast_pps
+- multicast_level
+- multicast_pps
+- unicast...
+    - **action** (`object`) - Action (Array, String)
+    - **broadcast_level** (`object`) - Broadcast Level (Array, String)
+    - **broadcast_pps** (`object`) - Broadcast PPS (Integer, String)
+    - **multicast_level** (`object`) - Multicast Level (Array, String)
+    - **multicast_pps** (`object`) - Multicast PPS (Integer, String)
+    - **unicast_level** (`object`) - Unicast Level (Array, String)
+    - **unicast_pps** (`object`) - Unicast PPS (Integer, String)
+  - **cdp** (`boolean`) - CDP (Boolean)
+  - **lldp_receive** (`boolean`) - LLDP Receive (Boolean)
+  - **lldp_transmit** (`boolean`) - LLDP Transmit (Boolean)
+  - **lldp_tlv_set_management_address** (`object`) - LLDP Tlv Set Management Address (String, String)
+  - **lldp_tlv_set_management_address_ipv6** (`object`) - LLDP Tlv Set Management Address IPv6 (String, String)
+  - **lldp_tlv_set_vlan** (`object`) - LLDP Tlv Set Vlan (Integer, String)
+  - **lldp_dcbx_version** (`object`) - LLDP Dcbx Version (String, String)
+  - **evpn_multisite_dci_tracking** (`boolean`) - Evpn Multisite Dci Tracking (Boolean)
+  - **evpn_multisite_fabric_tracking** (`boolean`) - Evpn Multisite Fabric Tracking (Boolean)
+  - **ttag** (`boolean`) - Ttag (Boolean)
+  - **ttag_inner** (`boolean`) - Ttag Inner (Boolean)
+  - **ttag_marker** (`boolean`) - Ttag Marker (Boolean)
+  - **ttag_strip** (`boolean`) - Ttag Strip (Boolean)
+  - **port_type_fabric** (`boolean`) - Port Type Fabric (Boolean)
+  - **priority_flow_control_mode** (`object`) - Priority Flow Control Mode (String, String)
+  - **priority_flow_control_send_tlv** (`boolean`) - Priority Flow Control Send Tlv (Boolean)
+  - **priority_flow_control_watch_dog_interval** (`boolean`) - Priority Flow Control Watch Dog Interval (Boolean)
+  - **priority_flow_control_watch_dog_disable_action** (`boolean`) - Priority Flow Control Watch Dog Disable Action (Boolean)
+  - **priority_flow_control_watch_dog_interface_multiplier** (`object`) - Priority Flow Control Watch Dog Interface Multiplier (Integer, String)
+- **management** (`array`) - Management (List - Object)
+
+Elements:
+- id (required)
+- shutdown
+- description
+- vrf
+- duplex
+- mtu
+- speed
+- negotiate_...
+  - **id** (`string`) **(required)** - ID (String)
+  - **shutdown** (`boolean`) - Shutdown (Boolean)
+  - **description** (`string`) - Description (String)
+  - **vrf** (`string`) - VRF (String)
+  - **duplex** (`object`) - Duplex (String, String)
+  - **mtu** (`object`) - MTU (Integer, String)
+  - **speed** (`object`) - Speed (String, String)
+  - **negotiate_auto** (`object`) - Negotiate Auto (String, String)
+  - **snmp_trap_link_status** (`boolean`) - SNMP Trap Link Status (Boolean)
+  - **ip** (`object`) - IP (Object)
+
+Elements:
+- address
+- tag
+- secondary_addresses
+- forward
+- drop_glean
+- unnumbered
+- directed_broadcast
+- ...
+    - **address** (`object`) - Address (String, String)
+    - **tag** (`object`) - Tag (Integer, String)
+    - **secondary_addresses** (`array`) - Secondary Addresses (List - Object)
+
+Elements:
+- address (required)
+- tag
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **tag** (`object`) - Tag (Integer, String)
+    - **forward** (`boolean`) - Forward (Boolean)
+    - **drop_glean** (`boolean`) - Drop Glean (Boolean)
+    - **unnumbered** (`string`) - Unnumbered (String)
+    - **directed_broadcast** (`boolean`) - Directed Broadcast (Boolean)
+    - **directed_broadcast_acl** (`string`) - Directed Broadcast ACL (String)
+    - **redirects** (`boolean`) - Redirects (Boolean)
+    - **unreachables** (`boolean`) - Unreachables (Boolean)
+    - **port_unreachable** (`boolean`) - Port Unreachable (Boolean)
+    - **verify_unicast_source_reachable_via** (`object`) - Verify Unicast Source Reachable Via (String, String)
+    - **access_group_in** (`string`) - Access Group In (String)
+    - **access_group_out** (`string`) - Access Group Out (String)
+    - **dhcp_relay_information_trusted** (`boolean`) - DHCP Relay Information Trusted (Boolean)
+    - **dhcp_relay_smart_relay** (`boolean`) - DHCP Relay Smart Relay (Boolean)
+    - **dhcp_relay_subnet_broadcast** (`boolean`) - DHCP Relay Subnet Broadcast (Boolean)
+    - **dhcp_relay_information_option** (`boolean`) - DHCP Relay Information Option (Boolean)
+    - **dhcp_relay_source_subnet** (`string`) - DHCP Relay Source Subnet (String)
+    - **dhcp_relay_addresses** (`array`) - DHCP Relay Addresses (List - Object)
+
+Elements:
+- address (required)
+- vrf
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **vrf** (`string`) - VRF (String)
+  - **ipv6** (`object`) - IPv6 (Object)
+
+Elements:
+- address_autoconfig
+- nd_default_route
+- forward
+- link_local_use_bia
+- address_use_link_local...
+    - **address_autoconfig** (`boolean`) - Address Autoconfig (Boolean)
+    - **nd_default_route** (`boolean`) - ND Default Route (Boolean)
+    - **forward** (`boolean`) - Forward (Boolean)
+    - **link_local_use_bia** (`boolean`) - Link Local Use Bia (Boolean)
+    - **address_use_link_local_only** (`boolean`) - Address Use Link Local Only (Boolean)
+    - **verify_unicast_source_reachable_via** (`object`) - Verify Unicast Source Reachable Via (String, String)
+    - **address_link_local** (`object`) - Address Link Local (String, String)
+    - **addresses** (`array`) - Addresses (List - Object)
+
+Elements:
+- address (required)
+- type
+- tag
+- eui64
+- route_preference
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **type** (`object`) - Type (String, String)
+      - **tag** (`object`) - Tag (Integer, String)
+      - **eui64** (`boolean`) - Eui64 (Boolean)
+      - **route_preference** (`object`) - Route Preference (Integer, String)
+    - **dhcp_smart_relay** (`boolean`) - DHCP Smart Relay (Boolean)
+    - **dhcp_relay_addresses** (`array`) - DHCP Relay Addresses (List - Object)
+
+Elements:
+- address (required)
+- vrf
+      - **address** (`object`) **(required)** - Address (String, String)
+      - **vrf** (`string`) - VRF (String)
+    - **redirects** (`boolean`) - Redirects (Boolean)
+    - **unreachables** (`boolean`) - Unreachables (Boolean)
+  - **cdp** (`boolean`) - CDP (Boolean)
+  - **lldp_receive** (`boolean`) - LLDP Receive (Boolean)
+  - **lldp_transmit** (`boolean`) - LLDP Transmit (Boolean)
+  - **lldp_tlv_set_management_address** (`object`) - LLDP Tlv Set Management Address (String, String)
+  - **lldp_tlv_set_management_address_ipv6** (`object`) - LLDP Tlv Set Management Address IPv6 (String, String)
+  - **lldp_tlv_set_vlan** (`object`) - LLDP Tlv Set Vlan (Integer, String)
+  - **lldp_dcbx_version** (`object`) - LLDP Dcbx Version (String, String)

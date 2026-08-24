@@ -1,0 +1,139 @@
+# VXLAN: Overlay - vrfs
+
+_Generated: 2026-08-18 11:29_
+
+VRFs (List - Object)
+
+Elements:
+- name (required)
+- vrf_id
+- vlan_id
+- vrf_vlan_name
+- vrf_intf_desc
+- vrf_description
+- vrf_int_mtu
+- loopback_route_tag
+- max_bgp_paths
+- max_ibgp_paths
+- ipv6_linklocal_enable
+- adv_host_routes
+- adv_default_routes
+- static_default_route
+- bgp_password
+- bgp_password_encryption_type
+- disable_rt_auto
+- export_evpn_rt
+- export_mvpn_rt
+- export_vpn_rt
+- import_evpn_rt
+- import_mvpn_rt
+- import_vpn_rt
+- netflow_enable
+- netflow_monitor
+- no_rp
+- overlay_multicast_group
+- redist_direct_routemap
+- ipv6_redist_direct_routemap
+- rp_address
+- rp_external
+- rp_loopback_id
+- trm_enable
+- trm_bgw_msite
+- enable_l3_vni_no_vlan
+- underlay_mcast_ip
+- vrf_attach_group
+
+## Attributes
+
+- **name** (`string`) **(required)** - Name (String)
+- **vrf_id** (`integer`) - VRF ID (Integer)
+- Minimum value: 1
+- Maximum value: 16777214
+  - Range: 1 - 16777214
+- **vlan_id** (`integer`) - Vlan ID (Integer)
+- Minimum value: 1
+- Maximum value: 4094
+  - Range: 1 - 4094
+- **vrf_vlan_name** (`string`) - VRF Vlan Name (String)
+- **vrf_intf_desc** (`string`) - VRF Intf Desc (String)
+- Default value: Configured by Ansible NetAsCode
+  - Default: `Configured by Ansible NetAsCode`
+- **vrf_description** (`string`) - VRF Description (String)
+- Default value: Configured by Ansible NetAsCode
+  - Default: `Configured by Ansible NetAsCode`
+- **vrf_int_mtu** (`integer`) - VRF Int MTU (Integer)
+- Default value: 9216
+- Minimum value: 1500
+- Maximum value: 9216
+  - Default: `9216` | Range: 1500 - 9216
+- **loopback_route_tag** (`integer`) - Loopback Route Tag (Integer)
+- Default value: 12345
+- Maximum value: 4294967295
+  - Default: `12345` | Range: .. - 4294967295
+- **max_bgp_paths** (`integer`) - Max BGP Paths (Integer)
+- Default value: 1
+- Minimum value: 1
+- Maximum value: 128
+  - Default: `1` | Range: 1 - 128
+- **max_ibgp_paths** (`integer`) - Max Ibgp Paths (Integer)
+- Default value: 2
+- Minimum value: 1
+- Maximum value: 128
+  - Default: `2` | Range: 1 - 128
+- **ipv6_linklocal_enable** (`boolean`) - IPv6 Linklocal Enable (Boolean)
+- Default value: true
+  - Default: `true`
+- **adv_host_routes** (`boolean`) - Adv Host Routes (Boolean)
+- Default value: false
+  - Default: `false`
+- **adv_default_routes** (`boolean`) - Adv Default Routes (Boolean)
+- Default value: true
+  - Default: `true`
+- **static_default_route** (`boolean`) - Static Default Route (Boolean)
+- Default value: true
+  - Default: `true`
+- **bgp_password** (`string`) - BGP Password (String)
+- **bgp_password_encryption_type** (`integer`) - BGP Password Encryption Type (Integer)
+- Allowed values: 3, 7
+  - Allowed: `3`, `7`
+- **disable_rt_auto** (`boolean`) - Disable Rt Auto (Boolean)
+- Default value: false
+  - Default: `false`
+- **export_evpn_rt** (`string`) - Export Evpn Rt (String)
+- **export_mvpn_rt** (`string`) - Export Mvpn Rt (String)
+- **export_vpn_rt** (`string`) - Export VPN Rt (String)
+- **import_evpn_rt** (`string`) - Import Evpn Rt (String)
+- **import_mvpn_rt** (`string`) - Import Mvpn Rt (String)
+- **import_vpn_rt** (`string`) - Import VPN Rt (String)
+- **netflow_enable** (`boolean`) - Netflow Enable (Boolean)
+- Default value: false
+  - Default: `false`
+- **netflow_monitor** (`string`) - Netflow Monitor (String)
+- **no_rp** (`boolean`) - No Rp (Boolean)
+- Default value: false
+  - Default: `false`
+- **overlay_multicast_group** (`string`) - Overlay Multicast Group (String)
+- **redist_direct_routemap** (`string`) - Redist Direct Routemap (String)
+- Default value: FABRIC-RMAP-REDIST-SUBNET
+  - Default: `FABRIC-RMAP-REDIST-SUBNET`
+- **ipv6_redist_direct_routemap** (`string`) - IPv6 Redist Direct Routemap (String)
+- Default value: FABRIC-RMAP-REDIST-SUBNET
+  - Default: `FABRIC-RMAP-REDIST-SUBNET`
+- **rp_address** (`string`) - Rp Address (String)
+- IPv4 or IPv6 address
+- **rp_external** (`boolean`) - Rp External (Boolean)
+- Default value: false
+  - Default: `false`
+- **rp_loopback_id** (`integer`) - Rp Loopback ID (Integer)
+- Maximum value: 1023
+  - Range: .. - 1023
+- **trm_enable** (`boolean`) - Trm Enable (Boolean)
+- Default value: false
+  - Default: `false`
+- **trm_bgw_msite** (`boolean`) - Trm Bgw Msite (Boolean)
+- Default value: false
+  - Default: `false`
+- **enable_l3_vni_no_vlan** (`boolean`) - Enable L3 Vni No Vlan (Boolean)
+- **underlay_mcast_ip** (`string`) - Underlay Mcast IP (String)
+- IPv4 or IPv6 address
+- **vrf_attach_group** (`string`) - VRF Attach Group (String)
